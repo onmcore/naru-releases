@@ -32,22 +32,30 @@
 <main>
   <img src="assets/naru-icon.png" alt="" />
   <h1 id="title">Sponsor Naru</h1>
-  <a class="btn github" href="https://github.com/sponsors/onmcore">GitHub Sponsors</a>
-  <a class="btn kofi" href="https://ko-fi.com/onmcore">Ko-fi</a>
+  <a class="btn github" id="github" href="https://github.com/sponsors/onmcore">Sponsor on GitHub</a>
+  <a class="btn kofi" id="kofi" href="https://ko-fi.com/onmcore">Support on Ko-fi</a>
   <footer><a href="https://github.com/onmcore/naru-releases">Naru</a>
     <nav>
       <button type="button" data-lang="en" lang="en">English</button>
       <button type="button" data-lang="ko" lang="ko">한국어</button>
+      <button type="button" data-lang="ja" lang="ja">日本語</button>
+      <button type="button" data-lang="de" lang="de">Deutsch</button>
     </nav>
   </footer>
 </main>
 <script>
-  const titles = { en: "Sponsor Naru", ko: "Naru 후원하기" };
+  const text = {
+    en: { title: "Sponsor Naru", github: "Sponsor on GitHub", kofi: "Support on Ko-fi" },
+    ko: { title: "Naru 후원하기", github: "GitHub Sponsors로 후원하기", kofi: "Ko-fi로 후원하기" },
+    ja: { title: "Naru を支援する", github: "GitHub Sponsors で支援する", kofi: "Ko-fi で支援する" },
+    de: { title: "Naru unterstützen", github: "Auf GitHub Sponsors unterstützen", kofi: "Auf Ko-fi unterstützen" },
+  };
   const key = "naru-sponsor-lang";
   const buttons = document.querySelectorAll("[data-lang]");
   function show(lang) {
     document.documentElement.lang = lang;
-    document.title = document.getElementById("title").textContent = titles[lang];
+    document.title = text[lang].title;
+    for (const id in text[lang]) document.getElementById(id).textContent = text[lang][id];
     buttons.forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   }
   // Only an explicit choice is saved; otherwise the browser language applies.
@@ -57,7 +65,7 @@
   }));
   let saved = null;
   try { saved = localStorage.getItem(key); } catch {}
-  show([saved, navigator.language.slice(0, 2)].find((l) => Object.hasOwn(titles, l)) ?? "en");
+  show([saved, navigator.language.slice(0, 2)].find((l) => Object.hasOwn(text, l)) ?? "en");
 </script>
 </body>
 </html>
