@@ -23,6 +23,9 @@
   .kofi { background: #c9403d; }
   footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
   footer a { color: inherit; }
+  nav { margin-top: 14px; }
+  nav button { padding: 4px 6px; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+  nav button[aria-pressed="true"] { color: var(--text); font-weight: 600; text-decoration: none; }
 </style>
 </head>
 <body>
@@ -31,13 +34,30 @@
   <h1 id="title">Sponsor Naru</h1>
   <a class="btn github" href="https://github.com/sponsors/onmcore">GitHub Sponsors</a>
   <a class="btn kofi" href="https://ko-fi.com/onmcore">Ko-fi</a>
-  <footer><a href="https://github.com/onmcore/naru-releases">Naru</a></footer>
+  <footer><a href="https://github.com/onmcore/naru-releases">Naru</a>
+    <nav>
+      <button type="button" data-lang="en" lang="en">English</button>
+      <button type="button" data-lang="ko" lang="ko">한국어</button>
+    </nav>
+  </footer>
 </main>
 <script>
-  if (navigator.language.startsWith("ko")) {
-    document.documentElement.lang = "ko";
-    document.title = document.getElementById("title").textContent = "Naru 후원하기";
+  const titles = { en: "Sponsor Naru", ko: "Naru 후원하기" };
+  const key = "naru-sponsor-lang";
+  const buttons = document.querySelectorAll("[data-lang]");
+  function show(lang) {
+    document.documentElement.lang = lang;
+    document.title = document.getElementById("title").textContent = titles[lang];
+    buttons.forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   }
+  // Only an explicit choice is saved; otherwise the browser language applies.
+  buttons.forEach((b) => b.addEventListener("click", () => {
+    show(b.dataset.lang);
+    try { localStorage.setItem(key, b.dataset.lang); } catch {}
+  }));
+  let saved = null;
+  try { saved = localStorage.getItem(key); } catch {}
+  show([saved, navigator.language.slice(0, 2)].find((l) => Object.hasOwn(titles, l)) ?? "en");
 </script>
 </body>
 </html>
