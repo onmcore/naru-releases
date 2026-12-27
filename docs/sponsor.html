@@ -23,9 +23,8 @@
   .kofi { background: #c9403d; }
   footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
   footer a { color: inherit; }
-  nav { margin-top: 14px; }
-  nav button { padding: 4px 6px; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
-  nav button[aria-pressed="true"] { color: var(--text); font-weight: 600; text-decoration: none; }
+  select { display: block; margin: 16px auto 0; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--card); color: var(--text); font: inherit; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -35,37 +34,64 @@
   <a class="btn github" id="github" href="https://github.com/sponsors/onmcore">Sponsor on GitHub</a>
   <a class="btn kofi" id="kofi" href="https://ko-fi.com/onmcore">Support on Ko-fi</a>
   <footer><a href="https://github.com/onmcore/naru-releases">Naru</a>
-    <nav>
-      <button type="button" data-lang="en" lang="en">English</button>
-      <button type="button" data-lang="ko" lang="ko">한국어</button>
-      <button type="button" data-lang="ja" lang="ja">日本語</button>
-      <button type="button" data-lang="de" lang="de">Deutsch</button>
-    </nav>
+    <select id="lang" aria-label="Language"></select>
   </footer>
 </main>
 <script>
+  // code: [language name, title, GitHub button, Ko-fi button]
   const text = {
-    en: { title: "Sponsor Naru", github: "Sponsor on GitHub", kofi: "Support on Ko-fi" },
-    ko: { title: "Naru 후원하기", github: "GitHub Sponsors로 후원하기", kofi: "Ko-fi로 후원하기" },
-    ja: { title: "Naru を支援する", github: "GitHub Sponsors で支援する", kofi: "Ko-fi で支援する" },
-    de: { title: "Naru unterstützen", github: "Auf GitHub Sponsors unterstützen", kofi: "Auf Ko-fi unterstützen" },
+    en: ["English", "Sponsor Naru", "Sponsor on GitHub", "Support on Ko-fi"],
+    ko: ["한국어", "Naru 후원하기", "GitHub Sponsors로 후원하기", "Ko-fi로 후원하기"],
+    ja: ["日本語", "Naru を支援する", "GitHub Sponsors で支援する", "Ko-fi で支援する"],
+    "zh-Hans": ["简体中文", "赞助 Naru", "通过 GitHub Sponsors 赞助", "通过 Ko-fi 赞助"],
+    "zh-Hant": ["繁體中文", "贊助 Naru", "透過 GitHub Sponsors 贊助", "透過 Ko-fi 贊助"],
+    de: ["Deutsch", "Naru unterstützen", "Auf GitHub Sponsors unterstützen", "Auf Ko-fi unterstützen"],
+    fr: ["Français", "Soutenir Naru", "Soutenir sur GitHub Sponsors", "Soutenir sur Ko-fi"],
+    es: ["Español", "Apoyar a Naru", "Apoyar en GitHub Sponsors", "Apoyar en Ko-fi"],
+    it: ["Italiano", "Sostieni Naru", "Sostieni su GitHub Sponsors", "Sostieni su Ko-fi"],
+    pt: ["Português (Brasil)", "Apoiar o Naru", "Apoiar no GitHub Sponsors", "Apoiar no Ko-fi"],
+    nl: ["Nederlands", "Steun Naru", "Steun via GitHub Sponsors", "Steun via Ko-fi"],
+    pl: ["Polski", "Wesprzyj Naru", "Wesprzyj przez GitHub Sponsors", "Wesprzyj na Ko-fi"],
+    cs: ["Čeština", "Podpořit Naru", "Podpořit přes GitHub Sponsors", "Podpořit přes Ko-fi"],
+    ru: ["Русский", "Поддержать Naru", "Поддержать через GitHub Sponsors", "Поддержать на Ko-fi"],
+    uk: ["Українська", "Підтримати Naru", "Підтримати через GitHub Sponsors", "Підтримати на Ko-fi"],
+    tr: ["Türkçe", "Naru'yu destekle", "GitHub Sponsors ile destekle", "Ko-fi ile destekle"],
+    vi: ["Tiếng Việt", "Ủng hộ Naru", "Ủng hộ qua GitHub Sponsors", "Ủng hộ qua Ko-fi"],
+    id: ["Bahasa Indonesia", "Dukung Naru", "Dukung lewat GitHub Sponsors", "Dukung lewat Ko-fi"],
   };
   const key = "naru-sponsor-lang";
-  const buttons = document.querySelectorAll("[data-lang]");
-  function show(lang) {
-    document.documentElement.lang = lang;
-    document.title = text[lang].title;
-    for (const id in text[lang]) document.getElementById(id).textContent = text[lang][id];
-    buttons.forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  const select = document.getElementById("lang");
+  for (const code in text) select.add(new Option(text[code][0], code));
+
+  function match(tag) {
+    if (!tag) return;
+    const l = new Intl.Locale(tag).maximize();
+    return [l.language, `${l.language}-${l.script}`].find((c) => Object.hasOwn(text, c));
   }
-  // Only an explicit choice is saved; otherwise the browser language applies.
-  buttons.forEach((b) => b.addEventListener("click", () => {
-    show(b.dataset.lang);
-    try { localStorage.setItem(key, b.dataset.lang); } catch {}
-  }));
-  let saved = null;
-  try { saved = localStorage.getItem(key); } catch {}
-  show([saved, navigator.language.slice(0, 2)].find((l) => Object.hasOwn(text, l)) ?? "en");
+  function show(lang) {
+    select.value = lang;
+    document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
+    const [, title, github, kofi] = text[lang];
+    document.title = title;
+    Object.entries({ title, github, kofi }).forEach(([id, s]) => (document.getElementById(id).textContent = s));
+  }
+  // Only an explicit choice is saved.
+  select.addEventListener("change", () => {
+    show(select.value);
+    try { localStorage.setItem(key, select.value); } catch {}
+  });
+  // Naru passes its own language; then the saved choice, then the browser.
+  const wanted = [new URLSearchParams(location.search).get("lang")];
+  try { wanted.push(localStorage.getItem(key)); } catch {}
+  wanted.push(...navigator.languages);
+  let first = "en";
+  for (const tag of wanted) {
+    try {
+      const found = match(tag);
+      if (found) { first = found; break; }
+    } catch {}
+  }
+  show(first);
 </script>
 </body>
 </html>
