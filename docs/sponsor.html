@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sponsor Naru</title>
+<link rel="icon" type="image/png" href="assets/naru-icon.png" />
+<style>
+  :root { color-scheme: light dark; --bg: #f5f6f7; --card: #fff; --text: #1b1d20; --muted: #5d636b; --border: #dfe2e6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #14171b; --card: #1b1f24; --text: #e6e8ea; --muted: #949ba4; --border: #2b3138; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 32px 16px;
+    background: var(--bg); color: var(--text); font-family: "Segoe UI", "Malgun Gothic", system-ui, sans-serif; }
+  main { width: 100%; max-width: 440px; padding: 40px 32px 28px; text-align: center;
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px; }
+  img { width: 72px; height: 72px; }
+  h1 { font-size: 24px; margin: 16px 0 28px; }
+  .btn { display: block; margin-top: 12px; padding: 14px 20px; border-radius: 10px; font-weight: 600; text-decoration: none; color: #fff; }
+  .btn:hover, .btn:focus-visible { filter: brightness(1.1); }
+  .github { background: #bf3989; }
+  .kofi { background: #c9403d; }
+  footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <img src="assets/naru-icon.png" alt="" />
+  <h1 id="title">Sponsor Naru</h1>
+  <a class="btn github" href="https://github.com/sponsors/onmcore">GitHub Sponsors</a>
+  <a class="btn kofi" href="https://ko-fi.com/onmcore">Ko-fi</a>
+  <footer><a href="https://github.com/onmcore/naru-releases">Naru</a></footer>
+</main>
+<script>
+  if (navigator.language.startsWith("ko")) {
+    document.documentElement.lang = "ko";
+    document.title = document.getElementById("title").textContent = "Naru 후원하기";
+  }
+</script>
+</body>
+</html>
