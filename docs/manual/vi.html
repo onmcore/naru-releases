@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hướng dẫn sử dụng Naru</title>
+<meta name="description" content="Naru là ứng dụng truy cập từ xa dành cho Windows. SSH, truyền tệp, S3, Máy tính từ xa, VNC, Telnet, cổng nối tiếp và shell cục bộ đều mở dưới dạng thẻ trong cùng một cửa sổ." />
+<link rel="icon" type="image/png" href="../assets/naru-icon.png" />
+<link rel="stylesheet" href="manual.css" />
+<link rel="alternate" hreflang="en" href="https://onmcore.github.io/naru-releases/manual/en.html" />
+<link rel="alternate" hreflang="ko" href="https://onmcore.github.io/naru-releases/manual/ko.html" />
+<link rel="alternate" hreflang="ja" href="https://onmcore.github.io/naru-releases/manual/ja.html" />
+<link rel="alternate" hreflang="zh-Hans" href="https://onmcore.github.io/naru-releases/manual/zh-Hans.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://onmcore.github.io/naru-releases/manual/zh-Hant.html" />
+<link rel="alternate" hreflang="de" href="https://onmcore.github.io/naru-releases/manual/de.html" />
+<link rel="alternate" hreflang="fr" href="https://onmcore.github.io/naru-releases/manual/fr.html" />
+<link rel="alternate" hreflang="es" href="https://onmcore.github.io/naru-releases/manual/es.html" />
+<link rel="alternate" hreflang="it" href="https://onmcore.github.io/naru-releases/manual/it.html" />
+<link rel="alternate" hreflang="pt-BR" href="https://onmcore.github.io/naru-releases/manual/pt-BR.html" />
+<link rel="alternate" hreflang="nl" href="https://onmcore.github.io/naru-releases/manual/nl.html" />
+<link rel="alternate" hreflang="pl" href="https://onmcore.github.io/naru-releases/manual/pl.html" />
+<link rel="alternate" hreflang="cs" href="https://onmcore.github.io/naru-releases/manual/cs.html" />
+<link rel="alternate" hreflang="ru" href="https://onmcore.github.io/naru-releases/manual/ru.html" />
+<link rel="alternate" hreflang="uk" href="https://onmcore.github.io/naru-releases/manual/uk.html" />
+<link rel="alternate" hreflang="tr" href="https://onmcore.github.io/naru-releases/manual/tr.html" />
+<link rel="alternate" hreflang="vi" href="https://onmcore.github.io/naru-releases/manual/vi.html" />
+<link rel="alternate" hreflang="id" href="https://onmcore.github.io/naru-releases/manual/id.html" />
+</head>
+<body>
+<header>
+  <a class="brand" href="#"><img src="../assets/naru-icon.png" alt="" />Naru</a>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt-BR">Português (Brasil)</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="tr">Türkçe</option><option value="vi" selected>Tiếng Việt</option><option value="id">Bahasa Indonesia</option></select>
+  <a class="download" href="https://github.com/onmcore/naru-releases/releases/latest">Tải xuống</a>
+</header>
+<div class="page">
+<details class="toc" open><summary>Mục lục</summary><nav aria-label="Mục lục"><ol><li><a href="#install">Cài đặt và khởi động</a></li><li><a href="#window">Cửa sổ chính</a></li><li><a href="#sessions">Phiên</a></li><li><a href="#ssh">SSH</a></li><li><a href="#terminal">Terminal</a></li><li><a href="#server">tmux và container trên máy chủ</a></li><li><a href="#files">Tệp</a></li><li><a href="#rdp">Máy tính từ xa</a></li><li><a href="#vnc">VNC</a></li><li><a href="#others">Telnet, cổng nối tiếp và shell cục bộ</a></li><li><a href="#split">Thẻ và chia màn hình</a></li><li><a href="#ai">AI</a></li><li><a href="#accounts">Tài khoản và mật khẩu</a></li><li><a href="#pcs">Dùng trên nhiều máy tính</a></li><li><a href="#settings">Cài đặt và cập nhật</a></li><li><a href="#shortcuts">Phím tắt</a></li><li><a href="#trouble">Xử lý sự cố</a></li><li><a href="#data">Dữ liệu và gỡ cài đặt</a></li></ol></nav></details>
+<main>
+<h1>Hướng dẫn sử dụng Naru</h1>
+<p>Naru là ứng dụng truy cập từ xa dành cho Windows. SSH, truyền tệp, S3, Máy tính từ xa, VNC, Telnet, cổng nối tiếp và shell cục bộ đều mở dưới dạng thẻ trong cùng một cửa sổ.</p>
+<h2 id="install">Cài đặt và khởi động</h2>
+<p>Bạn cần Windows 10 64-bit trở lên. Tải trình cài đặt <code>naru_…_x64-setup.exe</code> từ <a href="https://github.com/onmcore/naru-releases/releases/latest">trang Releases</a>. Bạn có thể cài cho mọi người dùng trên máy hoặc chỉ cho mình.</p>
+<p>Windows có thể báo rằng đã bảo vệ máy tính của bạn, vì các tệp không có chứng chỉ ký mã Windows. Nếu bạn tải tệp từ trang Releases ở trên, hãy chọn <strong>Thông tin thêm</strong> rồi chọn <strong>Vẫn chạy</strong>.</p>
+<h3 id="first">Kết nối đầu tiên</h3>
+<ol>
+<li>Trong <b class="ui">Kết nối nhanh</b>, chọn loại kết nối và nhập địa chỉ, chẳng hạn <code>user@example.com</code>. Nếu không dùng cổng mặc định, hãy thêm cổng vào: <code>user@example.com:2222</code>.</li>
+<li>Bấm <b class="ui">Kết nối</b>.</li>
+<li>Lần đầu kết nối đến một máy chủ SSH, Naru hiển thị vân tay của khóa. Hãy so sánh với vân tay do quản trị viên máy chủ cung cấp, rồi bấm <b class="ui">Tin cậy và lưu</b>.</li>
+<li>Nhập mật khẩu. Bật <b class="ui">Lưu</b> để lưu mật khẩu ở dạng mã hóa.</li>
+</ol>
+<p>Để giữ kết nối trong danh sách, bấm chuột phải vào thẻ của nó và chọn <b class="ui">Lưu thành phiên</b>.</p>
+<h2 id="window">Cửa sổ chính</h2>
+<p><a class="shot" href="img/vi/home.png"><img src="img/vi/home.png" alt="Cửa sổ Naru với các phiên đã lưu bên trái và màn hình bắt đầu bên phải" loading="lazy" /></a></p>
+<ul>
+<li><strong>Bảng bên trái</strong>: chuyển giữa <b class="ui">Phiên</b>, <b class="ui">Tệp</b>, <b class="ui">Lệnh</b> và <b class="ui">Máy chủ</b> ở phía dưới. <b class="ui">Tệp</b> xuất hiện khi một thẻ hỗ trợ tệp đang kết nối, còn <b class="ui">Máy chủ</b> xuất hiện trong terminal SSH. Với màn hình từ xa, <b class="ui">Điều khiển màn hình</b> xuất hiện ở trên cùng.</li>
+<li><strong>Thẻ</strong>: mỗi thẻ là một kết nối, hoặc nhiều kết nối khi bạn chia thẻ. <code>+</code> mở thẻ mới.</li>
+<li><strong>Menu ☰</strong>: mọi thứ không hiện sẵn trên màn hình, như nhập, tài khoản, đồng bộ, cài đặt AI và ngôn ngữ.</li>
+<li><strong>Thanh trạng thái</strong>: địa chỉ, việc truyền tệp và các thông báo như <b class="ui">Hoàn tác</b> sau khi xóa. Trên máy chủ OpenSSH hoặc dropbear, thanh này còn hiển thị hệ điều hành của máy chủ.</li>
+</ul>
+<p>Dấu chấm trên biểu tượng của phiên cho biết trạng thái: màu xanh lá là đã kết nối, màu đỏ là đã ngắt kết nối. Dấu chấm bên phải tên là màu bạn đã chọn cho phiên đó.</p>
+<p><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> mở <b class="ui">Mở nhanh</b>. Gõ một phần tên để đến một phiên, thẻ hoặc lệnh, hoặc gõ <code>user@host</code> để kết nối.</p>
+<h2 id="sessions">Phiên</h2>
+<p>Phiên là một kết nối đã lưu. Bấm đúp để kết nối.</p>
+<p><a class="shot" href="img/vi/session.png"><img src="img/vi/session.png" alt="Cửa sổ phiên" loading="lazy" /></a></p>
+<ul>
+<li><strong>Tạo</strong>: bấm <code>+</code> trên bảng bên, hoặc nhấn <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>. Chọn loại ở trên cùng, điền host, rồi bấm <b class="ui">Lưu</b> hoặc <b class="ui">Lưu và kết nối</b>.</li>
+<li><strong>Sửa, nhân bản, xóa</strong>: bấm chuột phải vào phiên. Bạn có thể lấy lại phiên đã xóa bằng <b class="ui">Hoàn tác</b> trên thanh trạng thái.</li>
+<li><strong>Nhóm</strong>: bấm nút thư mục trên bảng bên để tạo nhóm, rồi kéo các phiên vào. Xóa nhóm vẫn giữ lại các phiên trong đó.</li>
+<li><strong>Thứ tự</strong>: kéo phiên và nhóm đến vị trí bạn muốn.</li>
+<li><strong>Màu và ghi chú</strong>: đặt trong cửa sổ phiên để phân biệt các máy chủ.</li>
+</ul>
+<h3 id="ssh-config">Nhập từ ứng dụng khác</h3>
+<p>Mở ☰ → <b class="ui">Nhập phiên…</b> rồi chọn PuTTY, MobaXterm, Xshell hoặc SSH config. Naru tìm chúng trên máy này; nếu không thấy, hãy chọn tệp hoặc thư mục. Chọn những mục cần nhập rồi lưu. Các tệp gốc không bị thay đổi.</p>
+<p>Khi nhập từ PuTTY, MobaXterm và Xshell, mật khẩu và cụm mật khẩu của khóa không được đọc, đường hầm và lệnh chạy sau khi đăng nhập không được chuyển sang. Phiên từng đi qua proxy hoặc host trung gian sẽ thành kết nối trực tiếp, nên ban đầu không được chọn.</p>
+<h2 id="ssh">SSH</h2>
+<p>Một kết nối SSH dùng cho cả terminal lẫn tệp, nên bạn chỉ cần đăng nhập một lần.</p>
+<h3 id="ssh-auth">Cách Naru đăng nhập</h3>
+<p>Với <b class="ui">Tự động</b>, Naru lần lượt thử:</p>
+<ol>
+<li>Tệp khóa được đặt trong phiên</li>
+<li>Các khóa trong SSH agent (Windows OpenSSH agent hoặc Pageant)</li>
+<li>Các khóa trong thư mục <code>.ssh</code>: <code>IdentityFile</code> mà <code>.ssh\config</code> chỉ định cho host này, nếu không có thì <code>id_rsa</code>, <code>id_ecdsa</code> và <code>id_ed25519</code></li>
+<li>Mật khẩu</li>
+</ol>
+<p>Vì vậy, nếu khóa của bạn nằm trong <code>.ssh</code> thì không cần thiết lập gì. Để dùng một khóa cụ thể, hãy mở phiên, vào <b class="ui">Xác thực</b> và chọn <b class="ui">Tệp khóa</b>. Nếu máy chủ yêu cầu mã dùng một lần, Naru sẽ hỏi bạn. Mã này không bao giờ được lưu.</p>
+<p>Một số máy chủ từ chối đăng nhập sau khi thử quá nhiều khóa. Khi đó, hãy chọn tệp khóa trong phiên hoặc tắt <b class="ui">Thử cả khóa trong SSH agent</b>.</p>
+<h3 id="host-key">Khi khóa host thay đổi</h3>
+<p>Naru chặn kết nối nếu khóa của máy chủ khác với khóa đã lưu. Có thể máy chủ đã được cài lại, hoặc có người đang chặn bắt kết nối. Hãy hỏi quản trị viên trước. Nếu thay đổi là thật, hãy xóa dòng cũ của máy chủ đó trong <code>.ssh\known_hosts</code> rồi kết nối lại.</p>
+<h3 id="jump">Host trung gian</h3>
+<p>Để đến một máy chủ thông qua máy chủ khác, hãy mở phiên, vào <b class="ui">Trung gian</b> và thêm một phiên đã lưu hoặc một địa chỉ. Bạn có thể nối nhiều chặng. Naru kiểm tra khóa host và đăng nhập ở từng chặng.</p>
+<h3 id="tunnels">Đường hầm</h3>
+<p>Thêm đường hầm trong phiên, ở mục <b class="ui">Đường hầm</b>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Loại</th>
+<th>Chức năng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Cục bộ</b></td>
+<td>Mở một cổng trên máy này, dẫn đến địa chỉ mà máy chủ truy cập được</td>
+</tr>
+<tr>
+<td><b class="ui">Từ xa</b></td>
+<td>Mở một cổng trên máy chủ, dẫn đến địa chỉ mà máy này truy cập được</td>
+</tr>
+<tr>
+<td><b class="ui">Động (SOCKS)</b></td>
+<td>Một proxy SOCKS5 trên máy này, đi ra ngoài qua máy chủ</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bật <b class="ui">Tự bật khi kết nối</b> để đường hầm tự mở. Khi đang kết nối, bạn bật và tắt đường hầm từ thanh trạng thái. Đường hầm đóng cùng với kết nối.</p>
+<h2 id="terminal">Terminal</h2>
+<ul>
+<li><strong>Sao chép</strong>: chọn bằng chuột rồi nhấn <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>. Bấm đúp để chọn một từ, bấm ba lần để chọn cả dòng.</li>
+<li><strong>Dán</strong>: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> hoặc bấm chuột phải. Nếu văn bản có nhiều dòng, Naru hiển thị nội dung và hỏi bạn trước.</li>
+<li><strong>Tìm</strong>: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>.</li>
+<li><strong>Mở liên kết</strong>: <kbd>Ctrl</kbd>+bấm vào địa chỉ web.</li>
+<li><strong>Cỡ chữ</strong>: <kbd>Ctrl</kbd>+<kbd>=</kbd>, <kbd>Ctrl</kbd>+<kbd>-</kbd>, và <kbd>Ctrl</kbd>+<kbd>0</kbd> để đặt lại.</li>
+<li><strong>Trong các chương trình có dùng chuột</strong> (vim, tmux và các chương trình khác): giữ <kbd>Shift</kbd> để chọn văn bản.</li>
+</ul>
+<p>Trong cửa sổ phiên, mục <b class="ui">Terminal</b> có cỡ phông, bảng màu, lịch sử cuộn, lệnh chạy sau khi đăng nhập và nhiều thiết lập khác. Với máy chủ dùng bảng mã tiếng Hàn kiểu cũ, hãy đặt <b class="ui">Bảng mã</b> thành EUC-KR.</p>
+<p>Khi mất kết nối, bấm <b class="ui">Kết nối lại</b>, hoặc bấm chuột phải vào thẻ và chọn lệnh đó. Nội dung trên màn hình vẫn được giữ lại.</p>
+<h3 id="reconnect">Tự động kết nối lại</h3>
+<p>Terminal SSH bị mất mạng sẽ tự kết nối lại, tối đa 8 lần. Dòng bên dưới terminal cho biết thời gian còn lại; bấm <b class="ui">Dừng</b> để kết thúc. Naru không kết nối lại phiên mà bạn đã kết thúc bằng cách đăng xuất hoặc gõ <code>exit</code>, cũng không kết nối lại khi máy chủ đóng kết nối. Nếu phải hỏi bạn điều gì, chẳng hạn mật khẩu, Naru sẽ dừng. Để tắt, chọn ☰ → <b class="ui">Tự động kết nối lại</b>. Máy tính từ xa cũng theo thiết lập này.</p>
+<h3 id="commands">Lệnh đã lưu</h3>
+<p>Lưu các lệnh hay dùng, rồi bấm vào một lệnh trong <b class="ui">Lệnh</b> trên bảng bên để chạy ở ô hiện tại. <b class="ui">Mở nhanh</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) cũng tìm được chúng.</p>
+<ul>
+<li>Tạo bằng <b class="ui">Lệnh mới</b> và xếp vào nhóm. Một lệnh có thể gồm nhiều dòng.</li>
+<li>Bấm chuột phải vào lệnh để chọn <b class="ui">Chạy</b>, <b class="ui">Chỉ chèn</b>, <b class="ui">Sửa</b> và <b class="ui">Xóa</b>. <b class="ui">Chỉ chèn</b> đặt lệnh vào dòng lệnh mà không nhấn Enter.</li>
+<li>Viết kiểu <code>[[port=8080]]</code> trong lệnh, Naru sẽ hỏi giá trị trước khi chạy và cho xem kết quả sau khi điền. Phần sau <code>=</code> là giá trị mặc định.</li>
+<li>Các lệnh được lưu không mã hóa. Đừng ghi mật khẩu vào đó.</li>
+</ul>
+<h3 id="broadcast">Nhập đồng thời</h3>
+<p>Chia một thẻ, rồi nhấn <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> hoặc chọn ☰ → <b class="ui">Nhập đồng thời</b> để gõ cùng lúc vào mọi ô terminal đang kết nối. Công tắc trên mỗi ô quyết định ô nào nhận; bấm <b class="ui">Tắt</b> trên thanh phía trên để kết thúc. Lệnh đã lưu cũng được gửi đến mọi ô đang nhận.</p>
+<h2 id="server">tmux và container trên máy chủ</h2>
+<p>Trong terminal SSH, mở <b class="ui">Máy chủ</b> trên bảng bên để xem các phiên tmux và container Docker hoặc Podman của máy chủ.</p>
+<ul>
+<li>Bấm vào một phiên tmux để gắn vào phiên đó trong thẻ mới. Bấm vào một container đang chạy để mở shell trong thẻ mới.</li>
+<li>Bấm chuột phải vào container để chọn <b class="ui">Xem nhật ký</b>, <b class="ui">Khởi động</b>, <b class="ui">Dừng</b>, <b class="ui">Khởi động lại</b> và các lệnh khác.</li>
+<li>Tạo phiên tmux bằng <b class="ui">Phiên mới</b>. Nhấn <kbd>F5</kbd> để đọc lại danh sách.</li>
+<li>Nếu bạn không có quyền dùng Docker, bấm <b class="ui">Xem bằng sudo</b>. Tài khoản của bạn phải dùng được sudo mà không cần mật khẩu.</li>
+</ul>
+<p>Trên máy chủ Windows, bạn chỉ thấy container Docker. Các thẻ mở theo cách này không có bảng tệp, cũng không dùng được chức năng AI làm việc trên máy chủ.</p>
+<h2 id="files">Tệp</h2>
+<p><a class="shot" href="img/vi/ssh.png"><img src="img/vi/ssh.png" alt="Terminal đang mở bảng tệp" loading="lazy" /></a></p>
+<p>Với phiên SSH, mở <b class="ui">Tệp</b> ở bảng bên trái (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>). Phiên SFTP, FTP và S3 hiển thị tệp trên toàn bộ thẻ.</p>
+<ul>
+<li><strong>Tải lên</strong>: kéo tệp hoặc thư mục từ File Explorer vào danh sách, hoặc dùng <b class="ui">Tải lên</b>.</li>
+<li><strong>Tải xuống</strong>: chọn các mục rồi bấm <b class="ui">Tải xuống</b>.</li>
+<li><strong>Đổi tên và xóa</strong>: <kbd>F2</kbd> và <kbd>Del</kbd>. Xóa thư mục sẽ xóa mọi thứ bên trong. Naru đếm các mục trước, hỏi bạn, rồi chỉ xóa những gì đã đếm. Naru không đi theo liên kết, và không xóa thư mục mà nó không đọc được hết. Tệp đã xóa trên máy chủ không thể khôi phục.</li>
+<li><strong>Sao chép đường dẫn</strong>: bấm chuột phải vào một mục rồi chọn <b class="ui">Sao chép đường dẫn</b>.</li>
+<li><strong>Tệp ẩn</strong>: <b class="ui">Hiện tệp ẩn</b>.</li>
+<li><strong>Đi theo thư mục của terminal</strong>: khi bạn <code>cd</code> trong terminal SSH, bảng tệp chuyển đến thư mục đó. Tắt bằng <b class="ui">Đi theo thư mục của terminal</b> ở hàng nút. Bảng tệp không đi theo ở những nơi như tmux, <code>sudo -i</code> hoặc ssh lồng bên trong.</li>
+</ul>
+<p>Nếu tệp đã tồn tại, Naru hỏi bạn muốn bỏ qua, đổi tên hay ghi đè. Việc truyền bị gián đoạn không làm hỏng tệp có sẵn. Bấm vào phần tóm tắt truyền tệp trên thanh trạng thái để xem tiến độ, hủy hoặc thử lại.</p>
+<h3 id="edit">Sửa tệp trên máy chủ</h3>
+<p>Bấm đúp vào tệp văn bản để mở bằng trình soạn thảo của bạn. Khi bạn lưu, Naru tải tệp lên. Lần đầu bạn chọn trình soạn thảo, sau đó đổi bằng <b class="ui">Trình soạn thảo…</b> trong menu của danh sách tệp. Tệp lớn hơn 10MB và tệp không phải văn bản sẽ được tải xuống thay vì mở. Bạn vẫn mở được chúng bằng <b class="ui">Sửa</b> trong menu chuột phải.</p>
+<ul>
+<li>Các tệp đang sửa hiện ở mục <b class="ui">Đang sửa</b> phía trên danh sách.</li>
+<li>Nếu trong lúc đó tệp trên máy chủ đã thay đổi, Naru hỏi trước khi ghi đè: <b class="ui">Ghi đè</b>, <b class="ui">Tải lên với tên khác</b> hoặc <b class="ui">Để sau</b>.</li>
+<li>Phần chưa tải lên được do mất kết nối sẽ được tải lên khi bạn kết nối lại. Sau khi khởi động lại ứng dụng, nó không tự tải lên mà hiện <b class="ui">Cần kiểm tra</b>. Bản sao chưa tải lên được giữ lại cho đến khi bạn chọn bỏ đi.</li>
+<li>Với SFTP và FTP, khi lưu, dữ liệu được ghi thẳng vào tệp trên máy chủ. Nếu mất kết nối trong lúc tải lên, tệp có thể bị cụt, nên hãy kết nối lại trong Naru và để nó tải cho xong.</li>
+</ul>
+<h3 id="ftp">FTP</h3>
+<p>Phiên FTP dùng <b class="ui">FTPS tường minh</b> trừ khi bạn chọn khác. <b class="ui">FTP không mã hóa</b> gửi mật khẩu và tệp mà không mã hóa, nên chỉ dùng trên mạng bạn tin tưởng.</p>
+<h3 id="s3">S3</h3>
+<p>Chọn S3 trong một phiên mới, rồi chọn <b class="ui">Dịch vụ</b>: AWS, Cloudflare R2 hoặc <b class="ui">Khác</b>. Tùy dịch vụ, điền <b class="ui">Khu vực</b>, <b class="ui">ID tài khoản</b> hoặc <b class="ui">Địa chỉ</b>, sau đó điền <b class="ui">Khóa truy cập</b> và <b class="ui">Khóa bí mật</b>. Nếu dùng thông tin xác thực tạm thời, điền thêm <b class="ui">Token phiên</b>. Để đi qua proxy HTTP, đặt <b class="ui">Proxy</b> trong mục <b class="ui">Nâng cao</b>, và nếu proxy cần đăng nhập thì chọn một tài khoản đã lưu ở <b class="ui">Tài khoản proxy</b>.</p>
+<ul>
+<li>Cấp trên cùng liệt kê các bucket của bạn. Nếu bạn không được phép liệt kê bucket, hãy điền tên bucket vào <b class="ui">Bucket</b> trong phiên.</li>
+<li>Trong danh sách bucket, bạn không thể tải lên, tạo thư mục, đổi tên hay xóa.</li>
+<li>Không đổi tên được thư mục, và cũng không đổi tên được tệp lớn hơn 5GB.</li>
+<li><b class="ui">Sao chép đường dẫn</b> sao chép dưới dạng <code>s3://my-bucket/file.txt</code>.</li>
+<li>Bấm chuột phải vào tệp và chọn <b class="ui">Sao chép liên kết chia sẻ…</b> để tạo liên kết dùng được trong <b class="ui">1 giờ</b>, <b class="ui">1 ngày</b> hoặc <b class="ui">7 ngày</b>.</li>
+</ul>
+<p><strong>Bất kỳ ai có liên kết chia sẻ đều tải được tệp đó.</strong> Liên kết đã tạo thì không thu hồi được. Liên kết tạo bằng thông tin xác thực tạm thời sẽ ngừng hoạt động khi thông tin đó hết hạn.</p>
+<h2 id="rdp">Máy tính từ xa</h2>
+<p>Dùng để kết nối đến máy tính Windows. Trên máy đó, hãy bật Máy tính từ xa trong Cài đặt → Hệ thống → Máy tính từ xa. Windows Home không nhận được kết nối Máy tính từ xa, nhưng vẫn kết nối được từ nó đến máy khác.</p>
+<h3 id="rdp-display">Nơi mở màn hình</h3>
+<p>Bấm ▾ bên cạnh phiên, hoặc bấm chuột phải vào phiên.</p>
+<ul>
+<li><b class="ui">Trong tab</b>: hiển thị bên trong cửa sổ Naru. Độ phân giải từ xa thay đổi theo kích thước thẻ.</li>
+<li><b class="ui">Toàn màn hình</b>: phủ kín màn hình bạn chọn.</li>
+<li><b class="ui">Mọi màn hình</b>: trải trên tất cả màn hình.</li>
+</ul>
+<p>Naru ghi nhớ lựa chọn của bạn cho lần sau. Bạn có thể chuyển đổi khi đang kết nối; chuyển sang hoặc rời khỏi <b class="ui">Mọi màn hình</b> sẽ kết nối lại.</p>
+<h3 id="bar">Thanh công cụ khi toàn màn hình</h3>
+<p>Ở chế độ toàn màn hình, một thanh nhỏ ghi tên kết nối nằm ở trên cùng. Di chuột lên thanh để thấy phần còn lại:</p>
+<ul>
+<li>Nút quay về thẻ</li>
+<li>Ghim. Khi bỏ ghim, thanh sẽ ẩn cho đến khi bạn đưa chuột lên mép trên</li>
+<li><b class="ui">Vị trí thanh</b>: trái, giữa hoặc phải</li>
+<li><b class="ui">Điều khiển màn hình</b></li>
+<li>Các thẻ đang mở khác, để bạn chuyển qua mà không cần thoát toàn màn hình</li>
+</ul>
+<p>Trỏ vào biểu tượng danh sách để mở các thẻ khác, trỏ vào biểu tượng thanh trượt để mở phần cài đặt. Phiên bạn chọn trên thanh hiện ra đúng như cách bạn đang dùng nó.</p>
+<p>Khi một phiên đang ở chế độ toàn màn hình, thẻ của phiên hiển thị màn hình đang dùng. Nhấp vào thẻ để chuyển đến toàn màn hình.</p>
+<h3 id="clipboard">Bảng nhớ tạm và ảnh chụp màn hình</h3>
+<p>Sao chép ở một bên và dán ở bên kia. Văn bản, hình ảnh và tệp đều truyền được giữa máy này và máy từ xa. Chính sách công ty trên máy từ xa có thể chặn chức năng này.</p>
+<p>Trong thẻ, <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> chụp màn hình trên máy này.</p>
+<p>Bàn phím trong <b class="ui">Điều khiển màn hình</b> gửi những phím mà máy này thường nhận trước. Bật đèn trên một phím thì phím đó luôn được gửi đến máy từ xa, kể cả khi nhấn trên bàn phím thật. Khi toàn màn hình, mọi đèn đều bật sẵn; trỏ vào biểu tượng bàn phím trên thanh để xem.</p>
+<p>Các phím gồm Win, PrtSc, Alt+Tab, Alt+Esc, Ctrl+Esc và Ctrl+Shift+Esc. Giữ Shift, Ctrl hoặc Alt trên bàn phím thật rồi bấm vào một phím để gửi cùng lúc. <b class="ui">Màn hình bảo mật</b> gửi Ctrl+Alt+Del, còn <b class="ui">Khóa</b> khóa máy từ xa.</p>
+<h3 id="rdp-more">Thiết lập khác</h3>
+<p>Mục <b class="ui">Nâng cao</b> trong cửa sổ phiên có âm thanh, độ sâu màu, chia sẻ ổ đĩa của máy này và địa chỉ gateway.</p>
+<h2 id="vnc">VNC</h2>
+<p><a class="shot" href="img/vi/vnc.png"><img src="img/vi/vnc.png" alt="Màn hình VNC với Điều khiển màn hình ở bảng bên trái" loading="lazy" /></a></p>
+<p>Dùng cho máy Mac, Linux và các máy tính khác đang chạy máy chủ VNC.</p>
+<p><strong>Kết nối đến máy Mac</strong>: trên máy Mac, bật Chia sẻ màn hình trong Cài đặt hệ thống → Cài đặt chung → Chia sẻ. Trong Naru, nhập tên người dùng và mật khẩu của máy Mac.</p>
+<p><b class="ui">Điều khiển màn hình</b> ở đầu bảng bên trái gồm:</p>
+<ul>
+<li><b class="ui">Màn hình</b>: hiển thị một màn hình hoặc tất cả</li>
+<li><b class="ui">Vừa cửa sổ</b></li>
+<li><b class="ui">Lấy bảng nhớ tạm</b> và <b class="ui">Gửi bảng nhớ tạm</b></li>
+<li><b class="ui">Chỉ xem</b>: chỉ theo dõi, không gửi thao tác phím hay chuột</li>
+<li>Ctrl+Alt+Del</li>
+</ul>
+<p>Bản thân VNC không được mã hóa. Khi ở ngoài mạng tin cậy, hãy đặt <b class="ui">Qua SSH</b> trong phiên để đi qua một trong các phiên SSH của bạn. Chế độ toàn màn hình hoạt động giống như ở <a href="#rdp-display">Máy tính từ xa</a>.</p>
+<h2 id="others">Telnet, cổng nối tiếp và shell cục bộ</h2>
+<ul>
+<li><strong>Telnet</strong>: dành cho thiết bị cũ. Không được mã hóa.</li>
+<li><strong>Cổng nối tiếp</strong>: chọn cổng và tốc độ. Đặt <b class="ui">Chẵn lẻ</b>, <b class="ui">Điều khiển luồng</b> và các thông số còn lại ở mục <b class="ui">Đường truyền</b> cho khớp với thiết bị. Bấm chuột phải vào thẻ để dùng <b class="ui">Gửi Break</b>.</li>
+<li><strong>Shell cục bộ</strong>: PowerShell, Command Prompt và WSL mở từ màn hình bắt đầu hoặc menu ☰. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> mở shell đầu tiên.</li>
+</ul>
+<h2 id="split">Thẻ và chia màn hình</h2>
+<p><a class="shot" href="img/vi/split.png"><img src="img/vi/split.png" alt="Một thẻ được chia thành bốn ô" loading="lazy" /></a></p>
+<ul>
+<li>Chia ô hiện tại bằng <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> (sang phải) hoặc <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> (xuống dưới), hoặc chọn lưới tối đa chín ô bằng <b class="ui">Chia</b> trong menu ☰.</li>
+<li>Kéo một thẻ vào ô để đặt nó ở đó. Kéo ô lên thanh thẻ để biến nó thành thẻ trở lại.</li>
+<li>Di chuyển giữa các ô bằng <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Mũi tên</kbd>. Kéo đường viền để đổi kích thước.</li>
+<li>Bấm chuột phải vào thẻ và chọn <b class="ui">Sang cửa sổ mới</b> để chuyển nó sang cửa sổ khác. Kết nối vẫn được giữ.</li>
+<li><kbd>F11</kbd> cho cửa sổ Naru phủ kín toàn bộ màn hình.</li>
+</ul>
+<h3 id="layouts">Lưu bố cục</h3>
+<p>Nếu bạn thường mở cùng các máy chủ cạnh nhau, hãy bấm chuột phải vào thẻ đã chia và chọn <b class="ui">Lưu bố cục</b>. Bố cục xuất hiện trong danh sách phiên, và chỉ cần bấm đúp là mọi ô cùng kết nối. Trước đó, hãy lưu từng kết nối thành phiên. Dùng <b class="ui">Tất cả</b>, <b class="ui">Phiên</b> và <b class="ui">Bố cục</b> phía trên danh sách để lọc.</p>
+<h2 id="ai">AI</h2>
+<p>Naru dùng Claude Code hoặc Codex mà bạn đã cài và đăng nhập trên máy này. Ban đầu chức năng này tắt. Mở ☰ → <b class="ui">Cài đặt AI…</b>, chọn <b class="ui">Trợ lý</b> rồi bấm <b class="ui">Lưu</b>. Bạn cũng có thể chọn chương trình, mô hình và mức suy luận tại đó.</p>
+<h3 id="ai-ask">Hỏi từ terminal</h3>
+<p>Nhấn <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> trong terminal và gõ câu hỏi. Chọn đầu ra trước để gửi kèm.</p>
+<ul>
+<li>Những gì được gửi: câu hỏi của bạn, môi trường (shell trên máy này, hoặc hệ điều hành và shell đăng nhập của máy chủ) và phần đầu ra đã chọn. Claude Code gửi thêm email của tài khoản đang đăng nhập và đường dẫn thư mục làm việc (trong đó có tên người dùng Windows của bạn).</li>
+<li>Naru không thêm mật khẩu đã lưu hay địa chỉ máy chủ. Naru che những gì trông giống mật khẩu hoặc khóa trong đầu ra, nhưng không thể bắt được hết. <strong>Hãy kiểm tra nội dung hiển thị trước khi gửi.</strong></li>
+<li>Lệnh trong câu trả lời chỉ được đưa vào dòng lệnh khi bạn bấm <b class="ui">Chèn vào dòng lệnh</b>. Lệnh không bao giờ tự chạy.</li>
+</ul>
+<h3 id="ai-work">Để AI làm việc trên máy chủ của bạn</h3>
+<p>AI CLI của bạn có thể chạy lệnh trên các máy chủ mà bạn đang kết nối trong Naru.</p>
+<ol>
+<li>Trong <b class="ui">Cài đặt AI…</b>, bật <b class="ui">Làm việc trên máy chủ</b>.</li>
+<li>Trong cùng cửa sổ, bấm <b class="ui">Kết nối</b> cho Claude Code hoặc Codex.</li>
+<li>Bấm <b class="ui">Lưu</b>.</li>
+<li>Mở một terminal SSH trong Naru và chọn chế độ cho thẻ đó ở thanh trạng thái.</li>
+<li>Yêu cầu AI CLI làm công việc trên máy chủ.</li>
+</ol>
+<p>Bạn chọn chế độ cho từng thẻ, và chế độ không được giữ lại khi khởi động lại ứng dụng.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Chế độ</th>
+<th>Chức năng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Tắt</b></td>
+<td>Không giao việc gì (mặc định)</td>
+</tr>
+<tr>
+<td><b class="ui">Luôn hỏi</b></td>
+<td>Hỏi với mọi lệnh</td>
+</tr>
+<tr>
+<td><b class="ui">Tự chạy lệnh chỉ đọc</b></td>
+<td>Chạy các lệnh chỉ tra cứu và hỏi với các lệnh còn lại</td>
+</tr>
+<tr>
+<td><b class="ui">Chỉ hỏi khi rủi ro</b></td>
+<td>Chỉ hỏi khi lệnh có vẻ rủi ro, như xóa, ghi vào tệp, <code>sudo</code>, bất cứ điều gì có thể liên quan đến thông tin bí mật, hoặc lệnh chạy sau khi đọc đầu ra của máy chủ khác</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Các chế độ tự động luôn hỏi nếu máy chủ là Windows hoặc không rõ hệ điều hành. Chúng chỉ đánh giá qua nội dung chữ của lệnh, nên có thể bỏ sót.</li>
+<li>Khi cần hỏi, lệnh hiện bên dưới terminal. Bấm <b class="ui">Chạy một lần</b> hoặc <b class="ui">Từ chối</b>. Ở <b class="ui">Duyệt tại</b>, bạn có thể chuyển sang <b class="ui">Bảng bên phải</b>.</li>
+<li>Đầu ra của lệnh được gửi đến AI sau khi che những gì trông giống bí mật và cắt bớt phần quá dài.</li>
+<li>AI CLI của bạn cũng có thể hỏi bạn thêm một lần nữa. Với Codex, yêu cầu có thể thất bại nếu bạn không trả lời trong 60 giây.</li>
+<li>Mở <b class="ui">Nhật ký</b> từ menu chế độ trên thanh trạng thái, và xóa nó trong <b class="ui">Cài đặt AI…</b>. Nhật ký lưu lệnh đã che và kết quả, không lưu đầu ra.</li>
+</ul>
+<h2 id="accounts">Tài khoản và mật khẩu</h2>
+<p><a class="shot" href="img/vi/accounts.png"><img src="img/vi/accounts.png" alt="Cửa sổ tài khoản" loading="lazy" /></a></p>
+<p>Tài khoản là một tên người dùng và mật khẩu mà nhiều phiên có thể dùng chung. Mở ☰ → <b class="ui">Tài khoản và mật khẩu…</b>.</p>
+<ul>
+<li>Khi bạn đăng nhập và lưu mật khẩu, Naru tạo tài khoản. Các phiên có cùng tên người dùng và mật khẩu dùng chung một tài khoản.</li>
+<li>Nếu mật khẩu đã đổi, hãy nhập mật khẩu mới khi được hỏi và để <b class="ui">Lưu</b> ở trạng thái bật. Mật khẩu đã lưu được cập nhật sau khi đăng nhập thành công.</li>
+<li>Cửa sổ này cho biết phiên nào đang dùng từng tài khoản. Nếu bạn sửa một tài khoản tại đây, thay đổi áp dụng cho tất cả các phiên đó.</li>
+</ul>
+<h3 id="master">Mật khẩu chính</h3>
+<p>Mật khẩu được mã hóa trên máy này, còn khóa được giữ trong tài khoản Windows của bạn. Hãy đặt <b class="ui">Mật khẩu chính</b> nếu bạn muốn mở kho mật khẩu trên máy khác hoặc sau khi cài lại Windows.</p>
+<p>Nếu kho mật khẩu đang khóa mà bạn quên mật khẩu chính thì không thể khôi phục. Bạn chỉ có thể tạo kho mới.</p>
+<h2 id="pcs">Dùng trên nhiều máy tính</h2>
+<h3 id="sync">Đồng bộ máy tính</h3>
+<p><a class="shot" href="img/vi/sync.png"><img src="img/vi/sync.png" alt="Cửa sổ đồng bộ máy tính đang hiện số ghép nối" loading="lazy" /></a></p>
+<p>Hai máy tính trong cùng một mạng có thể dùng chung phiên, nhóm, tài khoản kèm mật khẩu, bố cục và lệnh đã lưu. Hai máy kết nối trực tiếp với nhau và dữ liệu truyền đi được mã hóa. Không có gì đi qua máy chủ. Chức năng đồng bộ tắt cho đến khi bạn bật.</p>
+<ol>
+<li>Trên cả hai máy, mở ☰ → <b class="ui">Đồng bộ máy tính…</b> và bật <b class="ui">Đồng bộ</b>.</li>
+<li>Nếu Tường lửa Windows hỏi, hãy cho phép truy cập đối với loại mạng bạn đang dùng.</li>
+<li>Bấm <b class="ui">Thêm máy</b> trên cả hai máy, rồi trên một máy bấm <b class="ui">Kết nối</b> bên cạnh máy kia.</li>
+<li>Cả hai máy hiện một con số. Nếu hai số giống nhau, bấm <b class="ui">Giống</b> trên cả hai.</li>
+</ol>
+<p>Sau đó, mọi thay đổi xuất hiện ngay trên máy kia. Thay đổi thực hiện khi một máy đang tắt sẽ được khớp vào lần tới khi cả hai máy cùng chạy Naru. Với mỗi phiên và tài khoản, thay đổi mới nhất được giữ lại, và thao tác xóa cũng được chuyển sang.</p>
+<ul>
+<li>Nếu máy kia không có trong danh sách, hãy nhập địa chỉ IP của nó vào <b class="ui">Tìm theo địa chỉ</b>.</li>
+<li>Để ngừng đồng bộ, bấm <b class="ui">Hủy ghép nối</b> trên <strong>cả hai</strong> máy. Các thiết lập đã nhận vẫn được giữ.</li>
+<li>Tệp khóa, khóa host đã tin cậy và thiết lập cửa sổ như ngôn ngữ không được đồng bộ.</li>
+<li>Hãy giữ đồng hồ trên cả hai máy chính xác, vì thời gian quyết định thay đổi nào mới hơn.</li>
+<li>Máy chạy 0.5.0 không hiển thị phiên S3 và lệnh đã lưu, nhưng chúng không bị mất. Hãy cập nhật cả hai máy.</li>
+</ul>
+<h3 id="export">Xuất và nhập</h3>
+<p>☰ → <b class="ui">Xuất phiên…</b> lưu các phiên vào tệp, và <b class="ui">Nhập phiên…</b> đọc tệp đó trên máy khác. Bật <b class="ui">Kèm mật khẩu</b> để xuất cả mật khẩu. Khi đó tệp được mã hóa bằng cụm mật khẩu bạn chọn. Tệp khóa riêng tư, bố cục, lệnh đã lưu và tài khoản proxy S3 không được đưa vào.</p>
+<h2 id="settings">Cài đặt và cập nhật</h2>
+<ul>
+<li><strong>Ngôn ngữ</strong>: ☰ → <b class="ui">Ngôn ngữ</b>. <b class="ui">Hệ thống</b> dùng theo Windows.</li>
+<li><strong>Bảng bên</strong>: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> để ẩn hoặc hiện. <b class="ui">Vị trí bảng</b> chuyển bảng sang trái hoặc phải.</li>
+<li><strong>Cập nhật</strong>: Naru kiểm tra mỗi ngày một lần và hiện một nút trên thanh tiêu đề khi có phiên bản mới. Không có gì được tải xuống cho đến khi bạn bấm nút. Để kiểm tra ngay, chọn ☰ → <b class="ui">Kiểm tra cập nhật</b>.</li>
+</ul>
+<h2 id="shortcuts">Phím tắt</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Phím</th>
+<th>Thao tác</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td>
+<td><b class="ui">Mở nhanh</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td>
+<td><b class="ui">Thẻ mới</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></td>
+<td><b class="ui">Phiên mới</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></td>
+<td><b class="ui">Shell cục bộ</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td>
+<td><b class="ui">Đóng thẻ</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd></td>
+<td>Thẻ tiếp theo hoặc trước đó</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>1</kbd> … <kbd>Ctrl</kbd>+<kbd>9</kbd></td>
+<td>Đến thẻ có số đó</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd></td>
+<td><b class="ui">Chia sang phải</b>, <b class="ui">Chia xuống dưới</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Mũi tên</kbd></td>
+<td>Sang ô khác</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd></td>
+<td>Ẩn hoặc hiện bảng bên</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td>
+<td><b class="ui">Đổi nội dung bảng</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd></td>
+<td>Menu ☰</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td>
+<td>Menu của thẻ hiện tại</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td>
+<td><b class="ui">Tìm trong terminal</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd></td>
+<td><b class="ui">Hỏi AI</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd></td>
+<td><b class="ui">Nhập đồng thời</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td>
+<td>Sao chép và dán trong terminal</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>=</kbd>, <kbd>Ctrl</kbd>+<kbd>-</kbd>, <kbd>Ctrl</kbd>+<kbd>0</kbd></td>
+<td>Chữ to hơn, nhỏ hơn, đặt lại</td>
+</tr>
+<tr>
+<td><kbd>F11</kbd></td>
+<td>Phủ kín toàn bộ màn hình</td>
+</tr>
+</tbody>
+</table></div>
+<p>Khi màn hình từ xa đang nhận bàn phím, các phím được gửi đến máy từ xa. Bấm ra ngoài màn hình đó để dùng phím tắt của Naru.</p>
+<h2 id="trouble">Xử lý sự cố</h2>
+<p><strong>Kết nối thất bại hoặc hết thời gian chờ.</strong> Kiểm tra địa chỉ và cổng, đồng thời bảo đảm máy chủ đang bật và truy cập được từ mạng này. VPN hoặc tường lửa có thể đang cản trở.</p>
+<p><strong>Khóa SSH của tôi không được dùng.</strong> Nếu phiên không chỉ định tệp khóa, Naru dùng tối đa ba khóa trong <code>.ssh</code>. Nếu khóa của bạn có tên khác, hãy chọn nó ở mục <b class="ui">Xác thực</b> trong phiên.</p>
+<p><strong>Máy tính từ xa không kết nối được.</strong> Kiểm tra xem Máy tính từ xa đã bật và máy không ở chế độ ngủ. Nếu máy đó đăng nhập bằng tài khoản Microsoft, hãy dùng địa chỉ email đầy đủ làm tên người dùng.</p>
+<p><strong>Sao chép và dán không hoạt động trong Máy tính từ xa.</strong> Kiểm tra xem <b class="ui">Bảng nhớ tạm</b> đã bật trong mục <b class="ui">Nâng cao</b> của phiên chưa. Nếu ứng dụng Máy tính từ xa của Windows cũng không sao chép được, thì chính sách của máy từ xa đang chặn.</p>
+<p><strong>Màn hình máy Mac chậm.</strong> Bật <b class="ui">Vừa cửa sổ</b> để máy Mac gửi hình nhỏ hơn, và dùng mạng có dây nếu được.</p>
+<p><strong>Đồng bộ máy tính không tìm thấy máy kia.</strong> Cả hai máy phải ở cùng một mạng và đã bật <b class="ui">Đồng bộ</b>. Hãy dùng <b class="ui">Tìm theo địa chỉ</b>. Nếu bạn đã đóng thông báo của tường lửa, hãy cho phép Naru trong Bảo mật Windows → Tường lửa &amp; bảo vệ mạng → Cho phép ứng dụng đi qua tường lửa.</p>
+<p><strong>Tên tệp bị lỗi phông.</strong> Hãy thử chọn <b class="ui">Bảng mã</b> khác trong phiên.</p>
+<h2 id="data">Dữ liệu và gỡ cài đặt</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Vị trí</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%APPDATA%\naru\sessions.json</code></td>
+<td>Phiên, nhóm, bố cục, lệnh đã lưu và tên tài khoản. Không có mật khẩu</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\secrets.naru</code></td>
+<td>Mật khẩu, đã mã hóa</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\ui.json</code></td>
+<td>Ngôn ngữ, vị trí cửa sổ, các kết nối gần đây</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\edit</code></td>
+<td>Bản sao các tệp máy chủ đang sửa. Những bản chưa tải lên được giữ lại</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\ai-log.jsonl</code></td>
+<td>Nhật ký việc AI làm trên máy chủ. Không có đầu ra</td>
+</tr>
+<tr>
+<td><code>%USERPROFILE%\.ssh\known_hosts</code></td>
+<td>Khóa host SSH đã tin cậy, dùng chung với OpenSSH</td>
+</tr>
+</tbody>
+</table></div>
+<p>Gỡ Naru trong Cài đặt Windows vẫn giữ lại các tệp này. Để xóa sạch, hãy xóa cả thư mục <code>%APPDATA%\naru</code>. Đừng xóa <code>.ssh</code>, vì các chương trình khác đang dùng thư mục này.</p>
+</main>
+</div>
+<script>
+  // The section stays the same when the language changes.
+  document.getElementById("lang").addEventListener("change", (e) => {
+    try { localStorage.setItem("naru-manual-lang", e.target.value); } catch {}
+    location.href = e.target.value + ".html" + location.hash;
+  });
+  if (matchMedia("(max-width: 899px)").matches) document.querySelector(".toc").open = false;
+</script>
+</body>
+</html>

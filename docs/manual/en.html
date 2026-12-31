@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Naru manual</title>
+<meta name="description" content="Naru is a remote access app for Windows. SSH, file transfer, S3, Remote Desktop, VNC, Telnet, serial and local shells open as tabs in one window." />
+<link rel="icon" type="image/png" href="../assets/naru-icon.png" />
+<link rel="stylesheet" href="manual.css" />
+<link rel="alternate" hreflang="en" href="https://onmcore.github.io/naru-releases/manual/en.html" />
+<link rel="alternate" hreflang="ko" href="https://onmcore.github.io/naru-releases/manual/ko.html" />
+<link rel="alternate" hreflang="ja" href="https://onmcore.github.io/naru-releases/manual/ja.html" />
+<link rel="alternate" hreflang="zh-Hans" href="https://onmcore.github.io/naru-releases/manual/zh-Hans.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://onmcore.github.io/naru-releases/manual/zh-Hant.html" />
+<link rel="alternate" hreflang="de" href="https://onmcore.github.io/naru-releases/manual/de.html" />
+<link rel="alternate" hreflang="fr" href="https://onmcore.github.io/naru-releases/manual/fr.html" />
+<link rel="alternate" hreflang="es" href="https://onmcore.github.io/naru-releases/manual/es.html" />
+<link rel="alternate" hreflang="it" href="https://onmcore.github.io/naru-releases/manual/it.html" />
+<link rel="alternate" hreflang="pt-BR" href="https://onmcore.github.io/naru-releases/manual/pt-BR.html" />
+<link rel="alternate" hreflang="nl" href="https://onmcore.github.io/naru-releases/manual/nl.html" />
+<link rel="alternate" hreflang="pl" href="https://onmcore.github.io/naru-releases/manual/pl.html" />
+<link rel="alternate" hreflang="cs" href="https://onmcore.github.io/naru-releases/manual/cs.html" />
+<link rel="alternate" hreflang="ru" href="https://onmcore.github.io/naru-releases/manual/ru.html" />
+<link rel="alternate" hreflang="uk" href="https://onmcore.github.io/naru-releases/manual/uk.html" />
+<link rel="alternate" hreflang="tr" href="https://onmcore.github.io/naru-releases/manual/tr.html" />
+<link rel="alternate" hreflang="vi" href="https://onmcore.github.io/naru-releases/manual/vi.html" />
+<link rel="alternate" hreflang="id" href="https://onmcore.github.io/naru-releases/manual/id.html" />
+</head>
+<body>
+<header>
+  <a class="brand" href="#"><img src="../assets/naru-icon.png" alt="" />Naru</a>
+  <select id="lang" aria-label="Language"><option value="en" selected>English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt-BR">Português (Brasil)</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="tr">Türkçe</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option></select>
+  <a class="download" href="https://github.com/onmcore/naru-releases/releases/latest">Download</a>
+</header>
+<div class="page">
+<details class="toc" open><summary>Contents</summary><nav aria-label="Contents"><ol><li><a href="#install">Install and start</a></li><li><a href="#window">The window</a></li><li><a href="#sessions">Sessions</a></li><li><a href="#ssh">SSH</a></li><li><a href="#terminal">Terminal</a></li><li><a href="#server">tmux and containers on the server</a></li><li><a href="#files">Files</a></li><li><a href="#rdp">Remote Desktop</a></li><li><a href="#vnc">VNC</a></li><li><a href="#others">Telnet, serial and local shells</a></li><li><a href="#split">Tabs and split view</a></li><li><a href="#ai">AI</a></li><li><a href="#accounts">Accounts and passwords</a></li><li><a href="#pcs">Using several PCs</a></li><li><a href="#settings">Settings and updates</a></li><li><a href="#shortcuts">Keyboard shortcuts</a></li><li><a href="#trouble">Troubleshooting</a></li><li><a href="#data">Data and removal</a></li></ol></nav></details>
+<main>
+<h1>Naru manual</h1>
+<p>Naru is a remote access app for Windows. SSH, file transfer, S3, Remote Desktop, VNC, Telnet, serial and local shells open as tabs in one window.</p>
+<h2 id="install">Install and start</h2>
+<p>You need 64-bit Windows 10 or later. Download the installer, <code>naru_…_x64-setup.exe</code>, from the <a href="https://github.com/onmcore/naru-releases/releases/latest">Releases page</a>. You can install for everyone on the PC or only for yourself.</p>
+<p>Windows may say that it protected your PC, because the files don't carry a Windows code signing certificate. If you downloaded the file from the Releases page above, choose <strong>More info</strong> and then <strong>Run anyway</strong>.</p>
+<h3 id="first">Your first connection</h3>
+<ol>
+<li>In <b class="ui">Quick connect</b>, pick the connection type and type an address such as <code>user@example.com</code>. Add the port if it isn't the default: <code>user@example.com:2222</code>.</li>
+<li>Click <b class="ui">Connect</b>.</li>
+<li>On the first connection to an SSH server, Naru shows the key fingerprint. Compare it with the one from the server's administrator, then click <b class="ui">Trust and save</b>.</li>
+<li>Enter the password. Turn on <b class="ui">Save</b> to store it encrypted.</li>
+</ol>
+<p>To keep the connection in the list, right-click its tab and choose <b class="ui">Save as session</b>.</p>
+<h2 id="window">The window</h2>
+<p><a class="shot" href="img/en/home.png"><img src="img/en/home.png" alt="Naru window with saved sessions on the left and the start screen on the right" loading="lazy" /></a></p>
+<ul>
+<li><strong>Left panel</strong>: switch between <b class="ui">Sessions</b>, <b class="ui">Files</b>, <b class="ui">Commands</b> and <b class="ui">Server</b> at the bottom. <b class="ui">Files</b> appears while a tab that supports files is connected, and <b class="ui">Server</b> in an SSH terminal. For remote screens, <b class="ui">Screen controls</b> appears at the top.</li>
+<li><strong>Tabs</strong>: each tab is one connection, or several when you split it. <code>+</code> opens a new tab.</li>
+<li><strong>☰ menu</strong>: everything that isn't on screen, such as import, accounts, sync, AI settings and language.</li>
+<li><strong>Status bar</strong>: address, transfers, and messages such as <b class="ui">Undo</b> after a delete. On an OpenSSH or dropbear server, it also shows the server's operating system.</li>
+</ul>
+<p>The dot on a session’s icon shows its state: green is connected and red is disconnected. The dot to the right of the name is the color you chose for that session.</p>
+<p><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> opens <b class="ui">Quick open</b>. Type part of a name to jump to a session, tab or command, or type <code>user@host</code> to connect.</p>
+<h2 id="sessions">Sessions</h2>
+<p>A session is a saved connection. Double-click it to connect.</p>
+<p><a class="shot" href="img/en/session.png"><img src="img/en/session.png" alt="The session window" loading="lazy" /></a></p>
+<ul>
+<li><strong>Create</strong>: click <code>+</code> in the panel, or press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>. Choose the type at the top, fill in the host, and click <b class="ui">Save</b> or <b class="ui">Save and connect</b>.</li>
+<li><strong>Edit, duplicate, delete</strong>: right-click the session. You can take back a delete with <b class="ui">Undo</b> in the status bar.</li>
+<li><strong>Group</strong>: click the folder button in the panel to make a group, then drag sessions into it. Deleting a group keeps its sessions.</li>
+<li><strong>Order</strong>: drag sessions and groups to where you want them.</li>
+<li><strong>Color and notes</strong>: set them in the session window to tell servers apart.</li>
+</ul>
+<h3 id="ssh-config">Import from other apps</h3>
+<p>Open ☰ → <b class="ui">Import sessions…</b> and choose PuTTY, MobaXterm, Xshell or SSH config. Naru looks for them on this PC; if it finds nothing, choose the file or folder. Pick what to import and save. The original files aren't changed.</p>
+<p>From PuTTY, MobaXterm and Xshell, passwords and key passphrases aren't read, and tunnels and after-login commands aren't carried over. A session that used a proxy or jump host would connect directly, so it isn't selected at first.</p>
+<h2 id="ssh">SSH</h2>
+<p>One SSH connection carries both the terminal and the files, so you log in once.</p>
+<h3 id="ssh-auth">How Naru logs in</h3>
+<p>With <b class="ui">Auto</b>, Naru tries these in order:</p>
+<ol>
+<li>The key file set in the session</li>
+<li>Keys in the SSH agent (Windows OpenSSH agent or Pageant)</li>
+<li>Keys in your <code>.ssh</code> folder: the <code>IdentityFile</code> that <code>.ssh\config</code> gives for this host, or <code>id_rsa</code>, <code>id_ecdsa</code> and <code>id_ed25519</code></li>
+<li>The password</li>
+</ol>
+<p>So if your keys are in <code>.ssh</code>, there is nothing to set up. To use a particular key, open the session, go to <b class="ui">Auth</b> and choose the <b class="ui">Key file</b>. If the server asks for a one-time code, Naru asks you for it. Codes are never saved.</p>
+<p>Some servers refuse the login after too many keys. Choose the key file in the session, or turn off <b class="ui">Also try SSH agent keys</b>.</p>
+<h3 id="host-key">When the host key changes</h3>
+<p>Naru blocks the connection if a server's key differs from the saved one. The server may have been reinstalled, or someone may be intercepting the connection. Check with the administrator first. If the change is real, remove the old line for that server from <code>.ssh\known_hosts</code> and connect again.</p>
+<h3 id="jump">Jump hosts</h3>
+<p>To reach a server through another one, open the session, go to <b class="ui">Jump</b> and add a saved session or an address. You can chain several. Naru checks the host key and logs in at each step.</p>
+<h3 id="tunnels">Tunnels</h3>
+<p>Add tunnels in the session under <b class="ui">Tunnels</b>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Local</b></td>
+<td>Opens a port on this PC that leads to an address the server can reach</td>
+</tr>
+<tr>
+<td><b class="ui">Remote</b></td>
+<td>Opens a port on the server that leads to an address this PC can reach</td>
+</tr>
+<tr>
+<td><b class="ui">Dynamic (SOCKS)</b></td>
+<td>A SOCKS5 proxy on this PC that goes out through the server</td>
+</tr>
+</tbody>
+</table></div>
+<p>Turn on <b class="ui">Start when connected</b> to open the tunnel automatically. While connected, turn tunnels on and off from the status bar. They close with the connection.</p>
+<h2 id="terminal">Terminal</h2>
+<ul>
+<li><strong>Copy</strong>: select with the mouse and press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>. Double-click selects a word, triple-click a line.</li>
+<li><strong>Paste</strong>: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> or right-click. If the text has several lines, Naru shows it and asks first.</li>
+<li><strong>Find</strong>: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>.</li>
+<li><strong>Open a link</strong>: <kbd>Ctrl</kbd>+click a web address.</li>
+<li><strong>Text size</strong>: <kbd>Ctrl</kbd>+<kbd>=</kbd>, <kbd>Ctrl</kbd>+<kbd>-</kbd>, and <kbd>Ctrl</kbd>+<kbd>0</kbd> to reset.</li>
+<li><strong>In programs that use the mouse</strong> (vim, tmux and others): hold <kbd>Shift</kbd> to select text.</li>
+</ul>
+<p>In the session window, <b class="ui">Terminal</b> has the font size, color scheme, scrollback, a command to run after login, and more. For a server that uses the older Korean encoding, set <b class="ui">Encoding</b> to EUC-KR.</p>
+<p>When a connection drops, click <b class="ui">Reconnect</b> or right-click the tab and choose it. What was on the screen stays.</p>
+<h3 id="reconnect">Auto-reconnect</h3>
+<p>An SSH terminal that lost the network reconnects by itself, up to 8 times. The line below the terminal shows the time left, and <b class="ui">Stop</b> ends it. Naru doesn't reconnect a session you ended by logging out or with <code>exit</code>, or a connection the server closed. It stops if it would have to ask you something, such as a password. To turn it off, choose ☰ → <b class="ui">Auto-reconnect</b>. Remote Desktop follows this setting too.</p>
+<h3 id="commands">Saved commands</h3>
+<p>Save the commands you use often, and click one under <b class="ui">Commands</b> in the panel to run it in the current pane. <b class="ui">Quick open</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) finds them too.</p>
+<ul>
+<li>Make one with <b class="ui">New command</b> and put it in a group. It can have several lines.</li>
+<li>Right-click a command for <b class="ui">Run</b>, <b class="ui">Insert only</b>, <b class="ui">Edit</b> and <b class="ui">Delete</b>. <b class="ui">Insert only</b> puts it at the prompt without pressing Enter.</li>
+<li>Write something like <code>[[port=8080]]</code> in a command and Naru asks for the value before running it, showing the result. The part after <code>=</code> is the default.</li>
+<li>Commands are stored without encryption. Don't put passwords in them.</li>
+</ul>
+<h3 id="broadcast">Broadcast input</h3>
+<p>Split a tab, then press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> or choose ☰ → <b class="ui">Broadcast input</b> to type into all connected terminal panes at once. The switch on each pane chooses who receives, and <b class="ui">Turn off</b> in the bar at the top ends it. Saved commands also go to every receiving pane.</p>
+<h2 id="server">tmux and containers on the server</h2>
+<p>In an SSH terminal, open <b class="ui">Server</b> in the panel to see the server's tmux sessions and Docker or Podman containers.</p>
+<ul>
+<li>Click a tmux session to attach in a new tab. Click a running container to open a shell in a new tab.</li>
+<li>Right-click a container for <b class="ui">View logs</b>, <b class="ui">Start</b>, <b class="ui">Stop</b>, <b class="ui">Restart</b> and more.</li>
+<li>Make a tmux session with <b class="ui">New session</b>. Press <kbd>F5</kbd> to read the list again.</li>
+<li>If you don't have permission for Docker, click <b class="ui">Show with sudo</b>. Your account must be able to use sudo without a password.</li>
+</ul>
+<p>On a Windows server you only see Docker containers. Tabs opened this way have no file panel and no AI server work.</p>
+<h2 id="files">Files</h2>
+<p><a class="shot" href="img/en/ssh.png"><img src="img/en/ssh.png" alt="Terminal with the file panel open" loading="lazy" /></a></p>
+<p>For an SSH session, open <b class="ui">Files</b> in the left panel (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>). SFTP, FTP and S3 sessions show files in the whole tab.</p>
+<ul>
+<li><strong>Upload</strong>: drag files or folders from File Explorer into the list, or use <b class="ui">Upload</b>.</li>
+<li><strong>Download</strong>: select items and click <b class="ui">Download</b>.</li>
+<li><strong>Rename and delete</strong>: <kbd>F2</kbd> and <kbd>Del</kbd>. Deleting a folder deletes everything in it. Naru counts the items first, asks you, and deletes only what it counted. It doesn't follow links, and doesn't delete a folder it couldn't read completely. Files deleted on the server can't be recovered.</li>
+<li><strong>Copy a path</strong>: right-click an item and choose <b class="ui">Copy path</b>.</li>
+<li><strong>Hidden files</strong>: <b class="ui">Show hidden files</b>.</li>
+<li><strong>Follow terminal folder</strong>: when you <code>cd</code> in an SSH terminal, the file panel moves to that folder. Turn it off with <b class="ui">Follow terminal folder</b> in the button row. It doesn't follow in places such as tmux, <code>sudo -i</code> or a nested ssh.</li>
+</ul>
+<p>If a file already exists, Naru asks whether to skip, rename or overwrite. An interrupted transfer doesn't damage the file that was there. Click the transfer summary in the status bar to see progress, cancel or retry.</p>
+<h3 id="edit">Editing server files</h3>
+<p>Double-click a text file to open it in your editor. When you save, Naru uploads it. Choose the editor the first time, and change it with <b class="ui">Editor…</b> in the file list menu. Files over 10MB and files that aren't text are downloaded instead. You can still open them with <b class="ui">Edit</b> in the right-click menu.</p>
+<ul>
+<li>Files being edited are shown under <b class="ui">Editing</b> above the list.</li>
+<li>If the file on the server changed in the meantime, Naru asks before overwriting: <b class="ui">Overwrite</b>, <b class="ui">Upload with a new name</b> or <b class="ui">Later</b>.</li>
+<li>What couldn't be uploaded because the connection dropped is uploaded when you reconnect. After restarting the app, it isn't uploaded by itself and shows <b class="ui">Needs attention</b>. Copies that weren't uploaded stay until you choose to discard them.</li>
+<li>With SFTP and FTP, saving writes straight into the file on the server. If the connection drops during an upload, the file can be cut short, so reconnect in Naru and let it finish.</li>
+</ul>
+<h3 id="ftp">FTP</h3>
+<p>FTP sessions use <b class="ui">Explicit FTPS</b> unless you choose otherwise. <b class="ui">Plain FTP</b> sends your password and files unencrypted, so use it only on a network you trust.</p>
+<h3 id="s3">S3</h3>
+<p>Choose S3 in a new session, then pick the <b class="ui">Service</b>: AWS, Cloudflare R2 or <b class="ui">Other</b>. Depending on the service, enter the <b class="ui">Region</b>, <b class="ui">Account ID</b> or <b class="ui">Address</b>, then the <b class="ui">Access key</b> and <b class="ui">Secret key</b>. For temporary credentials, add the <b class="ui">Session token</b>. To go through an HTTP proxy, set <b class="ui">Proxy</b> under <b class="ui">Advanced</b>, and choose a saved account in <b class="ui">Proxy account</b> if it needs a login.</p>
+<ul>
+<li>The top level lists your buckets. If you may not list buckets, enter the bucket name in <b class="ui">Bucket</b> in the session.</li>
+<li>In the bucket list you can't upload, make folders, rename or delete.</li>
+<li>Folders can't be renamed, and neither can files over 5GB.</li>
+<li><b class="ui">Copy path</b> copies it as <code>s3://my-bucket/file.txt</code>.</li>
+<li>Right-click a file and choose <b class="ui">Copy share link…</b> to make a link that works for <b class="ui">1 hour</b>, <b class="ui">1 day</b> or <b class="ui">7 days</b>.</li>
+</ul>
+<p><strong>Anyone who gets a share link can download that file.</strong> A link can't be taken back. A link made with temporary credentials stops working when they expire.</p>
+<h2 id="rdp">Remote Desktop</h2>
+<p>Use this to connect to a Windows PC. On that PC, turn on Remote Desktop in Settings → System → Remote Desktop. Windows Home can't accept Remote Desktop connections, but you can connect from it.</p>
+<h3 id="rdp-display">Where the screen opens</h3>
+<p>Click ▾ next to the session, or right-click the session.</p>
+<ul>
+<li><b class="ui">In tab</b>: inside the Naru window. The remote resolution follows the size of the tab.</li>
+<li><b class="ui">Full screen</b>: fills the monitor you choose.</li>
+<li><b class="ui">All monitors</b>: spreads over every monitor.</li>
+</ul>
+<p>Naru remembers your choice and uses it next time. You can switch while connected; switching to or from <b class="ui">All monitors</b> reconnects.</p>
+<h3 id="bar">The bar in full screen</h3>
+<p>In full screen, a small bar with the connection name stays at the top. Move the mouse over it to see the rest:</p>
+<ul>
+<li>The button to go back to the tab</li>
+<li>The pin. When it is unpinned, the bar hides until you move the mouse to the top edge</li>
+<li><b class="ui">Bar position</b>: left, center or right</li>
+<li><b class="ui">Screen controls</b></li>
+<li>The other open tabs, so you can switch without leaving full screen</li>
+</ul>
+<p>The list icon opens the other tabs and the sliders icon opens the settings when you point at them. A session you choose on the bar appears the way you were using it.</p>
+<p>While a session is in full screen, its tab shows the monitor. Click the tab to go to the full screen.</p>
+<h3 id="clipboard">Clipboard and screenshots</h3>
+<p>Copy on one side and paste on the other. Text, images and files work between this PC and the remote PC. A company policy on the remote PC can block this.</p>
+<p>In a tab, <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> takes the screenshot on this PC.</p>
+<p>The keyboard in <b class="ui">Screen controls</b> sends keys that this PC would otherwise take. Turn on the light on a key and it always goes to the remote PC, even from your real keyboard. In full screen all lights start on; point at the keyboard icon on the bar to see them.</p>
+<p>The keys are Win, PrtSc, Alt+Tab, Alt+Esc, Ctrl+Esc and Ctrl+Shift+Esc. Hold Shift, Ctrl or Alt on your real keyboard while you click a key to send them together. <b class="ui">Security screen</b> sends Ctrl+Alt+Del, and <b class="ui">Lock</b> locks the remote PC.</p>
+<h3 id="rdp-more">More settings</h3>
+<p><b class="ui">Advanced</b> in the session window has sound, color depth, sharing this PC's drives, and the gateway address.</p>
+<h2 id="vnc">VNC</h2>
+<p><a class="shot" href="img/en/vnc.png"><img src="img/en/vnc.png" alt="A VNC screen with Screen controls in the left panel" loading="lazy" /></a></p>
+<p>Use this for Macs, Linux and other PCs that run a VNC server.</p>
+<p><strong>Connecting to a Mac</strong>: on the Mac, turn on Screen Sharing in System Settings → General → Sharing. In Naru, enter the Mac's user name and password.</p>
+<p><b class="ui">Screen controls</b> at the top of the left panel has:</p>
+<ul>
+<li><b class="ui">Monitor</b>: show one monitor or all of them</li>
+<li><b class="ui">Fit to window</b></li>
+<li><b class="ui">Get clipboard</b> and <b class="ui">Send clipboard</b></li>
+<li><b class="ui">View only</b>: watch without sending keys or mouse input</li>
+<li>Ctrl+Alt+Del</li>
+</ul>
+<p>VNC itself isn't encrypted. Outside a trusted network, set <b class="ui">Via SSH</b> in the session to go through one of your SSH sessions. Full screen works the same way as in <a href="#rdp-display">Remote Desktop</a>.</p>
+<h2 id="others">Telnet, serial and local shells</h2>
+<ul>
+<li><strong>Telnet</strong>: for older equipment. It isn't encrypted.</li>
+<li><strong>Serial</strong>: choose the port and speed. Set <b class="ui">Parity</b>, <b class="ui">Flow control</b> and the rest under <b class="ui">Line</b> to match the device. Right-click the tab for <b class="ui">Send Break</b>.</li>
+<li><strong>Local shells</strong>: PowerShell, Command Prompt and WSL open from the start screen or the ☰ menu. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> opens the first one.</li>
+</ul>
+<h2 id="split">Tabs and split view</h2>
+<p><a class="shot" href="img/en/split.png"><img src="img/en/split.png" alt="One tab split into four panes" loading="lazy" /></a></p>
+<ul>
+<li>Split the current pane with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> (right) or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> (down), or pick a grid of up to nine panes with <b class="ui">Split</b> in the ☰ menu.</li>
+<li>Drag a tab onto a pane to put it there. Drag a pane to the tab bar to make it a tab again.</li>
+<li>Move between panes with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Arrow</kbd>. Drag the border to resize.</li>
+<li>Right-click a tab and choose <b class="ui">Move to new window</b> to move it to another window. It stays connected.</li>
+<li><kbd>F11</kbd> makes the Naru window cover the whole monitor.</li>
+</ul>
+<h3 id="layouts">Save a layout</h3>
+<p>If you often open the same servers side by side, right-click the split tab and choose <b class="ui">Save layout</b>. The layout appears in the session list, and a double-click connects every pane at once. Save each connection as a session first. Use <b class="ui">All</b>, <b class="ui">Sessions</b> and <b class="ui">Layouts</b> above the list to filter it.</p>
+<h2 id="ai">AI</h2>
+<p>Naru uses Claude Code or Codex that you installed and signed in to on this PC. It is off at first. Open ☰ → <b class="ui">AI settings…</b>, choose the <b class="ui">Helper</b> and click <b class="ui">Save</b>. You can also choose the program, model and effort there.</p>
+<h3 id="ai-ask">Ask from the terminal</h3>
+<p>Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> in a terminal and type your question. Select output first to send it along.</p>
+<ul>
+<li>What is sent: your question, the environment (the shell on this PC, or the server's operating system and login shell) and the selected output. Claude Code adds the email of the signed-in account and the work folder path (which includes your Windows user name).</li>
+<li>Naru doesn't add saved passwords or the server address. It hides what looks like passwords or keys in the output, but it can't catch everything. <strong>Check the text shown before you send it.</strong></li>
+<li>A command in the answer goes to the prompt only when you click <b class="ui">Insert at the prompt</b>. It never runs by itself.</li>
+</ul>
+<h3 id="ai-work">Let AI work on your server</h3>
+<p>Your AI CLI can run commands on the servers you are connected to in Naru.</p>
+<ol>
+<li>In <b class="ui">AI settings…</b>, turn on <b class="ui">Server work</b>.</li>
+<li>In the same window, click <b class="ui">Connect</b> for Claude Code or Codex.</li>
+<li>Click <b class="ui">Save</b>.</li>
+<li>Open an SSH terminal in Naru and choose the mode for that tab in the status bar.</li>
+<li>Ask your AI CLI to do the server work.</li>
+</ol>
+<p>You choose the mode for each tab, and it isn't kept when you restart the app.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Off</b></td>
+<td>Nothing is handed over (the default)</td>
+</tr>
+<tr>
+<td><b class="ui">Always ask</b></td>
+<td>Asks for every command</td>
+</tr>
+<tr>
+<td><b class="ui">Auto-run read-only</b></td>
+<td>Runs commands that only look things up and asks for the rest</td>
+</tr>
+<tr>
+<td><b class="ui">Ask only when risky</b></td>
+<td>Asks only when a command looks risky, such as deleting, writing to files, <code>sudo</code>, anything that may involve secrets, or a command after reading another server's output</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The automatic modes always ask if the server is Windows or its operating system is unknown. They judge by the text of the command only, so they can miss things.</li>
+<li>When it asks, the command appears below the terminal. Click <b class="ui">Run once</b> or <b class="ui">Deny</b>. In <b class="ui">Approve in</b>, you can choose <b class="ui">Right panel</b> instead.</li>
+<li>Command output goes to the AI with what looks like secrets hidden and long output cut.</li>
+<li>Your AI CLI may also ask on its own. With Codex, a request can fail if you don't answer within 60 seconds.</li>
+<li>Open <b class="ui">Log</b> from the mode menu in the status bar, and clear it in <b class="ui">AI settings…</b>. The log keeps the masked command and the result, not the output.</li>
+</ul>
+<h2 id="accounts">Accounts and passwords</h2>
+<p><a class="shot" href="img/en/accounts.png"><img src="img/en/accounts.png" alt="The accounts window" loading="lazy" /></a></p>
+<p>An account is a user name and password that several sessions can share. Open ☰ → <b class="ui">Accounts and passwords…</b>.</p>
+<ul>
+<li>When you log in and save the password, Naru creates the account. Sessions with the same user name and password share one.</li>
+<li>If the password has changed, enter the new one when asked and keep <b class="ui">Save</b> on. The saved one is updated after the login succeeds.</li>
+<li>The window shows which sessions use each account. If you change an account here, the change applies to all of them.</li>
+</ul>
+<h3 id="master">Master password</h3>
+<p>Passwords are encrypted on this PC, and the key is kept in your Windows account. Set a <b class="ui">Master password</b> if you want to open the vault on another PC or after reinstalling Windows.</p>
+<p>If the vault is locked and you forget the master password, it can't be recovered. You can only start a new vault.</p>
+<h2 id="pcs">Using several PCs</h2>
+<h3 id="sync">PC sync</h3>
+<p><a class="shot" href="img/en/sync.png"><img src="img/en/sync.png" alt="The PC sync window showing the pairing number" loading="lazy" /></a></p>
+<p>Two PCs on the same network can share sessions, groups, accounts with their passwords, layouts and saved commands. The PCs connect to each other directly and the traffic is encrypted. Nothing goes through a server. Sync is off until you turn it on.</p>
+<ol>
+<li>On both PCs, open ☰ → <b class="ui">Sync PCs…</b> and turn on <b class="ui">Sync</b>.</li>
+<li>If Windows Firewall asks, allow access for the type of network you are on.</li>
+<li>Click <b class="ui">Add PC</b> on both PCs, then click <b class="ui">Connect</b> next to the other PC on one of them.</li>
+<li>Both PCs show a number. If the numbers are the same, click <b class="ui">Same</b> on both.</li>
+</ol>
+<p>After that, changes appear on the other PC right away. Changes made while a PC is off are matched the next time the two PCs are both running Naru. For each session and account, the most recent change wins, and deletes are passed on too.</p>
+<ul>
+<li>If the other PC isn't listed, enter its IP address in <b class="ui">Find by address</b>.</li>
+<li>To stop, click <b class="ui">Unlink</b> on <strong>both</strong> PCs. Settings already received stay.</li>
+<li>Key files, trusted host keys, and window settings such as language aren't synced.</li>
+<li>Keep the clocks on both PCs correct, because they decide which change is newer.</li>
+<li>A PC with 0.5.0 doesn't show S3 sessions or saved commands, but they aren't lost. Update both PCs.</li>
+</ul>
+<h3 id="export">Export and import</h3>
+<p>☰ → <b class="ui">Export sessions…</b> saves sessions to a file, and <b class="ui">Import sessions…</b> reads it on another PC. Turn on <b class="ui">Include passwords</b> to add passwords. The file is then encrypted with the passphrase you choose. Private key files, layouts, saved commands and S3 proxy accounts aren't included.</p>
+<h2 id="settings">Settings and updates</h2>
+<ul>
+<li><strong>Language</strong>: ☰ → <b class="ui">Language</b>. <b class="ui">System</b> follows Windows.</li>
+<li><strong>Panel</strong>: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> hides or shows it. <b class="ui">Panel side</b> moves it to the left or right.</li>
+<li><strong>Updates</strong>: Naru checks once a day and shows a button in the title bar when there is a new version. Nothing is downloaded until you click it. To check now, choose ☰ → <b class="ui">Check for updates</b>.</li>
+</ul>
+<h2 id="shortcuts">Keyboard shortcuts</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td>
+<td><b class="ui">Quick open</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td>
+<td><b class="ui">New tab</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></td>
+<td><b class="ui">New session</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></td>
+<td><b class="ui">Local shell</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td>
+<td><b class="ui">Close tab</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd></td>
+<td>Next or previous tab</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>1</kbd> … <kbd>Ctrl</kbd>+<kbd>9</kbd></td>
+<td>Go to that tab</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd></td>
+<td><b class="ui">Split right</b>, <b class="ui">Split down</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Arrow</kbd></td>
+<td>Move to another pane</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd></td>
+<td>Hide or show the panel</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td>
+<td><b class="ui">Switch panel view</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd></td>
+<td>☰ menu</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td>
+<td>Menu of the current tab</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td>
+<td><b class="ui">Find in terminal</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd></td>
+<td><b class="ui">Ask AI</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd></td>
+<td><b class="ui">Broadcast input</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td>
+<td>Copy and paste in the terminal</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>=</kbd>, <kbd>Ctrl</kbd>+<kbd>-</kbd>, <kbd>Ctrl</kbd>+<kbd>0</kbd></td>
+<td>Text larger, smaller, reset</td>
+</tr>
+<tr>
+<td><kbd>F11</kbd></td>
+<td>Cover the whole monitor</td>
+</tr>
+</tbody>
+</table></div>
+<p>While a remote screen has the keyboard, keys go to the remote PC. Click outside the screen to use Naru's shortcuts.</p>
+<h2 id="trouble">Troubleshooting</h2>
+<p><strong>The connection fails or times out.</strong> Check the address and port, and that the server is on and reachable from this network. A VPN or firewall may be in the way.</p>
+<p><strong>My SSH key isn't used.</strong> Without a key file in the session, Naru uses up to three keys from <code>.ssh</code>. If your key has another name, choose it under <b class="ui">Auth</b> in the session.</p>
+<p><strong>Remote Desktop doesn't connect.</strong> Check that Remote Desktop is on and the PC is awake. If the PC signs in with a Microsoft account, use the full email address as the user name.</p>
+<p><strong>Copy and paste doesn't work in Remote Desktop.</strong> Check that <b class="ui">Clipboard</b> is on under <b class="ui">Advanced</b> in the session. If Windows' own Remote Desktop app can't copy either, the remote PC's policy blocks it.</p>
+<p><strong>The Mac screen is slow.</strong> Turn on <b class="ui">Fit to window</b> so that the Mac sends a smaller picture, and use a wired network if you can.</p>
+<p><strong>PC sync can't find the other PC.</strong> Both PCs must be on the same network with <b class="ui">Sync</b> on. Use <b class="ui">Find by address</b>. If you closed the firewall prompt, allow Naru in Windows Security → Firewall &amp; network protection → Allow an app through firewall.</p>
+<p><strong>File names look garbled.</strong> Try the other <b class="ui">Encoding</b> in the session.</p>
+<h2 id="data">Data and removal</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%APPDATA%\naru\sessions.json</code></td>
+<td>Sessions, groups, layouts, saved commands and account names. No passwords</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\secrets.naru</code></td>
+<td>Passwords, encrypted</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\ui.json</code></td>
+<td>Language, window position, recent connections</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\edit</code></td>
+<td>Copies of server files being edited. Ones not uploaded stay</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\ai-log.jsonl</code></td>
+<td>Log of AI server work. No output</td>
+</tr>
+<tr>
+<td><code>%USERPROFILE%\.ssh\known_hosts</code></td>
+<td>Trusted SSH host keys, shared with OpenSSH</td>
+</tr>
+</tbody>
+</table></div>
+<p>Removing Naru in Windows Settings keeps these files. To erase everything, delete the <code>%APPDATA%\naru</code> folder as well. Don't delete <code>.ssh</code>, because other programs use it.</p>
+</main>
+</div>
+<script>
+  // The section stays the same when the language changes.
+  document.getElementById("lang").addEventListener("change", (e) => {
+    try { localStorage.setItem("naru-manual-lang", e.target.value); } catch {}
+    location.href = e.target.value + ".html" + location.hash;
+  });
+  if (matchMedia("(max-width: 899px)").matches) document.querySelector(".toc").open = false;
+</script>
+</body>
+</html>

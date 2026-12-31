@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Naru kılavuzu</title>
+<meta name="description" content="Naru, Windows için bir uzaktan erişim uygulamasıdır. SSH, dosya aktarımı, S3, Uzak Masaüstü, VNC, Telnet, seri bağlantı ve yerel kabuklar tek bir pencerede sekmeler halinde açılır." />
+<link rel="icon" type="image/png" href="../assets/naru-icon.png" />
+<link rel="stylesheet" href="manual.css" />
+<link rel="alternate" hreflang="en" href="https://onmcore.github.io/naru-releases/manual/en.html" />
+<link rel="alternate" hreflang="ko" href="https://onmcore.github.io/naru-releases/manual/ko.html" />
+<link rel="alternate" hreflang="ja" href="https://onmcore.github.io/naru-releases/manual/ja.html" />
+<link rel="alternate" hreflang="zh-Hans" href="https://onmcore.github.io/naru-releases/manual/zh-Hans.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://onmcore.github.io/naru-releases/manual/zh-Hant.html" />
+<link rel="alternate" hreflang="de" href="https://onmcore.github.io/naru-releases/manual/de.html" />
+<link rel="alternate" hreflang="fr" href="https://onmcore.github.io/naru-releases/manual/fr.html" />
+<link rel="alternate" hreflang="es" href="https://onmcore.github.io/naru-releases/manual/es.html" />
+<link rel="alternate" hreflang="it" href="https://onmcore.github.io/naru-releases/manual/it.html" />
+<link rel="alternate" hreflang="pt-BR" href="https://onmcore.github.io/naru-releases/manual/pt-BR.html" />
+<link rel="alternate" hreflang="nl" href="https://onmcore.github.io/naru-releases/manual/nl.html" />
+<link rel="alternate" hreflang="pl" href="https://onmcore.github.io/naru-releases/manual/pl.html" />
+<link rel="alternate" hreflang="cs" href="https://onmcore.github.io/naru-releases/manual/cs.html" />
+<link rel="alternate" hreflang="ru" href="https://onmcore.github.io/naru-releases/manual/ru.html" />
+<link rel="alternate" hreflang="uk" href="https://onmcore.github.io/naru-releases/manual/uk.html" />
+<link rel="alternate" hreflang="tr" href="https://onmcore.github.io/naru-releases/manual/tr.html" />
+<link rel="alternate" hreflang="vi" href="https://onmcore.github.io/naru-releases/manual/vi.html" />
+<link rel="alternate" hreflang="id" href="https://onmcore.github.io/naru-releases/manual/id.html" />
+</head>
+<body>
+<header>
+  <a class="brand" href="#"><img src="../assets/naru-icon.png" alt="" />Naru</a>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt-BR">Português (Brasil)</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="tr" selected>Türkçe</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option></select>
+  <a class="download" href="https://github.com/onmcore/naru-releases/releases/latest">İndir</a>
+</header>
+<div class="page">
+<details class="toc" open><summary>İçindekiler</summary><nav aria-label="İçindekiler"><ol><li><a href="#install">Kurulum ve başlangıç</a></li><li><a href="#window">Pencere</a></li><li><a href="#sessions">Oturumlar</a></li><li><a href="#ssh">SSH</a></li><li><a href="#terminal">Terminal</a></li><li><a href="#server">Sunucudaki tmux ve kapsayıcılar</a></li><li><a href="#files">Dosyalar</a></li><li><a href="#rdp">Uzak Masaüstü</a></li><li><a href="#vnc">VNC</a></li><li><a href="#others">Telnet, seri bağlantı ve yerel kabuklar</a></li><li><a href="#split">Sekmeler ve bölünmüş görünüm</a></li><li><a href="#ai">Yapay zeka</a></li><li><a href="#accounts">Hesaplar ve parolalar</a></li><li><a href="#pcs">Birden fazla bilgisayar kullanma</a></li><li><a href="#settings">Ayarlar ve güncelleştirmeler</a></li><li><a href="#shortcuts">Klavye kısayolları</a></li><li><a href="#trouble">Sorun giderme</a></li><li><a href="#data">Veriler ve kaldırma</a></li></ol></nav></details>
+<main>
+<h1>Naru kılavuzu</h1>
+<p>Naru, Windows için bir uzaktan erişim uygulamasıdır. SSH, dosya aktarımı, S3, Uzak Masaüstü, VNC, Telnet, seri bağlantı ve yerel kabuklar tek bir pencerede sekmeler halinde açılır.</p>
+<h2 id="install">Kurulum ve başlangıç</h2>
+<p>64 bit Windows 10 veya daha yeni bir sürüm gerekir. <code>naru_…_x64-setup.exe</code> yükleyicisini <a href="https://github.com/onmcore/naru-releases/releases/latest">Releases sayfasından</a> indirin. Bilgisayardaki herkes için veya yalnızca kendiniz için kurabilirsiniz.</p>
+<p>Dosyalarda Windows kod imzalama sertifikası bulunmadığı için Windows, kişisel bilgisayarınızı koruduğunu bildirebilir. Dosyayı yukarıdaki Sürümler sayfasından indirdiyseniz önce <strong>Ek bilgi</strong>, ardından <strong>Yine de çalıştır</strong> seçeneğini belirleyin.</p>
+<h3 id="first">İlk bağlantınız</h3>
+<ol>
+<li><b class="ui">Hızlı bağlan</b> bölümünde bağlantı türünü seçin ve <code>user@example.com</code> gibi bir adres yazın. Port varsayılandan farklıysa ekleyin: <code>user@example.com:2222</code>.</li>
+<li><b class="ui">Bağlan</b> düğmesine tıklayın.</li>
+<li>Bir SSH sunucusuna ilk bağlantıda Naru, anahtarın parmak izini gösterir. Bunu sunucu yöneticisinden aldığınız parmak iziyle karşılaştırın, ardından <b class="ui">Güven ve kaydet</b> düğmesine tıklayın.</li>
+<li>Parolayı girin. Şifrelenmiş olarak saklanması için <b class="ui">Kaydet</b> seçeneğini açın.</li>
+</ol>
+<p>Bağlantıyı listede tutmak için sekmesine sağ tıklayıp <b class="ui">Oturum olarak kaydet</b> seçeneğini belirleyin.</p>
+<h2 id="window">Pencere</h2>
+<p><a class="shot" href="img/tr/home.png"><img src="img/tr/home.png" alt="Solda kayıtlı oturumlar, sağda başlangıç ekranı bulunan Naru penceresi" loading="lazy" /></a></p>
+<ul>
+<li><strong>Sol panel</strong>: alttan <b class="ui">Oturumlar</b>, <b class="ui">Dosyalar</b>, <b class="ui">Komutlar</b> ve <b class="ui">Sunucu</b> arasında geçiş yapın. <b class="ui">Dosyalar</b> dosyaları destekleyen bir sekme bağlıyken, <b class="ui">Sunucu</b> ise SSH terminalinde görünür. Uzak ekranlarda en üstte <b class="ui">Ekran denetimleri</b> bölümü görünür.</li>
+<li><strong>Sekmeler</strong>: her sekme bir bağlantıdır; sekmeyi bölerseniz birden fazla bağlantı olur. <code>+</code> yeni bir sekme açar.</li>
+<li><strong>☰ menüsü</strong>: içe aktarma, hesaplar, eşitleme, yapay zeka ayarları ve dil gibi ekranda görünmeyen her şey.</li>
+<li><strong>Durum çubuğu</strong>: adres, aktarımlar ve silme işleminden sonra <b class="ui">Geri al</b> gibi iletiler. OpenSSH veya dropbear sunucusunda sunucunun işletim sistemi de gösterilir.</li>
+</ul>
+<p>Oturum simgesinin üzerindeki nokta durumunu gösterir: yeşil bağlı, kırmızı bağlantı kesik demektir. Adın sağındaki nokta, o oturum için seçtiğiniz renktir.</p>
+<p><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> ile <b class="ui">Hızlı aç</b> penceresi açılır. Bir oturuma, sekmeye veya komuta gitmek için adının bir kısmını, bağlanmak için <code>user@host</code> yazın.</p>
+<h2 id="sessions">Oturumlar</h2>
+<p>Oturum, kaydedilmiş bir bağlantıdır. Bağlanmak için çift tıklayın.</p>
+<p><a class="shot" href="img/tr/session.png"><img src="img/tr/session.png" alt="Oturum penceresi" loading="lazy" /></a></p>
+<ul>
+<li><strong>Oluşturma</strong>: paneldeki <code>+</code> simgesine tıklayın veya <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> tuşlarına basın. En üstten türü seçin, ana makineyi girin ve <b class="ui">Kaydet</b> ya da <b class="ui">Kaydet ve bağlan</b> düğmesine tıklayın.</li>
+<li><strong>Düzenleme, çoğaltma, silme</strong>: oturuma sağ tıklayın. Silme işlemini durum çubuğundaki <b class="ui">Geri al</b> düğmesiyle geri alabilirsiniz.</li>
+<li><strong>Gruplama</strong>: grup oluşturmak için paneldeki klasör düğmesine tıklayın, sonra oturumları grubun içine sürükleyin. Bir grubu sildiğinizde oturumları korunur.</li>
+<li><strong>Sıralama</strong>: oturumları ve grupları istediğiniz yere sürükleyin.</li>
+<li><strong>Renk ve notlar</strong>: sunucuları ayırt etmek için oturum penceresinden belirleyin.</li>
+</ul>
+<h3 id="ssh-config">Başka uygulamalardan içe aktarma</h3>
+<p>☰ → <b class="ui">Oturumları içe aktar…</b> yolunu izleyip PuTTY, MobaXterm, Xshell veya SSH config seçin. Naru bunları bu bilgisayarda arar; bir şey bulamazsa dosyayı veya klasörü siz seçin. İçe aktarılacakları işaretleyip kaydedin. Özgün dosyalar değiştirilmez.</p>
+<p>PuTTY, MobaXterm ve Xshell'den parolalar ve anahtar geçiş ifadeleri okunmaz; tüneller ile oturum açtıktan sonra çalıştırılan komutlar da aktarılmaz. Proxy veya atlama ana makinesi kullanan bir oturum doğrudan bağlanacağı için başlangıçta seçili gelmez.</p>
+<h2 id="ssh">SSH</h2>
+<p>Hem terminal hem dosyalar tek bir SSH bağlantısını kullanır, bu yüzden yalnızca bir kez oturum açarsınız.</p>
+<h3 id="ssh-auth">Naru nasıl oturum açar</h3>
+<p><b class="ui">Otomatik</b> seçiliyken Naru şunları sırayla dener:</p>
+<ol>
+<li>Oturumda belirtilen anahtar dosyası</li>
+<li>SSH aracısındaki anahtarlar (Windows OpenSSH aracısı veya Pageant)</li>
+<li><code>.ssh</code> klasörünüzdeki anahtarlar: <code>.ssh\config</code> dosyasının bu ana makine için belirttiği <code>IdentityFile</code> ya da <code>id_rsa</code>, <code>id_ecdsa</code> ve <code>id_ed25519</code></li>
+<li>Parola</li>
+</ol>
+<p>Yani anahtarlarınız <code>.ssh</code> klasöründeyse ayarlamanız gereken bir şey yoktur. Belirli bir anahtarı kullanmak için oturumu açın, <b class="ui">Kimlik</b> bölümüne gidin ve <b class="ui">Anahtar dosyası</b> alanından dosyayı seçin. Sunucu tek kullanımlık bir kod isterse Naru bunu size sorar. Kodlar hiçbir zaman kaydedilmez.</p>
+<p>Bazı sunucular çok fazla anahtar denendikten sonra oturum açmayı reddeder. Oturumda anahtar dosyasını seçin veya <b class="ui">SSH aracı anahtarlarını da dene</b> seçeneğini kapatın.</p>
+<h3 id="host-key">Ana makine anahtarı değiştiğinde</h3>
+<p>Bir sunucunun anahtarı kayıtlı olandan farklıysa Naru bağlantıyı engeller. Sunucu yeniden kurulmuş olabilir veya biri araya girip bağlantıyı dinliyor olabilir. Önce yöneticiye danışın. Değişiklik gerçekse <code>.ssh\known_hosts</code> dosyasından o sunucuya ait eski satırı silip yeniden bağlanın.</p>
+<h3 id="jump">Atlama ana makineleri</h3>
+<p>Bir sunucuya başka bir sunucu üzerinden ulaşmak için oturumu açın, <b class="ui">Atlama</b> bölümüne gidin ve kayıtlı bir oturum veya adres ekleyin. Birkaçını zincirleyebilirsiniz. Naru her adımda ana makine anahtarını denetler ve oturum açar.</p>
+<h3 id="tunnels">Tüneller</h3>
+<p>Tünelleri oturumdaki <b class="ui">Tüneller</b> bölümünden ekleyin.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Tür</th>
+<th>Ne yapar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Yerel</b></td>
+<td>Bu bilgisayarda, sunucunun erişebildiği bir adrese giden bir port açar</td>
+</tr>
+<tr>
+<td><b class="ui">Uzak</b></td>
+<td>Sunucuda, bu bilgisayarın erişebildiği bir adrese giden bir port açar</td>
+</tr>
+<tr>
+<td><b class="ui">Dinamik (SOCKS)</b></td>
+<td>Bu bilgisayarda, trafiği sunucu üzerinden dışarı çıkaran bir SOCKS5 proxy sunucusu</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tünelin kendiliğinden açılması için <b class="ui">Bağlanınca başlat</b> seçeneğini açın. Bağlıyken tünelleri durum çubuğundan açıp kapatabilirsiniz. Tüneller bağlantıyla birlikte kapanır.</p>
+<h2 id="terminal">Terminal</h2>
+<ul>
+<li><strong>Kopyalama</strong>: fareyle seçip <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> tuşlarına basın. Çift tıklama bir sözcüğü, üç kez tıklama bir satırı seçer.</li>
+<li><strong>Yapıştırma</strong>: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> veya sağ tıklama. Metin birkaç satırdan oluşuyorsa Naru önce metni gösterip onay ister.</li>
+<li><strong>Bulma</strong>: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>.</li>
+<li><strong>Bağlantı açma</strong>: bir web adresine <kbd>Ctrl</kbd> tuşuyla tıklayın.</li>
+<li><strong>Metin boyutu</strong>: <kbd>Ctrl</kbd>+<kbd>=</kbd>, <kbd>Ctrl</kbd>+<kbd>-</kbd>; sıfırlamak için <kbd>Ctrl</kbd>+<kbd>0</kbd>.</li>
+<li><strong>Fareyi kullanan programlarda</strong> (vim, tmux ve diğerleri): metin seçmek için <kbd>Shift</kbd> tuşunu basılı tutun.</li>
+</ul>
+<p>Oturum penceresindeki <b class="ui">Terminal</b> bölümünde yazı boyutu, renk düzeni, geri kaydırma, oturum açtıktan sonra çalıştırılacak komut ve daha fazlası bulunur. Eski Korece kodlamasını kullanan bir sunucu için <b class="ui">Kodlama</b> ayarını EUC-KR yapın.</p>
+<p>Bağlantı koptuğunda <b class="ui">Yeniden bağlan</b> düğmesine tıklayın veya sekmeye sağ tıklayıp bu seçeneği belirleyin. Ekrandakiler olduğu gibi kalır.</p>
+<h3 id="reconnect">Otomatik yeniden bağlanma</h3>
+<p>Ağ bağlantısını kaybeden bir SSH terminali, en fazla 8 kez kendiliğinden yeniden bağlanır. Terminalin altındaki satır kalan süreyi gösterir; <b class="ui">Durdur</b> denemeleri bitirir. Oturumu kapatarak veya <code>exit</code> ile sonlandırdığınız bir oturumu ya da sunucunun kapattığı bir bağlantıyı Naru yeniden bağlamaz. Size parola gibi bir şey sorması gerekecekse de durur. Kapatmak için ☰ → <b class="ui">Otomatik yeniden bağlan</b> seçeneğini belirleyin. Uzak Masaüstü de bu ayara uyar.</p>
+<h3 id="commands">Kayıtlı komutlar</h3>
+<p>Sık kullandığınız komutları kaydedin; geçerli bölmede çalıştırmak için paneldeki <b class="ui">Komutlar</b> bölümünde birine tıklayın. <b class="ui">Hızlı aç</b> penceresi (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) de bunları bulur.</p>
+<ul>
+<li><b class="ui">Yeni komut</b> ile komut oluşturup bir gruba koyun. Komut birkaç satırdan oluşabilir.</li>
+<li><b class="ui">Çalıştır</b>, <b class="ui">Yalnızca ekle</b>, <b class="ui">Düzenle</b> ve <b class="ui">Sil</b> seçenekleri için komuta sağ tıklayın. <b class="ui">Yalnızca ekle</b> seçeneği, Enter tuşuna basmadan komutu giriş satırına koyar.</li>
+<li>Bir komuta <code>[[port=8080]]</code> gibi bir şey yazarsanız Naru çalıştırmadan önce değeri sorar ve komutun son halini gösterir. <code>=</code> işaretinden sonraki kısım varsayılan değerdir.</li>
+<li>Komutlar şifrelenmeden saklanır. İçlerine parola yazmayın.</li>
+</ul>
+<h3 id="broadcast">Eşzamanlı giriş</h3>
+<p>Bağlı tüm terminal bölmelerine aynı anda yazmak için bir sekmeyi bölün, ardından <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> tuşlarına basın veya ☰ → <b class="ui">Eşzamanlı giriş</b> seçeneğini belirleyin. Her bölmedeki anahtar, girişi hangi bölmelerin alacağını belirler; üstteki çubukta bulunan <b class="ui">Kapat</b> düğmesi bunu bitirir. Kayıtlı komutlar da girişi alan her bölmeye gider.</p>
+<h2 id="server">Sunucudaki tmux ve kapsayıcılar</h2>
+<p>Sunucunun tmux oturumlarını ve Docker veya Podman kapsayıcılarını görmek için SSH terminalinde paneldeki <b class="ui">Sunucu</b> bölümünü açın.</p>
+<ul>
+<li>Yeni bir sekmede bağlanmak için bir tmux oturumuna tıklayın. Yeni bir sekmede kabuk açmak için çalışan bir kapsayıcıya tıklayın.</li>
+<li><b class="ui">Günlükleri göster</b>, <b class="ui">Başlat</b>, <b class="ui">Durdur</b>, <b class="ui">Yeniden başlat</b> ve diğer seçenekler için kapsayıcıya sağ tıklayın.</li>
+<li><b class="ui">Yeni oturum</b> ile bir tmux oturumu oluşturun. Listeyi yeniden okumak için <kbd>F5</kbd> tuşuna basın.</li>
+<li>Docker için izniniz yoksa <b class="ui">sudo ile göster</b> düğmesine tıklayın. Hesabınız sudo'yu parola girmeden kullanabilmelidir.</li>
+</ul>
+<p>Windows sunucusunda yalnızca Docker kapsayıcılarını görürsünüz. Bu yolla açılan sekmelerde dosya paneli ve yapay zekanın sunucu işi kullanılamaz.</p>
+<h2 id="files">Dosyalar</h2>
+<p><a class="shot" href="img/tr/ssh.png"><img src="img/tr/ssh.png" alt="Dosya paneli açık terminal" loading="lazy" /></a></p>
+<p>SSH oturumunda sol paneldeki <b class="ui">Dosyalar</b> bölümünü açın (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>). SFTP, FTP ve S3 oturumlarında dosyalar sekmenin tamamında gösterilir.</p>
+<ul>
+<li><strong>Karşıya yükleme</strong>: Dosya Gezgini'nden dosya veya klasörleri listeye sürükleyin ya da <b class="ui">Karşıya yükle</b> düğmesini kullanın.</li>
+<li><strong>İndirme</strong>: öğeleri seçip <b class="ui">İndir</b> düğmesine tıklayın.</li>
+<li><strong>Yeniden adlandırma ve silme</strong>: <kbd>F2</kbd> ve <kbd>Del</kbd>. Bir klasörü silmek içindeki her şeyi siler. Naru önce öğeleri sayar, size sorar ve yalnızca saydıklarını siler. Sembolik bağlantıları izlemez; tamamını okuyamadığı bir klasörü de silmez. Sunucuda silinen dosyalar kurtarılamaz.</li>
+<li><strong>Yol kopyalama</strong>: bir öğeye sağ tıklayıp <b class="ui">Yolu kopyala</b> seçeneğini belirleyin.</li>
+<li><strong>Gizli dosyalar</strong>: <b class="ui">Gizli dosyaları göster</b>.</li>
+<li><strong>Terminal klasörünü izleme</strong>: SSH terminalinde <code>cd</code> komutunu kullandığınızda dosya paneli o klasöre geçer. Düğme sırasındaki <b class="ui">Terminal klasörünü izle</b> seçeneğiyle kapatabilirsiniz. tmux, <code>sudo -i</code> veya iç içe ssh gibi yerlerde klasörü izlemez.</li>
+</ul>
+<p>Dosya zaten varsa Naru atlamak mı, yeniden adlandırmak mı yoksa üzerine yazmak mı istediğinizi sorar. Yarıda kesilen bir aktarım, oradaki dosyaya zarar vermez. İlerlemeyi görmek, iptal etmek veya yeniden denemek için durum çubuğundaki aktarım özetine tıklayın.</p>
+<h3 id="edit">Sunucudaki dosyaları düzenleme</h3>
+<p>Bir metin dosyasını düzenleyicinizde açmak için çift tıklayın. Kaydettiğinizde Naru dosyayı karşıya yükler. Düzenleyiciyi ilk seferde seçersiniz; dosya listesi menüsündeki <b class="ui">Düzenleyici…</b> ile değiştirebilirsiniz. 10MB'den büyük dosyalar ve metin olmayan dosyalar ise indirilir. Bunları yine de sağ tıklama menüsündeki <b class="ui">Düzenle</b> seçeneğiyle açabilirsiniz.</p>
+<ul>
+<li>Düzenlenen dosyalar, listenin üstündeki <b class="ui">Düzenlenenler</b> bölümünde gösterilir.</li>
+<li>Sunucudaki dosya bu arada değiştiyse Naru üzerine yazmadan önce sorar: <b class="ui">Üzerine yaz</b>, <b class="ui">Yeni adla yükle</b> veya <b class="ui">Sonra</b>.</li>
+<li>Bağlantı koptuğu için yüklenemeyenler yeniden bağlandığınızda yüklenir. Uygulamayı yeniden başlattıktan sonra kendiliğinden yüklenmez ve <b class="ui">Kontrol gerekli</b> olarak görünür. Yüklenmemiş kopyalar, siz atmayı seçene kadar saklanır.</li>
+<li>SFTP ve FTP'de kaydetme, doğrudan sunucudaki dosyaya yazar. Yükleme sırasında bağlantı koparsa dosya yarım kalabilir; bu yüzden Naru'da yeniden bağlanın ve yüklemenin bitmesini bekleyin.</li>
+</ul>
+<h3 id="ftp">FTP</h3>
+<p>FTP oturumları, siz başka bir seçim yapmadıkça <b class="ui">Açık FTPS</b> kullanır. <b class="ui">Şifrelenmemiş FTP</b> seçeneği parolanızı ve dosyalarınızı şifrelemeden gönderir; bu yüzden yalnızca güvendiğiniz bir ağda kullanın.</p>
+<h3 id="s3">S3</h3>
+<p>Yeni bir oturumda S3'ü seçin, ardından <b class="ui">Hizmet</b> alanından AWS, Cloudflare R2 veya <b class="ui">Diğer</b> seçin. Hizmete göre <b class="ui">Bölge</b>, <b class="ui">Hesap kimliği</b> veya <b class="ui">Adres</b> alanını doldurun, sonra <b class="ui">Erişim anahtarı</b> ve <b class="ui">Gizli anahtar</b> alanlarını girin. Geçici kimlik bilgileri için <b class="ui">Oturum belirteci</b> alanını da doldurun. HTTP proxy üzerinden bağlanmak için <b class="ui">Gelişmiş</b> altındaki <b class="ui">Proxy</b> alanını ayarlayın; oturum açma gerekiyorsa <b class="ui">Proxy hesabı</b> alanından kayıtlı bir hesap seçin.</p>
+<ul>
+<li>En üst düzeyde bucket'larınız listelenir. Bucket'ları listeleme izniniz yoksa oturumdaki <b class="ui">Bucket</b> alanına bucket adını girin.</li>
+<li>Bucket listesinde karşıya yükleme, klasör oluşturma, yeniden adlandırma veya silme yapılamaz.</li>
+<li>Klasörler ve 5GB'den büyük dosyalar yeniden adlandırılamaz.</li>
+<li><b class="ui">Yolu kopyala</b> yolu <code>s3://my-bucket/file.txt</code> biçiminde kopyalar.</li>
+<li><b class="ui">1 saat</b>, <b class="ui">1 gün</b> veya <b class="ui">7 gün</b> boyunca geçerli bir bağlantı oluşturmak için dosyaya sağ tıklayıp <b class="ui">Paylaşım bağlantısını kopyala…</b> seçeneğini belirleyin.</li>
+</ul>
+<p><strong>Paylaşım bağlantısını alan herkes o dosyayı indirebilir.</strong> Bağlantı geri alınamaz. Geçici kimlik bilgileriyle oluşturulan bağlantı, bu bilgilerin süresi dolunca çalışmaz olur.</p>
+<h2 id="rdp">Uzak Masaüstü</h2>
+<p>Bir Windows bilgisayara bağlanmak için kullanılır. O bilgisayarda Ayarlar → Sistem → Uzak Masaüstü bölümünden Uzak Masaüstü'nü açın. Windows Home, Uzak Masaüstü bağlantısı kabul edemez, ancak ondan başka bilgisayarlara bağlanabilirsiniz.</p>
+<h3 id="rdp-display">Ekranın açılacağı yer</h3>
+<p>Oturumun yanındaki ▾ simgesine tıklayın veya oturuma sağ tıklayın.</p>
+<ul>
+<li><b class="ui">Sekmede</b>: Naru penceresinin içinde. Uzak çözünürlük sekmenin boyutuna uyar.</li>
+<li><b class="ui">Tam ekran</b>: seçtiğiniz monitörü doldurur.</li>
+<li><b class="ui">Tüm monitörler</b>: tüm monitörlere yayılır.</li>
+</ul>
+<p>Naru seçiminizi hatırlar ve bir dahaki sefere kullanır. Bağlıyken değiştirebilirsiniz; <b class="ui">Tüm monitörler</b> seçeneğine geçmek veya bu moddan çıkmak bağlantıyı yeniden kurar.</p>
+<h3 id="bar">Tam ekrandaki çubuk</h3>
+<p>Tam ekranda, bağlantı adını gösteren küçük bir çubuk en üstte durur. Geri kalanını görmek için fareyi üzerine getirin:</p>
+<ul>
+<li>Sekmeye dönme düğmesi</li>
+<li>İğne. Çubuk sabitlenmemişse, fareyi üst kenara götürene kadar gizlenir</li>
+<li><b class="ui">Çubuk konumu</b>: sol, orta veya sağ</li>
+<li><b class="ui">Ekran denetimleri</b></li>
+<li>Açık olan diğer sekmeler; tam ekrandan çıkmadan aralarında geçiş yapabilirsiniz</li>
+</ul>
+<p>Diğer sekmeleri açmak için liste simgesinin, ayarları açmak için kaydırıcı simgesinin üzerine gelin. Çubuktan seçtiğiniz oturum, onu kullandığınız biçimde açılır.</p>
+<p>Bir oturum tam ekrandayken sekmesinde monitör gösterilir. Tam ekrana gitmek için sekmeye tıklayın.</p>
+<h3 id="clipboard">Pano ve ekran görüntüleri</h3>
+<p>Bir tarafta kopyalayıp diğer tarafta yapıştırın. Metin, görüntü ve dosyalar bu bilgisayar ile uzak bilgisayar arasında aktarılabilir. Uzak bilgisayardaki bir şirket ilkesi bunu engelleyebilir.</p>
+<p>Sekmede <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>, ekran görüntüsünü bu bilgisayarda alır.</p>
+<p><b class="ui">Ekran denetimleri</b> bölümündeki klavye, normalde bu bilgisayarın alacağı tuşları gönderir. Bir tuşun ışığını açarsanız, gerçek klavyenizden bassanız bile her zaman uzak bilgisayara gider. Tam ekranda başlangıçta tüm ışıklar açıktır; görmek için çubuktaki klavye simgesinin üzerine gelin.</p>
+<p>Tuşlar şunlardır: Win, PrtSc, Alt+Tab, Alt+Esc, Ctrl+Esc ve Ctrl+Shift+Esc. Birlikte göndermek için gerçek klavyenizde Shift, Ctrl veya Alt tuşunu basılı tutup bir tuşa tıklayın. <b class="ui">Güvenlik ekranı</b> Ctrl+Alt+Del gönderir, <b class="ui">Kilitle</b> uzak bilgisayarı kilitler.</p>
+<h3 id="rdp-more">Diğer ayarlar</h3>
+<p>Oturum penceresindeki <b class="ui">Gelişmiş</b> bölümünde ses, renk derinliği, bu bilgisayarın sürücülerini paylaşma ve ağ geçidi adresi bulunur.</p>
+<h2 id="vnc">VNC</h2>
+<p><a class="shot" href="img/tr/vnc.png"><img src="img/tr/vnc.png" alt="Sol panelde ekran denetimleri bulunan bir VNC ekranı" loading="lazy" /></a></p>
+<p>Mac, Linux ve VNC sunucusu çalıştıran diğer bilgisayarlar için kullanılır.</p>
+<p><strong>Mac'e bağlanma</strong>: Mac'te Sistem Ayarları → Genel → Paylaşma bölümünden Ekran Paylaşma'yı açın. Naru'da Mac'in kullanıcı adını ve parolasını girin.</p>
+<p>Sol panelin üstündeki <b class="ui">Ekran denetimleri</b> bölümünde şunlar bulunur:</p>
+<ul>
+<li><b class="ui">Monitör</b>: tek bir monitörü veya tümünü gösterir</li>
+<li><b class="ui">Pencereye sığdır</b></li>
+<li><b class="ui">Panoyu al</b> ve <b class="ui">Panoyu gönder</b></li>
+<li><b class="ui">Salt görüntüle</b>: tuş veya fare girişi göndermeden izleme</li>
+<li>Ctrl+Alt+Del</li>
+</ul>
+<p>VNC'nin kendisi şifreli değildir. Güvenilen bir ağın dışındaysanız, SSH oturumlarınızdan biri üzerinden geçmek için oturumda <b class="ui">SSH üzerinden</b> ayarını yapın. Tam ekran, <a href="#rdp-display">Uzak Masaüstü</a> bölümündeki gibi çalışır.</p>
+<h2 id="others">Telnet, seri bağlantı ve yerel kabuklar</h2>
+<ul>
+<li><strong>Telnet</strong>: eski cihazlar içindir. Şifreli değildir.</li>
+<li><strong>Seri</strong>: portu ve hızı seçin. <b class="ui">Hat</b> altındaki <b class="ui">Eşlik</b>, <b class="ui">Akış denetimi</b> ve diğer ayarları cihaza göre belirleyin. <b class="ui">Break gönder</b> komutu için sekmeye sağ tıklayın.</li>
+<li><strong>Yerel kabuklar</strong>: PowerShell, Komut İstemi ve WSL, başlangıç ekranından veya ☰ menüsünden açılır. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> ilk sıradakini açar.</li>
+</ul>
+<h2 id="split">Sekmeler ve bölünmüş görünüm</h2>
+<p><a class="shot" href="img/tr/split.png"><img src="img/tr/split.png" alt="Dört bölmeye ayrılmış bir sekme" loading="lazy" /></a></p>
+<ul>
+<li>Geçerli bölmeyi <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> (sağa) veya <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> (aşağı) ile bölün ya da ☰ menüsündeki <b class="ui">Böl</b> seçeneğinden en fazla dokuz bölmelik bir ızgara seçin.</li>
+<li>Bir sekmeyi yerleştirmek için bir bölmenin üzerine sürükleyin. Bir bölmeyi yeniden sekme yapmak için sekme çubuğuna sürükleyin.</li>
+<li>Bölmeler arasında <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Yön tuşu</kbd> ile geçiş yapın. Boyutu değiştirmek için kenarlığı sürükleyin.</li>
+<li>Bir sekmeyi başka bir pencereye taşımak için sağ tıklayıp <b class="ui">Yeni pencereye taşı</b> seçeneğini belirleyin. Bağlantı kesilmez.</li>
+<li><kbd>F11</kbd>, Naru penceresinin monitörün tamamını kaplamasını sağlar.</li>
+</ul>
+<h3 id="layouts">Düzen kaydetme</h3>
+<p>Aynı sunucuları sık sık yan yana açıyorsanız bölünmüş sekmeye sağ tıklayıp <b class="ui">Düzeni kaydet</b> seçeneğini belirleyin. Düzen, oturum listesinde görünür ve çift tıklamayla tüm bölmeler aynı anda bağlanır. Önce her bağlantıyı oturum olarak kaydedin. Listeyi süzmek için üstündeki <b class="ui">Tümü</b>, <b class="ui">Oturumlar</b> ve <b class="ui">Düzenler</b> seçeneklerini kullanın.</p>
+<h2 id="ai">Yapay zeka</h2>
+<p>Naru, bu bilgisayarda kurup oturum açtığınız Claude Code veya Codex'i kullanır. Başlangıçta kapalıdır. ☰ → <b class="ui">Yapay zeka ayarları…</b> yolunu izleyin, <b class="ui">Yardımcı</b> alanından birini seçip <b class="ui">Kaydet</b> düğmesine tıklayın. Programı, modeli ve akıl yürütme düzeyini de orada seçebilirsiniz.</p>
+<h3 id="ai-ask">Terminalden soru sorma</h3>
+<p>Terminalde <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> tuşlarına basıp sorunuzu yazın. Bir çıktıyı da göndermek için önce onu seçin.</p>
+<ul>
+<li>Gönderilenler: sorunuz, ortam (bu bilgisayardaki kabuk ya da sunucunun işletim sistemi ve oturum açma kabuğu) ve seçili çıktı. Claude Code, oturum açılmış hesabın e-posta adresini ve çalışma klasörünün yolunu (Windows kullanıcı adınızı içerir) ekler.</li>
+<li>Naru, kayıtlı parolaları veya sunucu adresini eklemez. Çıktıda parola veya anahtar gibi görünen yerleri gizler, ancak hepsini yakalayamaz. <strong>Göndermeden önce gösterilen metni kontrol edin.</strong></li>
+<li>Yanıttaki bir komut, yalnızca <b class="ui">Giriş satırına ekle</b> düğmesine tıkladığınızda giriş satırına gelir. Hiçbir zaman kendiliğinden çalışmaz.</li>
+</ul>
+<h3 id="ai-work">Yapay zekanın sunucunuzda çalışmasına izin verme</h3>
+<p>Yapay zeka CLI'niz, Naru'da bağlı olduğunuz sunucularda komut çalıştırabilir.</p>
+<ol>
+<li><b class="ui">Yapay zeka ayarları…</b> penceresinde <b class="ui">Sunucu işi</b> seçeneğini açın.</li>
+<li>Aynı pencerede Claude Code veya Codex için <b class="ui">Bağlan</b> düğmesine tıklayın.</li>
+<li><b class="ui">Kaydet</b> düğmesine tıklayın.</li>
+<li>Naru'da bir SSH terminali açın ve o sekmenin modunu durum çubuğundan seçin.</li>
+<li>Yapay zeka CLI'nizden sunucudaki işi yapmasını isteyin.</li>
+</ol>
+<p>Modu her sekme için ayrı seçersiniz; uygulamayı yeniden başlattığınızda seçim saklanmaz.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Mod</th>
+<th>Ne yapar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Kapalı</b></td>
+<td>Hiçbir şey devredilmez (varsayılan)</td>
+</tr>
+<tr>
+<td><b class="ui">Her zaman sor</b></td>
+<td>Her komut için sorar</td>
+</tr>
+<tr>
+<td><b class="ui">Okumaları otomatik çalıştır</b></td>
+<td>Yalnızca bilgi okuyan komutları çalıştırır, diğerleri için sorar</td>
+</tr>
+<tr>
+<td><b class="ui">Yalnızca riskliyse sor</b></td>
+<td>Yalnızca komut riskli görünüyorsa sorar: silme, dosyaya yazma, <code>sudo</code>, gizli bilgi içerebilecek her şey veya başka bir sunucunun çıktısı okunduktan sonraki komut gibi</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Sunucu Windows ise veya işletim sistemi bilinmiyorsa otomatik modlar her zaman sorar. Yalnızca komutun metnine bakarak karar verirler, bu yüzden bazı şeyleri kaçırabilirler.</li>
+<li>Sorduğunda komut terminalin altında görünür. <b class="ui">Bir kez çalıştır</b> veya <b class="ui">Reddet</b> düğmesine tıklayın. <b class="ui">Onay yeri</b> alanından bunun yerine <b class="ui">Sağ panel</b> seçeneğini belirleyebilirsiniz.</li>
+<li>Komut çıktısı yapay zekaya, gizli bilgi gibi görünen yerler gizlenmiş ve uzun çıktılar kesilmiş olarak gider.</li>
+<li>Yapay zeka CLI'niz kendisi de onay isteyebilir. Codex'te 60 saniye içinde yanıt vermezseniz istek başarısız olabilir.</li>
+<li><b class="ui">Günlük</b> penceresini durum çubuğundaki mod menüsünden açın; günlüğü <b class="ui">Yapay zeka ayarları…</b> penceresinden temizleyin. Günlükte maskelenmiş komut ve sonuç tutulur, çıktı tutulmaz.</li>
+</ul>
+<h2 id="accounts">Hesaplar ve parolalar</h2>
+<p><a class="shot" href="img/tr/accounts.png"><img src="img/tr/accounts.png" alt="Hesaplar penceresi" loading="lazy" /></a></p>
+<p>Hesap, birden fazla oturumun paylaşabileceği bir kullanıcı adı ve paroladır. ☰ → <b class="ui">Hesaplar ve parolalar…</b> yolunu izleyin.</p>
+<ul>
+<li>Oturum açıp parolayı kaydettiğinizde Naru hesabı oluşturur. Kullanıcı adı ve parolası aynı olan oturumlar tek bir hesabı paylaşır.</li>
+<li>Parola değiştiyse sorulduğunda yenisini girin ve <b class="ui">Kaydet</b> seçeneğini açık bırakın. Kayıtlı parola, oturum açma başarılı olduktan sonra güncellenir.</li>
+<li>Pencere, her hesabı hangi oturumların kullandığını gösterir. Bir hesabı burada değiştirirseniz değişiklik bu oturumların hepsine uygulanır.</li>
+</ul>
+<h3 id="master">Ana parola</h3>
+<p>Parolalar bu bilgisayarda şifrelenir ve anahtar Windows hesabınızda saklanır. Kasayı başka bir bilgisayarda veya Windows'u yeniden kurduktan sonra açmak istiyorsanız <b class="ui">Ana parola</b> belirleyin.</p>
+<p>Kasa kilitliyken ana parolayı unutursanız parola kurtarılamaz. Yalnızca yeni bir kasa oluşturabilirsiniz.</p>
+<h2 id="pcs">Birden fazla bilgisayar kullanma</h2>
+<h3 id="sync">Bilgisayar eşitleme</h3>
+<p><a class="shot" href="img/tr/sync.png"><img src="img/tr/sync.png" alt="Eşleştirme numarasını gösteren eşitleme penceresi" loading="lazy" /></a></p>
+<p>Aynı ağdaki iki bilgisayar; oturumları, grupları, parolalarıyla birlikte hesapları, düzenleri ve kayıtlı komutları paylaşabilir. Bilgisayarlar birbirine doğrudan bağlanır ve trafik şifrelenir. Hiçbir şey bir sunucudan geçmez. Eşitleme, siz açana kadar kapalıdır.</p>
+<ol>
+<li>İki bilgisayarda da ☰ → <b class="ui">Bilgisayarları eşitle…</b> yolunu izleyip <b class="ui">Eşitle</b> seçeneğini açın.</li>
+<li>Windows Güvenlik Duvarı sorarsa, bulunduğunuz ağ türü için erişime izin verin.</li>
+<li>İki bilgisayarda da <b class="ui">Bilgisayar ekle</b> düğmesine tıklayın, ardından birinde diğer bilgisayarın yanındaki <b class="ui">Bağlan</b> düğmesine tıklayın.</li>
+<li>İki bilgisayar da bir sayı gösterir. Sayılar aynıysa ikisinde de <b class="ui">Aynı</b> düğmesine tıklayın.</li>
+</ol>
+<p>Bundan sonra değişiklikler diğer bilgisayarda hemen görünür. Bilgisayarlardan biri kapalıyken yapılan değişiklikler, Naru iki bilgisayarda da yeniden çalıştığında eşitlenir. Her oturum ve hesap için en son yapılan değişiklik geçerli olur; silmeler de diğer tarafa aktarılır.</p>
+<ul>
+<li>Diğer bilgisayar listede yoksa IP adresini <b class="ui">Adrese göre bul</b> alanına girin.</li>
+<li>Eşitlemeyi durdurmak için <strong>iki</strong> bilgisayarda da <b class="ui">Bağlantıyı kaldır</b> düğmesine tıklayın. Daha önce alınan ayarlar kalır.</li>
+<li>Anahtar dosyaları, güvenilen ana makine anahtarları ve dil gibi pencere ayarları eşitlenmez.</li>
+<li>İki bilgisayarın saatini de doğru tutun, çünkü hangi değişikliğin daha yeni olduğu saate göre belirlenir.</li>
+<li>0.5.0 sürümlü bir bilgisayar S3 oturumlarını ve kayıtlı komutları göstermez, ancak bunlar kaybolmaz. İki bilgisayarı da güncelleştirin.</li>
+</ul>
+<h3 id="export">Dışa ve içe aktarma</h3>
+<p>☰ → <b class="ui">Oturumları dışa aktar…</b> komutu oturumları bir dosyaya kaydeder, <b class="ui">Oturumları içe aktar…</b> komutu ise bu dosyayı başka bir bilgisayarda okur. Parolaları eklemek için <b class="ui">Parolaları dahil et</b> seçeneğini açın. Bu durumda dosya, seçtiğiniz geçiş ifadesiyle şifrelenir. Özel anahtar dosyaları, düzenler, kayıtlı komutlar ve S3 proxy hesapları dahil edilmez.</p>
+<h2 id="settings">Ayarlar ve güncelleştirmeler</h2>
+<ul>
+<li><strong>Dil</strong>: ☰ → <b class="ui">Dil</b>. <b class="ui">Sistem</b> seçeneği Windows dilini izler.</li>
+<li><strong>Panel</strong>: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> paneli gizler veya gösterir. <b class="ui">Panel tarafı</b> ayarı paneli sola veya sağa taşır.</li>
+<li><strong>Güncelleştirmeler</strong>: Naru günde bir kez denetler ve yeni bir sürüm olduğunda başlık çubuğunda bir düğme gösterir. Siz tıklayana kadar hiçbir şey indirilmez. Hemen denetlemek için ☰ → <b class="ui">Güncelleştirmeleri denetle</b> komutunu seçin.</li>
+</ul>
+<h2 id="shortcuts">Klavye kısayolları</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Tuşlar</th>
+<th>İşlem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td>
+<td><b class="ui">Hızlı aç</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td>
+<td><b class="ui">Yeni sekme</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></td>
+<td><b class="ui">Yeni oturum</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></td>
+<td><b class="ui">Yerel kabuk</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td>
+<td><b class="ui">Sekmeyi kapat</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd></td>
+<td>Sonraki veya önceki sekme</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>1</kbd> … <kbd>Ctrl</kbd>+<kbd>9</kbd></td>
+<td>O sıradaki sekmeye git</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd></td>
+<td><b class="ui">Sağa böl</b>, <b class="ui">Aşağı böl</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Yön tuşu</kbd></td>
+<td>Başka bir bölmeye geç</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd></td>
+<td>Paneli gizle veya göster</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td>
+<td><b class="ui">Panel içeriğini değiştir</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd></td>
+<td>☰ menüsü</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td>
+<td>Geçerli sekmenin menüsü</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td>
+<td><b class="ui">Terminalde bul</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd></td>
+<td><b class="ui">Yapay zekaya sor</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd></td>
+<td><b class="ui">Eşzamanlı giriş</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td>
+<td>Terminalde kopyala ve yapıştır</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>=</kbd>, <kbd>Ctrl</kbd>+<kbd>-</kbd>, <kbd>Ctrl</kbd>+<kbd>0</kbd></td>
+<td>Metni büyüt, küçült, sıfırla</td>
+</tr>
+<tr>
+<td><kbd>F11</kbd></td>
+<td>Monitörün tamamını kapla</td>
+</tr>
+</tbody>
+</table></div>
+<p>Klavye uzak ekrandayken tuşlar uzak bilgisayara gider. Naru kısayollarını kullanmak için ekranın dışına tıklayın.</p>
+<h2 id="trouble">Sorun giderme</h2>
+<p><strong>Bağlantı kurulamıyor veya zaman aşımına uğruyor.</strong> Adresi ve portu, sunucunun açık olduğunu ve bu ağdan erişilebildiğini denetleyin. Bir VPN veya güvenlik duvarı engel oluyor olabilir.</p>
+<p><strong>SSH anahtarım kullanılmıyor.</strong> Oturumda anahtar dosyası belirtilmemişse Naru, <code>.ssh</code> klasöründen en fazla üç anahtar kullanır. Anahtarınızın adı farklıysa oturumdaki <b class="ui">Kimlik</b> bölümünden seçin.</p>
+<p><strong>Uzak Masaüstü bağlanmıyor.</strong> Uzak Masaüstü'nün açık olduğunu ve bilgisayarın uykuda olmadığını denetleyin. Bilgisayarda Microsoft hesabıyla oturum açılıyorsa kullanıcı adı olarak e-posta adresinin tamamını kullanın.</p>
+<p><strong>Uzak Masaüstü'nde kopyala-yapıştır çalışmıyor.</strong> Oturumdaki <b class="ui">Gelişmiş</b> bölümünde <b class="ui">Pano</b> seçeneğinin açık olduğunu denetleyin. Windows'un kendi Uzak Masaüstü uygulaması da kopyalayamıyorsa uzak bilgisayarın ilkesi bunu engelliyordur.</p>
+<p><strong>Mac ekranı yavaş.</strong> Mac'in daha küçük bir görüntü göndermesi için <b class="ui">Pencereye sığdır</b> seçeneğini açın ve mümkünse kablolu ağ kullanın.</p>
+<p><strong>Eşitleme diğer bilgisayarı bulamıyor.</strong> İki bilgisayar da aynı ağda olmalı ve ikisinde de <b class="ui">Eşitle</b> seçeneği açık olmalıdır. <b class="ui">Adrese göre bul</b> alanını kullanın. Güvenlik duvarı uyarısını kapattıysanız Windows Güvenliği → Güvenlik duvarı ve ağ koruması → Güvenlik duvarı üzerinden bir uygulamaya izin ver yolundan Naru'ya izin verin.</p>
+<p><strong>Dosya adları bozuk görünüyor.</strong> Oturumdaki <b class="ui">Kodlama</b> ayarının diğer seçeneğini deneyin.</p>
+<h2 id="data">Veriler ve kaldırma</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Konum</th>
+<th>İçerik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%APPDATA%\naru\sessions.json</code></td>
+<td>Oturumlar, gruplar, düzenler, kayıtlı komutlar ve hesap adları. Parola içermez</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\secrets.naru</code></td>
+<td>Parolalar, şifrelenmiş</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\ui.json</code></td>
+<td>Dil, pencere konumu, son bağlantılar</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\edit</code></td>
+<td>Düzenlenen sunucu dosyalarının kopyaları. Yüklenmemiş olanlar kalır</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\ai-log.jsonl</code></td>
+<td>Yapay zekanın sunucu işlerinin günlüğü. Çıktı içermez</td>
+</tr>
+<tr>
+<td><code>%USERPROFILE%\.ssh\known_hosts</code></td>
+<td>OpenSSH ile ortak kullanılan güvenilir SSH ana makine anahtarları</td>
+</tr>
+</tbody>
+</table></div>
+<p>Naru'yu Windows Ayarları'ndan kaldırdığınızda bu dosyalar kalır. Her şeyi silmek için <code>%APPDATA%\naru</code> klasörünü de silin. <code>.ssh</code> klasörünü silmeyin, çünkü başka programlar da onu kullanır.</p>
+</main>
+</div>
+<script>
+  // The section stays the same when the language changes.
+  document.getElementById("lang").addEventListener("change", (e) => {
+    try { localStorage.setItem("naru-manual-lang", e.target.value); } catch {}
+    location.href = e.target.value + ".html" + location.hash;
+  });
+  if (matchMedia("(max-width: 899px)").matches) document.querySelector(".toc").open = false;
+</script>
+</body>
+</html>

@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Naru-handleiding</title>
+<meta name="description" content="Naru is een app voor toegang op afstand voor Windows. SSH, bestandsoverdracht, S3, Extern bureaublad, VNC, Telnet, seriële verbindingen en lokale shells openen als tabbladen in één venster." />
+<link rel="icon" type="image/png" href="../assets/naru-icon.png" />
+<link rel="stylesheet" href="manual.css" />
+<link rel="alternate" hreflang="en" href="https://onmcore.github.io/naru-releases/manual/en.html" />
+<link rel="alternate" hreflang="ko" href="https://onmcore.github.io/naru-releases/manual/ko.html" />
+<link rel="alternate" hreflang="ja" href="https://onmcore.github.io/naru-releases/manual/ja.html" />
+<link rel="alternate" hreflang="zh-Hans" href="https://onmcore.github.io/naru-releases/manual/zh-Hans.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://onmcore.github.io/naru-releases/manual/zh-Hant.html" />
+<link rel="alternate" hreflang="de" href="https://onmcore.github.io/naru-releases/manual/de.html" />
+<link rel="alternate" hreflang="fr" href="https://onmcore.github.io/naru-releases/manual/fr.html" />
+<link rel="alternate" hreflang="es" href="https://onmcore.github.io/naru-releases/manual/es.html" />
+<link rel="alternate" hreflang="it" href="https://onmcore.github.io/naru-releases/manual/it.html" />
+<link rel="alternate" hreflang="pt-BR" href="https://onmcore.github.io/naru-releases/manual/pt-BR.html" />
+<link rel="alternate" hreflang="nl" href="https://onmcore.github.io/naru-releases/manual/nl.html" />
+<link rel="alternate" hreflang="pl" href="https://onmcore.github.io/naru-releases/manual/pl.html" />
+<link rel="alternate" hreflang="cs" href="https://onmcore.github.io/naru-releases/manual/cs.html" />
+<link rel="alternate" hreflang="ru" href="https://onmcore.github.io/naru-releases/manual/ru.html" />
+<link rel="alternate" hreflang="uk" href="https://onmcore.github.io/naru-releases/manual/uk.html" />
+<link rel="alternate" hreflang="tr" href="https://onmcore.github.io/naru-releases/manual/tr.html" />
+<link rel="alternate" hreflang="vi" href="https://onmcore.github.io/naru-releases/manual/vi.html" />
+<link rel="alternate" hreflang="id" href="https://onmcore.github.io/naru-releases/manual/id.html" />
+</head>
+<body>
+<header>
+  <a class="brand" href="#"><img src="../assets/naru-icon.png" alt="" />Naru</a>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt-BR">Português (Brasil)</option><option value="nl" selected>Nederlands</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="tr">Türkçe</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option></select>
+  <a class="download" href="https://github.com/onmcore/naru-releases/releases/latest">Downloaden</a>
+</header>
+<div class="page">
+<details class="toc" open><summary>Inhoud</summary><nav aria-label="Inhoud"><ol><li><a href="#install">Installeren en starten</a></li><li><a href="#window">Het venster</a></li><li><a href="#sessions">Sessies</a></li><li><a href="#ssh">SSH</a></li><li><a href="#terminal">Terminal</a></li><li><a href="#server">tmux en containers op de server</a></li><li><a href="#files">Bestanden</a></li><li><a href="#rdp">Extern bureaublad</a></li><li><a href="#vnc">VNC</a></li><li><a href="#others">Telnet, serieel en lokale shells</a></li><li><a href="#split">Tabbladen en gesplitste weergave</a></li><li><a href="#ai">AI</a></li><li><a href="#accounts">Accounts en wachtwoorden</a></li><li><a href="#pcs">Meerdere pc's gebruiken</a></li><li><a href="#settings">Instellingen en updates</a></li><li><a href="#shortcuts">Sneltoetsen</a></li><li><a href="#trouble">Problemen oplossen</a></li><li><a href="#data">Gegevens en verwijderen</a></li></ol></nav></details>
+<main>
+<h1>Naru-handleiding</h1>
+<p>Naru is een app voor toegang op afstand voor Windows. SSH, bestandsoverdracht, S3, Extern bureaublad, VNC, Telnet, seriële verbindingen en lokale shells openen als tabbladen in één venster.</p>
+<h2 id="install">Installeren en starten</h2>
+<p>U hebt Windows 10 (64-bits) of nieuwer nodig. Download het installatieprogramma <code>naru_…_x64-setup.exe</code> van de <a href="https://github.com/onmcore/naru-releases/releases/latest">Releases-pagina</a>. U kunt Naru installeren voor iedereen op de pc of alleen voor uzelf.</p>
+<p>Windows kan melden dat je pc is beschermd, omdat de bestanden geen Windows-certificaat voor ondertekening van code hebben. Heb je het bestand van de Releases-pagina hierboven gedownload, kies dan <strong>Meer informatie</strong> en daarna <strong>Toch uitvoeren</strong>.</p>
+<h3 id="first">Je eerste verbinding</h3>
+<ol>
+<li>Kies bij <b class="ui">Snel verbinden</b> het verbindingstype en typ een adres zoals <code>user@example.com</code>. Voeg de poort toe als die niet de standaardpoort is: <code>user@example.com:2222</code>.</li>
+<li>Klik op <b class="ui">Verbinden</b>.</li>
+<li>Bij de eerste verbinding met een SSH-server toont Naru de vingerafdruk van de sleutel. Vergelijk die met de vingerafdruk die je van de beheerder van de server hebt en klik dan op <b class="ui">Vertrouwen en opslaan</b>.</li>
+<li>Voer het wachtwoord in. Zet <b class="ui">Opslaan</b> aan om het versleuteld te bewaren.</li>
+</ol>
+<p>Wil je de verbinding in de lijst houden, klik dan met de rechtermuisknop op het tabblad en kies <b class="ui">Opslaan als sessie</b>.</p>
+<h2 id="window">Het venster</h2>
+<p><a class="shot" href="img/nl/home.png"><img src="img/nl/home.png" alt="Naru-venster met opgeslagen sessies links en het startscherm rechts" loading="lazy" /></a></p>
+<ul>
+<li><strong>Linkerpaneel</strong>: wissel onderaan tussen <b class="ui">Sessies</b>, <b class="ui">Bestanden</b>, <b class="ui">Opdrachten</b> en <b class="ui">Server</b>. <b class="ui">Bestanden</b> verschijnt zolang een tabblad met bestandsondersteuning verbonden is, en <b class="ui">Server</b> in een SSH-terminal. Bij externe schermen verschijnt bovenaan <b class="ui">Schermbediening</b>.</li>
+<li><strong>Tabbladen</strong>: elk tabblad is één verbinding, of meerdere als je het splitst. <code>+</code> opent een nieuw tabblad.</li>
+<li><strong>☰-menu</strong>: alles wat niet op het scherm staat, zoals importeren, accounts, synchronisatie, AI-instellingen en taal.</li>
+<li><strong>Statusbalk</strong>: adres, overdrachten en meldingen zoals <b class="ui">Ongedaan maken</b> na het verwijderen. Bij een OpenSSH- of dropbear-server staat daar ook het besturingssysteem van de server.</li>
+</ul>
+<p>De stip op het pictogram van een sessie toont de status: groen is verbonden, rood is niet verbonden. De stip rechts van de naam is de kleur die u voor die sessie hebt gekozen.</p>
+<p><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> opent <b class="ui">Snel openen</b>. Typ een deel van een naam om naar een sessie, tabblad of opdracht te springen, of typ <code>user@host</code> om verbinding te maken.</p>
+<h2 id="sessions">Sessies</h2>
+<p>Een sessie is een opgeslagen verbinding. Dubbelklik erop om verbinding te maken.</p>
+<p><a class="shot" href="img/nl/session.png"><img src="img/nl/session.png" alt="Het sessievenster" loading="lazy" /></a></p>
+<ul>
+<li><strong>Maken</strong>: klik op <code>+</code> in het paneel of druk op <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>. Kies bovenaan het type, vul de host in en klik op <b class="ui">Opslaan</b> of <b class="ui">Opslaan en verbinden</b>.</li>
+<li><strong>Bewerken, dupliceren, verwijderen</strong>: klik met de rechtermuisknop op de sessie. Een verwijdering kun je terugdraaien met <b class="ui">Ongedaan maken</b> in de statusbalk.</li>
+<li><strong>Groeperen</strong>: klik op de mapknop in het paneel om een groep te maken en sleep er dan sessies naartoe. Als je een groep verwijdert, blijven de sessies bewaard.</li>
+<li><strong>Volgorde</strong>: sleep sessies en groepen naar de gewenste plek.</li>
+<li><strong>Kleur en notities</strong>: stel deze in het sessievenster in om servers uit elkaar te houden.</li>
+</ul>
+<h3 id="ssh-config">Importeren uit andere apps</h3>
+<p>Open ☰ → <b class="ui">Sessies importeren…</b> en kies PuTTY, MobaXterm, Xshell of SSH config. Naru zoekt ze op deze pc. Wordt er niets gevonden, kies dan het bestand of de map. Selecteer wat je wilt importeren en sla op. De oorspronkelijke bestanden worden niet gewijzigd.</p>
+<p>Uit PuTTY, MobaXterm en Xshell worden geen wachtwoorden en wachtwoordzinnen van sleutels gelezen, en tunnels en opdrachten na het aanmelden worden niet overgenomen. Een sessie die een proxy of jumphost gebruikte, zou rechtstreeks verbinding maken. Daarom is die eerst niet geselecteerd.</p>
+<h2 id="ssh">SSH</h2>
+<p>Eén SSH-verbinding verzorgt zowel de terminal als de bestanden, dus je meldt je maar één keer aan.</p>
+<h3 id="ssh-auth">Hoe Naru zich aanmeldt</h3>
+<p>Met <b class="ui">Auto</b> probeert Naru het volgende, in deze volgorde:</p>
+<ol>
+<li>Het sleutelbestand dat in de sessie is ingesteld</li>
+<li>Sleutels in de SSH-agent (Windows OpenSSH-agent of Pageant)</li>
+<li>Sleutels in je map <code>.ssh</code>: het <code>IdentityFile</code> dat <code>.ssh\config</code> voor deze host opgeeft, of <code>id_rsa</code>, <code>id_ecdsa</code> en <code>id_ed25519</code></li>
+<li>Het wachtwoord</li>
+</ol>
+<p>Staan je sleutels in <code>.ssh</code>, dan hoef je dus niets in te stellen. Wil je een bepaalde sleutel gebruiken, open dan de sessie, ga naar <b class="ui">Verificatie</b> en kies het <b class="ui">Sleutelbestand</b>. Vraagt de server om een eenmalige code, dan vraagt Naru je daarom. Codes worden nooit opgeslagen.</p>
+<p>Sommige servers weigeren de aanmelding na te veel sleutels. Kies in de sessie het sleutelbestand of zet <b class="ui">Ook sleutels van SSH-agent</b> uit.</p>
+<h3 id="host-key">Als de hostsleutel verandert</h3>
+<p>Naru blokkeert de verbinding als de sleutel van een server afwijkt van de opgeslagen sleutel. Misschien is de server opnieuw geïnstalleerd, of onderschept iemand de verbinding. Vraag het eerst na bij de beheerder. Klopt de wijziging, verwijder dan de oude regel voor die server uit <code>.ssh\known_hosts</code> en maak opnieuw verbinding.</p>
+<h3 id="jump">Jumphosts</h3>
+<p>Wil je een server via een andere server bereiken, open dan de sessie, ga naar <b class="ui">Jump</b> en voeg een opgeslagen sessie of een adres toe. Je kunt er meerdere achter elkaar zetten. Naru controleert bij elke stap de hostsleutel en meldt zich aan.</p>
+<h3 id="tunnels">Tunnels</h3>
+<p>Tunnels voeg je toe in de sessie onder <b class="ui">Tunnels</b>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Wat het doet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Lokaal</b></td>
+<td>Opent op deze pc een poort die leidt naar een adres dat de server kan bereiken</td>
+</tr>
+<tr>
+<td><b class="ui">Extern</b></td>
+<td>Opent op de server een poort die leidt naar een adres dat deze pc kan bereiken</td>
+</tr>
+<tr>
+<td><b class="ui">Dynamisch (SOCKS)</b></td>
+<td>Een SOCKS5-proxy op deze pc die via de server naar buiten gaat</td>
+</tr>
+</tbody>
+</table></div>
+<p>Zet <b class="ui">Starten bij verbinden</b> aan om de tunnel automatisch te openen. Tijdens de verbinding zet je tunnels aan en uit via de statusbalk. Ze worden samen met de verbinding gesloten.</p>
+<h2 id="terminal">Terminal</h2>
+<ul>
+<li><strong>Kopiëren</strong>: selecteer met de muis en druk op <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>. Dubbelklikken selecteert een woord, driemaal klikken een regel.</li>
+<li><strong>Plakken</strong>: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> of rechtsklikken. Bevat de tekst meerdere regels, dan toont Naru die en vraagt eerst om bevestiging.</li>
+<li><strong>Zoeken</strong>: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>.</li>
+<li><strong>Een link openen</strong>: <kbd>Ctrl</kbd>+klik op een webadres.</li>
+<li><strong>Tekstgrootte</strong>: <kbd>Ctrl</kbd>+<kbd>=</kbd>, <kbd>Ctrl</kbd>+<kbd>-</kbd> en <kbd>Ctrl</kbd>+<kbd>0</kbd> om te herstellen.</li>
+<li><strong>In programma's die de muis gebruiken</strong> (vim, tmux en andere): houd <kbd>Shift</kbd> ingedrukt om tekst te selecteren.</li>
+</ul>
+<p>In het sessievenster vind je onder <b class="ui">Terminal</b> de lettergrootte, het kleurenschema, de scrollbackbuffer, een opdracht die na het aanmelden wordt uitgevoerd en meer. Voor een server die de oudere Koreaanse codering gebruikt, zet je <b class="ui">Codering</b> op EUC-KR.</p>
+<p>Valt een verbinding weg, klik dan op <b class="ui">Opnieuw verbinden</b> of klik met de rechtermuisknop op het tabblad en kies die opdracht. Wat op het scherm stond, blijft staan.</p>
+<h3 id="reconnect">Automatisch opnieuw verbinden</h3>
+<p>Een SSH-terminal die het netwerk is kwijtgeraakt, maakt zelf opnieuw verbinding, tot 8 keer. De regel onder de terminal toont de resterende tijd, en met <b class="ui">Stoppen</b> houdt het op. Naru maakt niet opnieuw verbinding bij een sessie die je zelf hebt beëindigd door je af te melden of met <code>exit</code>, en ook niet bij een verbinding die de server heeft gesloten. Het stopt als Naru je iets zou moeten vragen, zoals een wachtwoord. Wil je dit uitzetten, kies dan ☰ → <b class="ui">Automatisch opnieuw verbinden</b>. Extern bureaublad volgt deze instelling ook.</p>
+<h3 id="commands">Opgeslagen opdrachten</h3>
+<p>Sla de opdrachten op die je vaak gebruikt en klik er in het paneel onder <b class="ui">Opdrachten</b> op een om die in het huidige deelvenster uit te voeren. <b class="ui">Snel openen</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) vindt ze ook.</p>
+<ul>
+<li>Maak er een met <b class="ui">Nieuwe opdracht</b> en zet die in een groep. Een opdracht kan uit meerdere regels bestaan.</li>
+<li>Klik met de rechtermuisknop op een opdracht voor <b class="ui">Uitvoeren</b>, <b class="ui">Alleen invoegen</b>, <b class="ui">Bewerken</b> en <b class="ui">Verwijderen</b>. <b class="ui">Alleen invoegen</b> zet de opdracht op de invoerregel zonder op Enter te drukken.</li>
+<li>Schrijf je iets als <code>[[port=8080]]</code> in een opdracht, dan vraagt Naru vóór het uitvoeren om de waarde en toont de ingevulde opdracht. Het deel na <code>=</code> is de standaardwaarde.</li>
+<li>Opdrachten worden zonder versleuteling opgeslagen. Zet er geen wachtwoorden in.</li>
+</ul>
+<h3 id="broadcast">Gelijktijdige invoer</h3>
+<p>Splits een tabblad en druk dan op <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> of kies ☰ → <b class="ui">Gelijktijdige invoer</b> om in alle verbonden terminaldeelvensters tegelijk te typen. Met de schakelaar op elk deelvenster bepaal je welke de invoer ontvangen, en met <b class="ui">Uitschakelen</b> in de balk bovenaan stop je. Opgeslagen opdrachten gaan ook naar alle ontvangende deelvensters.</p>
+<h2 id="server">tmux en containers op de server</h2>
+<p>Open in een SSH-terminal <b class="ui">Server</b> in het paneel om de tmux-sessies en de Docker- of Podman-containers van de server te zien.</p>
+<ul>
+<li>Klik op een tmux-sessie om die in een nieuw tabblad te koppelen. Klik op een actieve container om een shell in een nieuw tabblad te openen.</li>
+<li>Klik met de rechtermuisknop op een container voor <b class="ui">Logboek bekijken</b>, <b class="ui">Starten</b>, <b class="ui">Stoppen</b>, <b class="ui">Herstarten</b> en meer.</li>
+<li>Maak een tmux-sessie met <b class="ui">Nieuwe sessie</b>. Druk op <kbd>F5</kbd> om de lijst opnieuw in te lezen.</li>
+<li>Heb je geen rechten voor Docker, klik dan op <b class="ui">Tonen met sudo</b>. Je account moet sudo zonder wachtwoord mogen gebruiken.</li>
+</ul>
+<p>Op een Windows-server zie je alleen Docker-containers. Tabbladen die je zo opent, hebben geen bestandenpaneel en geen AI-serverwerk.</p>
+<h2 id="files">Bestanden</h2>
+<p><a class="shot" href="img/nl/ssh.png"><img src="img/nl/ssh.png" alt="Terminal met geopend bestandenpaneel" loading="lazy" /></a></p>
+<p>Open bij een SSH-sessie <b class="ui">Bestanden</b> in het linkerpaneel (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>). SFTP-, FTP- en S3-sessies tonen de bestanden in het hele tabblad.</p>
+<ul>
+<li><strong>Uploaden</strong>: sleep bestanden of mappen vanuit Verkenner naar de lijst, of gebruik <b class="ui">Uploaden</b>.</li>
+<li><strong>Downloaden</strong>: selecteer items en klik op <b class="ui">Downloaden</b>.</li>
+<li><strong>Naam wijzigen en verwijderen</strong>: <kbd>F2</kbd> en <kbd>Del</kbd>. Verwijder je een map, dan wordt alles erin verwijderd. Naru telt eerst de items, vraagt om bevestiging en verwijdert alleen wat het heeft geteld. Het volgt geen symbolische koppelingen en verwijdert geen map die het niet volledig kon lezen. Bestanden die op de server zijn verwijderd, kun je niet terughalen.</li>
+<li><strong>Een pad kopiëren</strong>: klik met de rechtermuisknop op een item en kies <b class="ui">Pad kopiëren</b>.</li>
+<li><strong>Verborgen bestanden</strong>: <b class="ui">Verborgen bestanden tonen</b>.</li>
+<li><strong>Terminalmap volgen</strong>: als je in een SSH-terminal <code>cd</code> uitvoert, gaat het bestandenpaneel naar die map. Zet dit uit met <b class="ui">Terminalmap volgen</b> in de knoppenrij. In onder andere tmux, <code>sudo -i</code> of een geneste ssh wordt de map niet gevolgd.</li>
+</ul>
+<p>Bestaat een bestand al, dan vraagt Naru of je het wilt overslaan, hernoemen of overschrijven. Een onderbroken overdracht beschadigt het bestaande bestand niet. Klik op het overdrachtsoverzicht in de statusbalk om de voortgang te bekijken, te annuleren of het opnieuw te proberen.</p>
+<h3 id="edit">Serverbestanden bewerken</h3>
+<p>Dubbelklik op een tekstbestand om het in je editor te openen. Als je opslaat, uploadt Naru het. Kies de eerste keer de editor; wijzigen doe je met <b class="ui">Editor…</b> in het menu van de bestandenlijst. Bestanden groter dan 10MB en bestanden die geen tekst zijn, worden in plaats daarvan gedownload. Openen kan dan nog met <b class="ui">Bewerken</b> in het rechtsklikmenu.</p>
+<ul>
+<li>Bestanden die je aan het bewerken bent, staan onder <b class="ui">Wordt bewerkt</b> boven de lijst.</li>
+<li>Is het bestand op de server intussen gewijzigd, dan vraagt Naru het voordat het overschrijft: <b class="ui">Overschrijven</b>, <b class="ui">Onder nieuwe naam uploaden</b> of <b class="ui">Later</b>.</li>
+<li>Wat niet kon worden geüpload omdat de verbinding wegviel, wordt geüpload als je opnieuw verbinding maakt. Na het herstarten van de app gebeurt dat niet vanzelf en staat er <b class="ui">Controle nodig</b>. Kopieën die niet zijn geüpload, blijven bewaard totdat je ervoor kiest ze te verwijderen.</li>
+<li>Bij SFTP en FTP schrijft opslaan rechtstreeks in het bestand op de server. Valt de verbinding weg tijdens het uploaden, dan kan het bestand afgekapt zijn. Maak dus in Naru opnieuw verbinding en laat het uploaden afmaken.</li>
+</ul>
+<h3 id="ftp">FTP</h3>
+<p>FTP-sessies gebruiken <b class="ui">Expliciet FTPS</b>, tenzij je iets anders kiest. <b class="ui">Onversleutelde FTP</b> verstuurt je wachtwoord en bestanden onversleuteld, dus gebruik het alleen op een netwerk dat je vertrouwt.</p>
+<h3 id="s3">S3</h3>
+<p>Kies S3 in een nieuwe sessie en kies dan de <b class="ui">Dienst</b>: AWS, Cloudflare R2 of <b class="ui">Anders</b>. Vul, afhankelijk van de dienst, <b class="ui">Regio</b>, <b class="ui">Account-ID</b> of <b class="ui">Adres</b> in en daarna <b class="ui">Toegangssleutel</b> en <b class="ui">Geheime sleutel</b>. Voeg bij tijdelijke inloggegevens het <b class="ui">Sessietoken</b> toe. Wil je via een HTTP-proxy gaan, vul dan <b class="ui">Proxy</b> in onder <b class="ui">Geavanceerd</b>. Vraagt de proxy om aanmelding, kies dan een opgeslagen account bij <b class="ui">Proxyaccount</b>.</p>
+<ul>
+<li>Op het hoogste niveau staan je buckets. Mag je de buckets niet opvragen, vul dan de bucketnaam in bij <b class="ui">Bucket</b> in de sessie.</li>
+<li>In de bucketlijst kun je niet uploaden, geen mappen maken, niets hernoemen en niets verwijderen.</li>
+<li>Mappen kun je niet hernoemen, en bestanden groter dan 5GB ook niet.</li>
+<li><b class="ui">Pad kopiëren</b> kopieert het pad als <code>s3://my-bucket/file.txt</code>.</li>
+<li>Klik met de rechtermuisknop op een bestand en kies <b class="ui">Deellink kopiëren…</b> om een link te maken die <b class="ui">1 uur</b>, <b class="ui">1 dag</b> of <b class="ui">7 dagen</b> geldig is.</li>
+</ul>
+<p><strong>Iedereen die een deellink krijgt, kan dat bestand downloaden.</strong> Een link kun je niet intrekken. Een link die met tijdelijke inloggegevens is gemaakt, werkt niet meer zodra die verlopen.</p>
+<h2 id="rdp">Extern bureaublad</h2>
+<p>Hiermee maak je verbinding met een Windows-pc. Zet op die pc Extern bureaublad aan via Instellingen → Systeem → Extern bureaublad. Windows Home kan geen verbindingen met Extern bureaublad accepteren, maar je kunt er wel vandaan verbinding maken.</p>
+<h3 id="rdp-display">Waar het scherm opent</h3>
+<p>Klik op ▾ naast de sessie of klik met de rechtermuisknop op de sessie.</p>
+<ul>
+<li><b class="ui">In tabblad</b>: in het Naru-venster. De resolutie van de externe pc volgt de grootte van het tabblad.</li>
+<li><b class="ui">Volledig scherm</b>: vult de monitor die je kiest.</li>
+<li><b class="ui">Alle monitors</b>: verdeelt het scherm over alle monitors.</li>
+</ul>
+<p>Naru onthoudt je keuze en gebruikt die de volgende keer. Je kunt tijdens de verbinding wisselen; wissel je van of naar <b class="ui">Alle monitors</b>, dan wordt opnieuw verbinding gemaakt.</p>
+<h3 id="bar">De balk in volledig scherm</h3>
+<p>In volledig scherm blijft bovenaan een kleine balk met de naam van de verbinding staan. Beweeg de muis erover om de rest te zien:</p>
+<ul>
+<li>De knop om terug te gaan naar het tabblad</li>
+<li>De punaise. Is de balk niet vastgezet, dan verbergt hij zich totdat je de muis naar de bovenrand beweegt</li>
+<li><b class="ui">Balkpositie</b>: links, midden of rechts</li>
+<li><b class="ui">Schermbediening</b></li>
+<li>De andere geopende tabbladen, zodat je kunt wisselen zonder volledig scherm te verlaten</li>
+</ul>
+<p>Wijs het lijstpictogram aan om de andere tabbladen te openen en het pictogram met schuifregelaars om de instellingen te openen. Een sessie die je op de balk kiest, verschijnt zoals je die gebruikte.</p>
+<p>Zolang een sessie in volledig scherm staat, toont het tabblad het beeldscherm. Klik op het tabblad om naar het volledige scherm te gaan.</p>
+<h3 id="clipboard">Klembord en schermafbeeldingen</h3>
+<p>Kopieer aan de ene kant en plak aan de andere. Tekst, afbeeldingen en bestanden werken tussen deze pc en de externe pc. Een bedrijfsbeleid op de externe pc kan dit blokkeren.</p>
+<p>In een tabblad maakt <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> de schermafbeelding op deze pc.</p>
+<p>Het toetsenbord in <b class="ui">Schermbediening</b> stuurt toetsen die deze pc anders zelf opvangt. Zet het lampje van een toets aan en die gaat altijd naar de externe pc, ook vanaf je echte toetsenbord. In volledig scherm staan alle lampjes eerst aan; wijs het toetsenbordpictogram op de balk aan om ze te zien.</p>
+<p>De toetsen zijn Win, PrtSc, Alt+Tab, Alt+Esc, Ctrl+Esc en Ctrl+Shift+Esc. Houd Shift, Ctrl of Alt op je echte toetsenbord ingedrukt en klik op een toets om ze samen te sturen. <b class="ui">Beveiligingsscherm</b> stuurt Ctrl+Alt+Del en <b class="ui">Vergrendelen</b> vergrendelt de externe pc.</p>
+<h3 id="rdp-more">Meer instellingen</h3>
+<p>Onder <b class="ui">Geavanceerd</b> in het sessievenster vind je geluid, kleurdiepte, het delen van de stations van deze pc en het adres van de gateway.</p>
+<h2 id="vnc">VNC</h2>
+<p><a class="shot" href="img/nl/vnc.png"><img src="img/nl/vnc.png" alt="Een VNC-scherm met Schermbediening in het linkerpaneel" loading="lazy" /></a></p>
+<p>Hiermee maak je verbinding met Macs, Linux en andere pc's waarop een VNC-server draait.</p>
+<p><strong>Verbinden met een Mac</strong>: zet op de Mac Schermdeling aan via Systeeminstellingen → Algemeen → Delen. Voer in Naru de gebruikersnaam en het wachtwoord van de Mac in.</p>
+<p><b class="ui">Schermbediening</b> bovenaan het linkerpaneel bevat:</p>
+<ul>
+<li><b class="ui">Monitor</b>: één monitor of allemaal tonen</li>
+<li><b class="ui">Aan venster aanpassen</b></li>
+<li><b class="ui">Klembord ophalen</b> en <b class="ui">Klembord verzenden</b></li>
+<li><b class="ui">Alleen kijken</b>: meekijken zonder toetsen of muisinvoer te versturen</li>
+<li>Ctrl+Alt+Del</li>
+</ul>
+<p>VNC zelf is niet versleuteld. Stel buiten een vertrouwd netwerk in de sessie <b class="ui">Via SSH</b> in om via een van je SSH-sessies te gaan. Volledig scherm werkt op dezelfde manier als bij <a href="#rdp-display">Extern bureaublad</a>.</p>
+<h2 id="others">Telnet, serieel en lokale shells</h2>
+<ul>
+<li><strong>Telnet</strong>: voor oudere apparatuur. De verbinding is niet versleuteld.</li>
+<li><strong>Serieel</strong>: kies de poort en snelheid. Stel <b class="ui">Pariteit</b>, <b class="ui">Stroomregeling</b> en de rest onder <b class="ui">Lijn</b> in passend bij het apparaat. Klik met de rechtermuisknop op het tabblad voor <b class="ui">Break verzenden</b>.</li>
+<li><strong>Lokale shells</strong>: PowerShell, Opdrachtprompt en WSL open je vanaf het startscherm of het ☰-menu. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> opent de eerste.</li>
+</ul>
+<h2 id="split">Tabbladen en gesplitste weergave</h2>
+<p><a class="shot" href="img/nl/split.png"><img src="img/nl/split.png" alt="Eén tabblad gesplitst in vier deelvensters" loading="lazy" /></a></p>
+<ul>
+<li>Splits het huidige deelvenster met <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> (rechts) of <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> (onder), of kies met <b class="ui">Splitsen</b> in het ☰-menu een raster van maximaal negen deelvensters.</li>
+<li>Sleep een tabblad naar een deelvenster om het daar te plaatsen. Sleep een deelvenster naar de tabbalk om er weer een tabblad van te maken.</li>
+<li>Ga met <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Pijltoets</kbd> van het ene deelvenster naar het andere. Sleep de rand om de grootte aan te passen.</li>
+<li>Klik met de rechtermuisknop op een tabblad en kies <b class="ui">Naar nieuw venster</b> om het naar een ander venster te verplaatsen. De verbinding blijft bestaan.</li>
+<li>Met <kbd>F11</kbd> vult het Naru-venster de hele monitor.</li>
+</ul>
+<h3 id="layouts">Een indeling opslaan</h3>
+<p>Open je vaak dezelfde servers naast elkaar, klik dan met de rechtermuisknop op het gesplitste tabblad en kies <b class="ui">Indeling opslaan</b>. De indeling verschijnt in de sessielijst, en met een dubbelklik verbind je alle deelvensters tegelijk. Sla eerst elke verbinding op als sessie. Met <b class="ui">Alle</b>, <b class="ui">Sessies</b> en <b class="ui">Indelingen</b> boven de lijst filter je die.</p>
+<h2 id="ai">AI</h2>
+<p>Naru gebruikt Claude Code of Codex die je op deze pc hebt geïnstalleerd en waarin je bent aangemeld. In het begin staat dit uit. Open ☰ → <b class="ui">AI-instellingen…</b>, kies de <b class="ui">Assistent</b> en klik op <b class="ui">Opslaan</b>. Daar kun je ook het programma, het model en het denkniveau kiezen.</p>
+<h3 id="ai-ask">Vragen vanuit de terminal</h3>
+<p>Druk in een terminal op <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> en typ je vraag. Selecteer eerst uitvoer om die mee te sturen.</p>
+<ul>
+<li>Dit wordt verstuurd: je vraag, de omgeving (de shell op deze pc, of het besturingssysteem en de aanmeldshell van de server) en de geselecteerde uitvoer. Claude Code voegt het e-mailadres van het aangemelde account toe en het pad van de werkmap (met daarin je Windows-gebruikersnaam).</li>
+<li>Naru voegt geen opgeslagen wachtwoorden of het serveradres toe. Wat in de uitvoer op wachtwoorden of sleutels lijkt, wordt verborgen, maar niet alles wordt herkend. <strong>Controleer de getoonde tekst voordat je die verstuurt.</strong></li>
+<li>Een opdracht uit het antwoord komt pas op de invoerregel als je <b class="ui">Op de invoerregel zetten</b> kiest. Die wordt nooit vanzelf uitgevoerd.</li>
+</ul>
+<h3 id="ai-work">AI op je server laten werken</h3>
+<p>Je AI-CLI kan opdrachten uitvoeren op de servers waarmee je in Naru verbonden bent.</p>
+<ol>
+<li>Zet in <b class="ui">AI-instellingen…</b> de optie <b class="ui">Serverwerk</b> aan.</li>
+<li>Klik in hetzelfde venster op <b class="ui">Verbinden</b> bij Claude Code of Codex.</li>
+<li>Klik op <b class="ui">Opslaan</b>.</li>
+<li>Open een SSH-terminal in Naru en kies in de statusbalk de modus voor dat tabblad.</li>
+<li>Vraag je AI-CLI om het serverwerk te doen.</li>
+</ol>
+<p>Je kiest de modus per tabblad, en die wordt niet bewaard als je de app opnieuw start.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Modus</th>
+<th>Wat die doet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Uit</b></td>
+<td>Er wordt niets uit handen gegeven (standaard)</td>
+</tr>
+<tr>
+<td><b class="ui">Altijd vragen</b></td>
+<td>Vraagt het bij elke opdracht</td>
+</tr>
+<tr>
+<td><b class="ui">Alleen lezen automatisch</b></td>
+<td>Voert opdrachten uit die alleen iets opzoeken en vraagt het bij de rest</td>
+</tr>
+<tr>
+<td><b class="ui">Alleen vragen bij risico</b></td>
+<td>Vraagt het alleen als een opdracht riskant lijkt, zoals verwijderen, schrijven naar bestanden, <code>sudo</code>, alles waarbij geheimen kunnen spelen, of een opdracht na het lezen van de uitvoer van een andere server</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>De automatische modi vragen het altijd als de server Windows is of het besturingssysteem onbekend is. Ze oordelen alleen op de tekst van de opdracht en kunnen dus dingen missen.</li>
+<li>Als erom wordt gevraagd, verschijnt de opdracht onder de terminal. Klik op <b class="ui">Eén keer uitvoeren</b> of <b class="ui">Weigeren</b>. Bij <b class="ui">Goedkeuren in</b> kun je in plaats daarvan <b class="ui">Rechterpaneel</b> kiezen.</li>
+<li>De uitvoer van opdrachten gaat naar de AI, waarbij alles wat op geheimen lijkt is verborgen en lange uitvoer is ingekort.</li>
+<li>Je AI-CLI kan ook uit zichzelf om bevestiging vragen. Bij Codex kan een verzoek mislukken als je niet binnen 60 seconden antwoordt.</li>
+<li>Open <b class="ui">Logboek</b> via het modusmenu in de statusbalk en wis het in <b class="ui">AI-instellingen…</b>. Het logboek bewaart de gemaskeerde opdracht en het resultaat, niet de uitvoer.</li>
+</ul>
+<h2 id="accounts">Accounts en wachtwoorden</h2>
+<p><a class="shot" href="img/nl/accounts.png"><img src="img/nl/accounts.png" alt="Het accountvenster" loading="lazy" /></a></p>
+<p>Een account is een gebruikersnaam met wachtwoord die meerdere sessies kunnen delen. Open ☰ → <b class="ui">Accounts en wachtwoorden…</b>.</p>
+<ul>
+<li>Als je je aanmeldt en het wachtwoord opslaat, maakt Naru het account aan. Sessies met dezelfde gebruikersnaam en hetzelfde wachtwoord delen één account.</li>
+<li>Is het wachtwoord veranderd, voer dan het nieuwe in wanneer daarom wordt gevraagd en laat <b class="ui">Opslaan</b> aan staan. Het opgeslagen wachtwoord wordt bijgewerkt nadat de aanmelding is gelukt.</li>
+<li>Het venster toont welke sessies elk account gebruiken. Wijzig je hier een account, dan geldt de wijziging voor al die sessies.</li>
+</ul>
+<h3 id="master">Hoofdwachtwoord</h3>
+<p>Wachtwoorden worden op deze pc versleuteld en de sleutel wordt in je Windows-account bewaard. Stel een <b class="ui">Hoofdwachtwoord</b> in als je de kluis op een andere pc of na een herinstallatie van Windows wilt openen.</p>
+<p>Is de kluis vergrendeld en ben je het hoofdwachtwoord vergeten, dan kan het niet worden hersteld. Je kunt alleen een nieuwe kluis beginnen.</p>
+<h2 id="pcs">Meerdere pc's gebruiken</h2>
+<h3 id="sync">Pc-synchronisatie</h3>
+<p><a class="shot" href="img/nl/sync.png"><img src="img/nl/sync.png" alt="Het venster voor pc-synchronisatie met het koppelnummer" loading="lazy" /></a></p>
+<p>Twee pc's in hetzelfde netwerk kunnen sessies, groepen, accounts met hun wachtwoorden, indelingen en opgeslagen opdrachten delen. De pc's maken rechtstreeks verbinding met elkaar en het verkeer is versleuteld. Niets gaat via een server. Synchronisatie staat uit totdat je die aanzet.</p>
+<ol>
+<li>Open op beide pc's ☰ → <b class="ui">Pc’s synchroniseren…</b> en zet <b class="ui">Synchroniseren</b> aan.</li>
+<li>Vraagt Windows Firewall erom, sta dan toegang toe voor het type netwerk waarop je zit.</li>
+<li>Klik op beide pc's op <b class="ui">Pc toevoegen</b> en klik daarna op een van beide op <b class="ui">Verbinden</b> naast de andere pc.</li>
+<li>Beide pc's tonen een nummer. Zijn de nummers gelijk, klik dan op beide op <b class="ui">Hetzelfde</b>.</li>
+</ol>
+<p>Daarna verschijnen wijzigingen meteen op de andere pc. Wijzigingen die zijn gemaakt terwijl een pc uit stond, worden gelijkgetrokken zodra Naru weer op beide pc's tegelijk draait. Voor elke sessie en elk account telt de meest recente wijziging, en verwijderingen worden ook doorgegeven.</p>
+<ul>
+<li>Staat de andere pc niet in de lijst, voer dan het IP-adres in bij <b class="ui">Zoeken op adres</b>.</li>
+<li>Wil je stoppen, klik dan op <strong>beide</strong> pc's op <b class="ui">Ontkoppelen</b>. Instellingen die al zijn ontvangen, blijven bestaan.</li>
+<li>Sleutelbestanden, vertrouwde hostsleutels en vensterinstellingen zoals de taal worden niet gesynchroniseerd.</li>
+<li>Zorg dat de klokken van beide pc's juist staan, want die bepalen welke wijziging nieuwer is.</li>
+<li>Een pc met 0.5.0 toont geen S3-sessies en geen opgeslagen opdrachten, maar ze gaan niet verloren. Werk beide pc's bij.</li>
+</ul>
+<h3 id="export">Exporteren en importeren</h3>
+<p>☰ → <b class="ui">Sessies exporteren…</b> slaat sessies op in een bestand, en <b class="ui">Sessies importeren…</b> leest dat op een andere pc in. Zet <b class="ui">Met wachtwoorden</b> aan om wachtwoorden mee te nemen. Het bestand wordt dan versleuteld met de wachtwoordzin die je kiest. Privésleutelbestanden, indelingen, opgeslagen opdrachten en S3-proxyaccounts worden niet meegenomen.</p>
+<h2 id="settings">Instellingen en updates</h2>
+<ul>
+<li><strong>Taal</strong>: ☰ → <b class="ui">Taal</b>. <b class="ui">Systeem</b> volgt Windows.</li>
+<li><strong>Paneel</strong>: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> verbergt of toont het. <b class="ui">Kant van paneel</b> verplaatst het naar links of rechts.</li>
+<li><strong>Updates</strong>: Naru controleert eenmaal per dag en toont een knop in de titelbalk als er een nieuwe versie is. Er wordt niets gedownload totdat je erop klikt. Wil je nu controleren, kies dan ☰ → <b class="ui">Controleren op updates</b>.</li>
+</ul>
+<h2 id="shortcuts">Sneltoetsen</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Toetsen</th>
+<th>Actie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td>
+<td><b class="ui">Snel openen</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td>
+<td><b class="ui">Nieuw tabblad</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></td>
+<td><b class="ui">Nieuwe sessie</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></td>
+<td><b class="ui">Lokale shell</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td>
+<td><b class="ui">Tabblad sluiten</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd></td>
+<td>Volgend of vorig tabblad</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>1</kbd> … <kbd>Ctrl</kbd>+<kbd>9</kbd></td>
+<td>Naar dat tabblad gaan</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd></td>
+<td><b class="ui">Rechts splitsen</b>, <b class="ui">Onder splitsen</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Pijltoets</kbd></td>
+<td>Naar een ander deelvenster gaan</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd></td>
+<td>Paneel verbergen of tonen</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td>
+<td><b class="ui">Paneelinhoud wisselen</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd></td>
+<td>☰-menu</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td>
+<td>Menu van het huidige tabblad</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td>
+<td><b class="ui">Zoeken in terminal</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd></td>
+<td><b class="ui">Vraag het AI</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd></td>
+<td><b class="ui">Gelijktijdige invoer</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td>
+<td>Kopiëren en plakken in de terminal</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>=</kbd>, <kbd>Ctrl</kbd>+<kbd>-</kbd>, <kbd>Ctrl</kbd>+<kbd>0</kbd></td>
+<td>Tekst groter, kleiner, herstellen</td>
+</tr>
+<tr>
+<td><kbd>F11</kbd></td>
+<td>De hele monitor vullen</td>
+</tr>
+</tbody>
+</table></div>
+<p>Zolang een extern scherm het toetsenbord heeft, gaan toetsaanslagen naar de externe pc. Klik buiten het scherm om de sneltoetsen van Naru te gebruiken.</p>
+<h2 id="trouble">Problemen oplossen</h2>
+<p><strong>De verbinding mislukt of er treedt een time-out op.</strong> Controleer het adres en de poort, en of de server aanstaat en vanaf dit netwerk bereikbaar is. Een VPN of firewall kan in de weg zitten.</p>
+<p><strong>Mijn SSH-sleutel wordt niet gebruikt.</strong> Zonder sleutelbestand in de sessie gebruikt Naru maximaal drie sleutels uit <code>.ssh</code>. Heeft je sleutel een andere naam, kies die dan in de sessie onder <b class="ui">Verificatie</b>.</p>
+<p><strong>Extern bureaublad maakt geen verbinding.</strong> Controleer of Extern bureaublad aanstaat en de pc niet in slaapstand is. Meldt de pc zich aan met een Microsoft-account, gebruik dan het volledige e-mailadres als gebruikersnaam.</p>
+<p><strong>Kopiëren en plakken werkt niet in Extern bureaublad.</strong> Controleer of <b class="ui">Klembord</b> aanstaat onder <b class="ui">Geavanceerd</b> in de sessie. Kan de eigen app voor Extern bureaublad van Windows ook niet kopiëren, dan blokkeert het beleid van de externe pc dit.</p>
+<p><strong>Het Mac-scherm is traag.</strong> Zet <b class="ui">Aan venster aanpassen</b> aan, zodat de Mac een kleiner beeld verstuurt, en gebruik zo mogelijk een bekabeld netwerk.</p>
+<p><strong>Pc-synchronisatie vindt de andere pc niet.</strong> Beide pc's moeten in hetzelfde netwerk zitten en <b class="ui">Synchroniseren</b> aan hebben staan. Gebruik <b class="ui">Zoeken op adres</b>. Heb je de firewallmelding gesloten, sta Naru dan toe via Windows-beveiliging → Firewall &amp; netwerkbeveiliging → Een app doorlaten door firewall.</p>
+<p><strong>Bestandsnamen zien er vreemd uit.</strong> Probeer in de sessie de andere instelling bij <b class="ui">Codering</b>.</p>
+<h2 id="data">Gegevens en verwijderen</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Locatie</th>
+<th>Inhoud</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%APPDATA%\naru\sessions.json</code></td>
+<td>Sessies, groepen, indelingen, opgeslagen opdrachten en accountnamen. Geen wachtwoorden</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\secrets.naru</code></td>
+<td>Wachtwoorden, versleuteld</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\ui.json</code></td>
+<td>Taal, vensterpositie, recente verbindingen</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\edit</code></td>
+<td>Kopieën van serverbestanden die je bewerkt. Niet-geüploade kopieën blijven bewaard</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\ai-log.jsonl</code></td>
+<td>Logboek van AI-serverwerk. Zonder uitvoer</td>
+</tr>
+<tr>
+<td><code>%USERPROFILE%\.ssh\known_hosts</code></td>
+<td>Vertrouwde SSH-hostsleutels, gedeeld met OpenSSH</td>
+</tr>
+</tbody>
+</table></div>
+<p>Als je Naru via de Windows-instellingen verwijdert, blijven deze bestanden staan. Wil je alles wissen, verwijder dan ook de map <code>%APPDATA%\naru</code>. Verwijder <code>.ssh</code> niet, want andere programma's gebruiken die map.</p>
+</main>
+</div>
+<script>
+  // The section stays the same when the language changes.
+  document.getElementById("lang").addEventListener("change", (e) => {
+    try { localStorage.setItem("naru-manual-lang", e.target.value); } catch {}
+    location.href = e.target.value + ".html" + location.hash;
+  });
+  if (matchMedia("(max-width: 899px)").matches) document.querySelector(".toc").open = false;
+</script>
+</body>
+</html>

@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Naru マニュアル</title>
+<meta name="description" content="Naru は Windows 用のリモート接続アプリです。SSH、ファイル転送、S3、リモート デスクトップ、VNC、Telnet、シリアル、ローカル シェルを、ひとつのウィンドウのタブで開けます。" />
+<link rel="icon" type="image/png" href="../assets/naru-icon.png" />
+<link rel="stylesheet" href="manual.css" />
+<link rel="alternate" hreflang="en" href="https://onmcore.github.io/naru-releases/manual/en.html" />
+<link rel="alternate" hreflang="ko" href="https://onmcore.github.io/naru-releases/manual/ko.html" />
+<link rel="alternate" hreflang="ja" href="https://onmcore.github.io/naru-releases/manual/ja.html" />
+<link rel="alternate" hreflang="zh-Hans" href="https://onmcore.github.io/naru-releases/manual/zh-Hans.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://onmcore.github.io/naru-releases/manual/zh-Hant.html" />
+<link rel="alternate" hreflang="de" href="https://onmcore.github.io/naru-releases/manual/de.html" />
+<link rel="alternate" hreflang="fr" href="https://onmcore.github.io/naru-releases/manual/fr.html" />
+<link rel="alternate" hreflang="es" href="https://onmcore.github.io/naru-releases/manual/es.html" />
+<link rel="alternate" hreflang="it" href="https://onmcore.github.io/naru-releases/manual/it.html" />
+<link rel="alternate" hreflang="pt-BR" href="https://onmcore.github.io/naru-releases/manual/pt-BR.html" />
+<link rel="alternate" hreflang="nl" href="https://onmcore.github.io/naru-releases/manual/nl.html" />
+<link rel="alternate" hreflang="pl" href="https://onmcore.github.io/naru-releases/manual/pl.html" />
+<link rel="alternate" hreflang="cs" href="https://onmcore.github.io/naru-releases/manual/cs.html" />
+<link rel="alternate" hreflang="ru" href="https://onmcore.github.io/naru-releases/manual/ru.html" />
+<link rel="alternate" hreflang="uk" href="https://onmcore.github.io/naru-releases/manual/uk.html" />
+<link rel="alternate" hreflang="tr" href="https://onmcore.github.io/naru-releases/manual/tr.html" />
+<link rel="alternate" hreflang="vi" href="https://onmcore.github.io/naru-releases/manual/vi.html" />
+<link rel="alternate" hreflang="id" href="https://onmcore.github.io/naru-releases/manual/id.html" />
+</head>
+<body>
+<header>
+  <a class="brand" href="#"><img src="../assets/naru-icon.png" alt="" />Naru</a>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option><option value="ja" selected>日本語</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt-BR">Português (Brasil)</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="tr">Türkçe</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option></select>
+  <a class="download" href="https://github.com/onmcore/naru-releases/releases/latest">ダウンロード</a>
+</header>
+<div class="page">
+<details class="toc" open><summary>目次</summary><nav aria-label="目次"><ol><li><a href="#install">インストールと起動</a></li><li><a href="#window">ウィンドウの構成</a></li><li><a href="#sessions">セッション</a></li><li><a href="#ssh">SSH</a></li><li><a href="#terminal">ターミナル</a></li><li><a href="#server">サーバーの tmux とコンテナー</a></li><li><a href="#files">ファイル</a></li><li><a href="#rdp">リモート デスクトップ</a></li><li><a href="#vnc">VNC</a></li><li><a href="#others">Telnet、シリアル、ローカル シェル</a></li><li><a href="#split">タブと画面分割</a></li><li><a href="#ai">AI</a></li><li><a href="#accounts">アカウントとパスワード</a></li><li><a href="#pcs">複数の PC で使う</a></li><li><a href="#settings">設定と更新</a></li><li><a href="#shortcuts">キーボード ショートカット</a></li><li><a href="#trouble">トラブルシューティング</a></li><li><a href="#data">データと削除</a></li></ol></nav></details>
+<main>
+<h1>Naru マニュアル</h1>
+<p>Naru は Windows 用のリモート接続アプリです。SSH、ファイル転送、S3、リモート デスクトップ、VNC、Telnet、シリアル、ローカル シェルを、ひとつのウィンドウのタブで開けます。</p>
+<h2 id="install">インストールと起動</h2>
+<p>64 ビット版の Windows 10 以降が必要です。<a href="https://github.com/onmcore/naru-releases/releases/latest">Releases ページ</a>からインストーラー <code>naru_…_x64-setup.exe</code> をダウンロードしてください。PC の全ユーザー用か、自分専用かを選んでインストールできます。</p>
+<p>ファイルに Windows のコード署名証明書が付いていないため、「Windows によって PC が保護されました」と表示されることがあります。上記の Releases ページからダウンロードしたファイルであれば、<strong>詳細情報</strong> を選んでから <strong>実行</strong> を選んでください。</p>
+<h3 id="first">最初の接続</h3>
+<ol>
+<li><b class="ui">クイック接続</b> で接続の種類を選び、<code>user@example.com</code> のようにアドレスを入力します。ポートが既定と異なる場合は <code>user@example.com:2222</code> のように付け加えます。</li>
+<li><b class="ui">接続</b> をクリックします。</li>
+<li>SSH サーバーに初めて接続すると、Naru は鍵のフィンガープリントを表示します。サーバー管理者から教えてもらったものと見比べて、<b class="ui">信頼して保存</b> をクリックします。</li>
+<li>パスワードを入力します。<b class="ui">保存</b> をオンにすると、暗号化して保存します。</li>
+</ol>
+<p>接続を一覧に残すには、タブを右クリックして <b class="ui">セッションとして保存</b> を選びます。</p>
+<h2 id="window">ウィンドウの構成</h2>
+<p><a class="shot" href="img/ja/home.png"><img src="img/ja/home.png" alt="左に保存したセッション、右にスタート画面がある Naru のウィンドウ" loading="lazy" /></a></p>
+<ul>
+<li><strong>左のパネル</strong>: 下部で <b class="ui">セッション</b>、<b class="ui">ファイル</b>、<b class="ui">コマンド</b>、<b class="ui">サーバー</b> を切り替えます。<b class="ui">ファイル</b> はファイルを扱えるタブが接続している間、<b class="ui">サーバー</b> は SSH ターミナルで表示されます。リモート画面では、上部に <b class="ui">画面の操作</b> が表示されます。</li>
+<li><strong>タブ</strong>: タブ 1 つが接続 1 つです。分割すると複数の接続が入ります。<code>+</code> で新しいタブを開きます。</li>
+<li><strong>☰ メニュー</strong>: インポート、アカウント、同期、AI の設定、言語など、画面に出ていない機能はここにあります。</li>
+<li><strong>ステータス バー</strong>: アドレス、転送状況、削除後の <b class="ui">元に戻す</b> などのメッセージが表示されます。OpenSSH や dropbear のサーバーでは、サーバーの OS も表示されます。</li>
+</ul>
+<p>セッションのアイコンに付く点は状態を表します。緑は接続中、赤は切断です。名前の右にある点は、そのセッションに設定した色です。</p>
+<p><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> で <b class="ui">クイック オープン</b> を開きます。名前の一部を入力するとセッション、タブ、コマンドに移動でき、<code>user@host</code> を入力するとそのまま接続できます。</p>
+<h2 id="sessions">セッション</h2>
+<p>セッションは保存した接続です。ダブルクリックすると接続します。</p>
+<p><a class="shot" href="img/ja/session.png"><img src="img/ja/session.png" alt="セッションのウィンドウ" loading="lazy" /></a></p>
+<ul>
+<li><strong>作成</strong>: パネルの <code>+</code> をクリックするか、<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> を押します。上部で種類を選び、ホストを入力して、<b class="ui">保存</b> または <b class="ui">保存して接続</b> をクリックします。</li>
+<li><strong>編集、複製、削除</strong>: セッションを右クリックします。削除は、ステータス バーの <b class="ui">元に戻す</b> で取り消せます。</li>
+<li><strong>グループ</strong>: パネルのフォルダー ボタンでグループを作り、セッションをドラッグして入れます。グループを削除しても、中のセッションは残ります。</li>
+<li><strong>並び順</strong>: セッションやグループを好きな位置にドラッグします。</li>
+<li><strong>色とメモ</strong>: サーバーを見分けやすいように、セッションのウィンドウで設定します。</li>
+</ul>
+<h3 id="ssh-config">ほかのアプリからのインポート</h3>
+<p>☰ → <b class="ui">セッションのインポート…</b> を開き、PuTTY、MobaXterm、Xshell、SSH config のいずれかを選びます。Naru がこの PC の中を探します。見つからない場合は、ファイルかフォルダーを指定してください。取り込むものを選んで保存します。元のファイルは変更されません。</p>
+<p>PuTTY、MobaXterm、Xshell からは、パスワードとキーのパスフレーズは読み取らず、トンネルとログイン後のコマンドは引き継ぎません。プロキシやジャンプ ホストを使っていたセッションは直接接続になってしまうため、最初は選択されていません。</p>
+<h2 id="ssh">SSH</h2>
+<p>1 つの SSH 接続でターミナルとファイルの両方を扱うので、ログインは一度で済みます。</p>
+<h3 id="ssh-auth">ログインの順序</h3>
+<p><b class="ui">自動</b> の場合、Naru は次の順に試します。</p>
+<ol>
+<li>セッションで指定したキー ファイル</li>
+<li>SSH エージェントのキー (Windows の OpenSSH エージェントまたは Pageant)</li>
+<li><code>.ssh</code> フォルダーのキー: <code>.ssh\config</code> でこのホストに指定された <code>IdentityFile</code>、指定がなければ <code>id_rsa</code>、<code>id_ecdsa</code>、<code>id_ed25519</code></li>
+<li>パスワード</li>
+</ol>
+<p>そのため、キーが <code>.ssh</code> にあれば何も設定する必要はありません。特定のキーを使うには、セッションを開いて <b class="ui">認証</b> で <b class="ui">キー ファイル</b> を選びます。サーバーがワンタイム コードを要求する場合は、Naru が入力を求めます。コードは保存されません。</p>
+<p>キーを何度も試すとログインを拒否するサーバーもあります。その場合は、セッションでキー ファイルを指定するか、<b class="ui">SSH エージェントのキーも試す</b> をオフにしてください。</p>
+<h3 id="host-key">ホスト キーが変わったとき</h3>
+<p>サーバーのキーが保存済みのものと異なる場合、Naru は接続をブロックします。サーバーが再インストールされた可能性もあれば、誰かが通信を傍受している可能性もあります。まず管理者に確認してください。本当に変わったのであれば、<code>.ssh\known_hosts</code> からそのサーバーの古い行を削除して、もう一度接続します。</p>
+<h3 id="jump">ジャンプ ホスト</h3>
+<p>別のサーバーを経由して接続するには、セッションを開き、<b class="ui">ジャンプ</b> で保存したセッションかアドレスを追加します。複数をつなげることもできます。Naru は各段階でホスト キーを確認してログインします。</p>
+<h3 id="tunnels">トンネル</h3>
+<p>トンネルは、セッションの <b class="ui">トンネル</b> で追加します。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>種類</th>
+<th>はたらき</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">ローカル</b></td>
+<td>この PC にポートを開き、サーバーから届くアドレスへつなぎます</td>
+</tr>
+<tr>
+<td><b class="ui">リモート</b></td>
+<td>サーバーにポートを開き、この PC から届くアドレスへつなぎます</td>
+</tr>
+<tr>
+<td><b class="ui">動的 (SOCKS)</b></td>
+<td>サーバーを経由して外へ出る SOCKS5 プロキシを、この PC に用意します</td>
+</tr>
+</tbody>
+</table></div>
+<p><b class="ui">接続時に開始</b> をオンにすると、トンネルが自動で開きます。接続中は、ステータス バーからトンネルのオンとオフを切り替えられます。接続を閉じると、トンネルも閉じます。</p>
+<h2 id="terminal">ターミナル</h2>
+<ul>
+<li><strong>コピー</strong>: マウスで選択して <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> を押します。ダブルクリックで単語、トリプルクリックで行を選択します。</li>
+<li><strong>貼り付け</strong>: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> または右クリックです。複数行のテキストは、内容を表示して確認してから貼り付けます。</li>
+<li><strong>検索</strong>: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>。</li>
+<li><strong>リンクを開く</strong>: Web アドレスを <kbd>Ctrl</kbd> を押しながらクリックします。</li>
+<li><strong>文字の大きさ</strong>: <kbd>Ctrl</kbd>+<kbd>=</kbd>、<kbd>Ctrl</kbd>+<kbd>-</kbd>、元に戻すには <kbd>Ctrl</kbd>+<kbd>0</kbd>。</li>
+<li><strong>マウスを使うプログラム</strong> (vim、tmux など) では、<kbd>Shift</kbd> を押しながらテキストを選択します。</li>
+</ul>
+<p>セッションのウィンドウの <b class="ui">ターミナル</b> では、フォント サイズ、配色、スクロールバック、ログイン後に実行するコマンドなどを設定できます。古い韓国語エンコードを使うサーバーでは、<b class="ui">エンコード</b> を EUC-KR にしてください。</p>
+<p>接続が切れたら、<b class="ui">再接続</b> をクリックするか、タブを右クリックして選びます。画面の内容は残ります。</p>
+<h3 id="reconnect">自動再接続</h3>
+<p>ネットワークが切れた SSH ターミナルは、最大 8 回まで自動で再接続します。ターミナルの下の行に残り時間が表示され、<b class="ui">中止</b> を押すとやめられます。ログアウトや <code>exit</code> で終了したセッション、サーバーが閉じた接続は、再接続しません。パスワードなど、入力を求める必要が出た場合は停止します。オフにするには、☰ → <b class="ui">自動再接続</b> を選びます。リモート デスクトップもこの設定に従います。</p>
+<h3 id="commands">保存したコマンド</h3>
+<p>よく使うコマンドを保存しておくと、パネルの <b class="ui">コマンド</b> でクリックするだけで、現在のペインで実行できます。<b class="ui">クイック オープン</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) でも見つかります。</p>
+<ul>
+<li><b class="ui">新しいコマンド</b> で作成し、グループにまとめます。複数行も使えます。</li>
+<li>コマンドを右クリックすると、<b class="ui">実行</b>、<b class="ui">入力のみ</b>、<b class="ui">編集</b>、<b class="ui">削除</b> を選べます。<b class="ui">入力のみ</b> は、Enter を押さずに入力行に入れます。</li>
+<li>コマンドに <code>[[port=8080]]</code> のように書くと、実行する前に値を尋ね、入力後の形を表示します。<code>=</code> の後ろは既定値です。</li>
+<li>コマンドは暗号化せずに保存されます。パスワードは書かないでください。</li>
+</ul>
+<h3 id="broadcast">同時入力</h3>
+<p>タブを分割してから <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> を押すか、☰ → <b class="ui">同時入力</b> を選ぶと、接続中のすべてのターミナル ペインに同時に入力できます。各ペインのスイッチで受け取るペインを選び、上部のバーの <b class="ui">オフにする</b> で終了します。保存したコマンドも、受け取るすべてのペインに送られます。</p>
+<h2 id="server">サーバーの tmux とコンテナー</h2>
+<p>SSH ターミナルでパネルの <b class="ui">サーバー</b> を開くと、そのサーバーの tmux セッションと、Docker や Podman のコンテナーが表示されます。</p>
+<ul>
+<li>tmux セッションをクリックすると、新しいタブでアタッチします。実行中のコンテナーをクリックすると、新しいタブでシェルを開きます。</li>
+<li>コンテナーを右クリックすると、<b class="ui">ログを表示</b>、<b class="ui">起動</b>、<b class="ui">停止</b>、<b class="ui">再起動</b> などを選べます。</li>
+<li><b class="ui">新しいセッション</b> で tmux セッションを作成します。一覧を読み直すには <kbd>F5</kbd> を押します。</li>
+<li>Docker の権限がない場合は、<b class="ui">sudo で表示</b> をクリックします。パスワードなしで sudo を使えるアカウントが必要です。</li>
+</ul>
+<p>Windows サーバーでは、Docker のコンテナーだけが表示されます。この方法で開いたタブでは、ファイル パネルと AI のサーバー作業は使えません。</p>
+<h2 id="files">ファイル</h2>
+<p><a class="shot" href="img/ja/ssh.png"><img src="img/ja/ssh.png" alt="ファイル パネルを開いたターミナル" loading="lazy" /></a></p>
+<p>SSH セッションでは、左のパネルの <b class="ui">ファイル</b> を開きます (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>)。SFTP、FTP、S3 のセッションでは、タブ全体にファイルが表示されます。</p>
+<ul>
+<li><strong>アップロード</strong>: エクスプローラーからファイルやフォルダーを一覧にドラッグするか、<b class="ui">アップロード</b> を使います。</li>
+<li><strong>ダウンロード</strong>: 項目を選んで <b class="ui">ダウンロード</b> をクリックします。</li>
+<li><strong>名前の変更と削除</strong>: <kbd>F2</kbd> と <kbd>Del</kbd>。フォルダーを削除すると、中身もすべて削除されます。Naru は先に項目を数えて確認を求め、数えたものだけを削除します。リンクはたどりません。中を読み切れなかったフォルダーは削除しません。サーバー上で削除したファイルは元に戻せません。</li>
+<li><strong>パスのコピー</strong>: 項目を右クリックして <b class="ui">パスをコピー</b> を選びます。</li>
+<li><strong>隠しファイル</strong>: <b class="ui">隠しファイルを表示</b>。</li>
+<li><strong>ターミナルのフォルダーに追従</strong>: SSH ターミナルで <code>cd</code> すると、ファイル パネルもそのフォルダーに移動します。ボタンの列の <b class="ui">ターミナルのフォルダーに追従</b> でオフにできます。tmux、<code>sudo -i</code>、その中からさらに ssh した先などでは追従しません。</li>
+</ul>
+<p>同じ名前のファイルがある場合は、スキップするか、名前を変えるか、上書きするかを確認します。転送が途中で中断されても、もとのファイルは壊れません。ステータス バーの転送の概要をクリックすると、進行状況の確認、キャンセル、再試行ができます。</p>
+<h3 id="edit">サーバーのファイルを編集する</h3>
+<p>テキスト ファイルをダブルクリックすると、お使いのエディターで開きます。保存すると、Naru がアップロードします。エディターは最初に選び、ファイル一覧のメニューの <b class="ui">エディター…</b> で変更できます。10MB を超えるファイルと、テキストでないファイルは、ダウンロードになります。そうしたファイルも、右クリック メニューの <b class="ui">編集</b> で開けます。</p>
+<ul>
+<li>編集中のファイルは、一覧の上の <b class="ui">編集中</b> に表示されます。</li>
+<li>その間にサーバー上のファイルが変更されていた場合は、上書きする前に <b class="ui">上書き</b>、<b class="ui">別の名前でアップロード</b>、<b class="ui">後で</b> のどれにするかを確認します。</li>
+<li>接続が切れてアップロードできなかったものは、再接続するとアップロードされます。アプリを再起動した後は、自動ではアップロードされず、<b class="ui">確認が必要</b> と表示されます。アップロードしていないコピーは、破棄を選ぶまで残ります。</li>
+<li>SFTP と FTP では、保存するとサーバー上のファイルに直接書き込みます。アップロード中に接続が切れると、ファイルが途中で切れることがあります。Naru で再接続して、最後まで終わらせてください。</li>
+</ul>
+<h3 id="ftp">FTP</h3>
+<p>FTP セッションは、ほかを選ばなければ <b class="ui">明示的 FTPS</b> を使います。<b class="ui">平文 FTP</b> はパスワードとファイルを暗号化せずに送るため、信頼できるネットワークでだけ使ってください。</p>
+<h3 id="s3">S3</h3>
+<p>新しいセッションで S3 を選び、<b class="ui">サービス</b> を AWS、Cloudflare R2、<b class="ui">その他</b> から選びます。サービスに応じて <b class="ui">リージョン</b>、<b class="ui">アカウント ID</b>、<b class="ui">アドレス</b> を入力し、続けて <b class="ui">アクセス キー</b> と <b class="ui">シークレット キー</b> を入力します。一時的な認証情報の場合は、<b class="ui">セッション トークン</b> も入力します。HTTP プロキシを経由するには、<b class="ui">詳細設定</b> の <b class="ui">プロキシ</b> を設定します。ログインが必要な場合は、<b class="ui">プロキシ アカウント</b> で保存したアカウントを選びます。</p>
+<ul>
+<li>最上位にはバケットの一覧が表示されます。バケットの一覧を表示する権限がない場合は、セッションの <b class="ui">バケット</b> にバケット名を入力します。</li>
+<li>バケットの一覧では、アップロード、フォルダーの作成、名前の変更、削除はできません。</li>
+<li>フォルダーの名前は変更できません。5GB を超えるファイルの名前も変更できません。</li>
+<li><b class="ui">パスをコピー</b> は <code>s3://my-bucket/file.txt</code> の形式でコピーします。</li>
+<li>ファイルを右クリックして <b class="ui">共有リンクをコピー…</b> を選ぶと、<b class="ui">1 時間</b>、<b class="ui">1 日</b>、<b class="ui">7 日</b> の間使えるリンクを作れます。</li>
+</ul>
+<p><strong>共有リンクを受け取った人は、誰でもそのファイルをダウンロードできます。</strong> いったん作ったリンクは取り消せません。一時的な認証情報で作ったリンクは、認証情報の期限が切れると使えなくなります。</p>
+<h2 id="rdp">リモート デスクトップ</h2>
+<p>Windows PC に接続するときに使います。接続先の PC で、設定 → システム → リモート デスクトップ からリモート デスクトップをオンにしてください。Windows Home はリモート デスクトップの接続を受けられませんが、Home の PC から接続することはできます。</p>
+<h3 id="rdp-display">画面の開き方</h3>
+<p>セッションの横の ▾ をクリックするか、セッションを右クリックします。</p>
+<ul>
+<li><b class="ui">タブ内</b>: Naru のウィンドウ内に表示します。リモートの解像度はタブの大きさに合わせます。</li>
+<li><b class="ui">全画面表示</b>: 選んだモニター全体に表示します。</li>
+<li><b class="ui">すべてのモニター</b>: すべてのモニターに広げて表示します。</li>
+</ul>
+<p>選んだ内容は記憶され、次回も同じように開きます。接続中でも切り替えられますが、<b class="ui">すべてのモニター</b> への切り替えと、そこからの切り替えでは再接続します。</p>
+<h3 id="bar">全画面表示のバー</h3>
+<p>全画面表示では、接続名が入った小さなバーが上部に表示されます。マウスを重ねると、次のものが現れます。</p>
+<ul>
+<li>タブ表示に戻るボタン</li>
+<li>ピン。固定を解除すると、マウスを画面の上端に動かすまでバーは隠れます</li>
+<li><b class="ui">バーの位置</b>: 左、中央、右</li>
+<li><b class="ui">画面の操作</b></li>
+<li>開いているほかのタブ。全画面表示のまま切り替えられます</li>
+</ul>
+<p>開いているタブはリストのアイコン、設定はスライダーのアイコンにマウスを合わせると開きます。バーで選んだセッションは、使っていたときの形のまま表示されます。</p>
+<p>全画面で使っているセッションは、タブにモニターの印が付きます。そのタブをクリックすると全画面に移ります。</p>
+<h3 id="clipboard">クリップボードとスクリーンショット</h3>
+<p>片方でコピーして、もう片方で貼り付けます。この PC とリモート PC の間で、テキスト、画像、ファイルをやり取りできます。リモート PC の会社のポリシーで禁止されている場合もあります。</p>
+<p>タブ内では、<kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> でこの PC のスクリーンショットを撮ります。</p>
+<p><b class="ui">画面の操作</b> のキーボードは、この PC が先に受け取るキーをリモート PC に送ります。キーのランプを点けると、実際のキーボードで押しても常にリモート PC に送られます。全画面表示では最初からすべて点いていて、バーのキーボードのアイコンにマウスを合わせると表示されます。</p>
+<p>キーは Win、PrtSc、Alt+Tab、Alt+Esc、Ctrl+Esc、Ctrl+Shift+Esc です。実際のキーボードで Shift、Ctrl、Alt を押しながらキーをクリックすると、一緒に送られます。<b class="ui">セキュリティ画面</b> は Ctrl+Alt+Del を送り、<b class="ui">ロック</b> はリモート PC をロックします。</p>
+<h3 id="rdp-more">その他の設定</h3>
+<p>セッションのウィンドウの <b class="ui">詳細設定</b> には、サウンド、色の深度、この PC のドライブの共有、ゲートウェイのアドレスがあります。</p>
+<h2 id="vnc">VNC</h2>
+<p><a class="shot" href="img/ja/vnc.png"><img src="img/ja/vnc.png" alt="左のパネルに画面の操作がある VNC の画面" loading="lazy" /></a></p>
+<p>Mac や Linux など、VNC サーバーが動いている PC に使います。</p>
+<p><strong>Mac に接続する</strong>: Mac のシステム設定 → 一般 → 共有 で、画面共有をオンにします。Naru には Mac のユーザー名とパスワードを入力します。</p>
+<p>左のパネル上部の <b class="ui">画面の操作</b> には、次の項目があります。</p>
+<ul>
+<li><b class="ui">モニター</b>: 1 つのモニターまたはすべてのモニターを表示します</li>
+<li><b class="ui">ウィンドウに合わせる</b></li>
+<li><b class="ui">クリップボード取得</b> と <b class="ui">クリップボード送信</b></li>
+<li><b class="ui">表示のみ</b>: キーやマウスの操作を送らずに、見るだけにします</li>
+<li>Ctrl+Alt+Del</li>
+</ul>
+<p>VNC そのものは暗号化されません。信頼できないネットワークでは、セッションの <b class="ui">SSH 経由</b> を設定して、保存した SSH セッションを経由してください。全画面表示の操作は<a href="#rdp-display">リモート デスクトップ</a>と同じです。</p>
+<h2 id="others">Telnet、シリアル、ローカル シェル</h2>
+<ul>
+<li><strong>Telnet</strong>: 古い機器向けです。暗号化されません。</li>
+<li><strong>シリアル</strong>: ポートと通信速度を選びます。<b class="ui">パリティ</b> や <b class="ui">フロー制御</b> などは、<b class="ui">回線</b> の項目で接続先の機器に合わせて設定します。<b class="ui">Break を送信</b> は、タブを右クリックすると使えます。</li>
+<li><strong>ローカル シェル</strong>: PowerShell、コマンド プロンプト、WSL は、スタート画面か ☰ メニューから開きます。<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> は最初のシェルを開きます。</li>
+</ul>
+<h2 id="split">タブと画面分割</h2>
+<p><a class="shot" href="img/ja/split.png"><img src="img/ja/split.png" alt="4 つのペインに分割したタブ" loading="lazy" /></a></p>
+<ul>
+<li>現在のペインは、<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> (右) や <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> (下) で分割します。☰ メニューの <b class="ui">分割</b> から、最大 9 ペインの並びを選ぶこともできます。</li>
+<li>タブをペインにドラッグすると、そこに配置されます。ペインをタブ バーにドラッグすると、タブに戻ります。</li>
+<li><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>矢印</kbd> でペインを移動します。境界をドラッグすると大きさを変えられます。</li>
+<li>タブを右クリックして <b class="ui">新しいウィンドウに移動</b> を選ぶと、別のウィンドウに移せます。接続は切れません。</li>
+<li><kbd>F11</kbd> で、Naru のウィンドウがモニター全体を覆います。</li>
+</ul>
+<h3 id="layouts">レイアウトの保存</h3>
+<p>同じサーバーをよく並べて開くなら、分割したタブを右クリックして <b class="ui">レイアウトを保存</b> を選びます。レイアウトはセッション一覧に追加され、ダブルクリックするとすべてのペインが一度に接続します。先に、それぞれの接続をセッションとして保存しておいてください。一覧の上の <b class="ui">すべて</b>、<b class="ui">セッション</b>、<b class="ui">レイアウト</b> で表示を絞り込めます。</p>
+<h2 id="ai">AI</h2>
+<p>Naru は、この PC にインストールしてサインインした Claude Code か Codex を使います。最初はオフです。☰ → <b class="ui">AI の設定…</b> を開き、<b class="ui">アシスタント</b> を選んで <b class="ui">保存</b> をクリックします。プログラム、モデル、推論の強さもここで選べます。</p>
+<h3 id="ai-ask">ターミナルから質問する</h3>
+<p>ターミナルで <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> を押して、質問を入力します。先に出力を選択しておくと、一緒に送れます。</p>
+<ul>
+<li>送られるもの: 質問、環境 (この PC のシェル、またはサーバーの OS とログイン シェル)、選択した出力です。Claude Code は、サインインしているアカウントのメール アドレスと作業フォルダーのパス (Windows のユーザー名を含みます) を追加します。</li>
+<li>Naru は、保存したパスワードやサーバーのアドレスを追加しません。出力の中のパスワードやキーらしい部分は隠しますが、すべてを見つけられるわけではありません。<strong>送る前に、表示される内容を確認してください。</strong></li>
+<li>回答のコマンドは、<b class="ui">入力行に挿入</b> をクリックしたときだけ入力行に入ります。自動で実行されることはありません。</li>
+</ul>
+<h3 id="ai-work">AI にサーバー作業を任せる</h3>
+<p>お使いの AI CLI は、Naru で接続しているサーバーでコマンドを実行できます。</p>
+<ol>
+<li><b class="ui">AI の設定…</b> で <b class="ui">サーバー作業</b> をオンにします。</li>
+<li>同じウィンドウで、Claude Code または Codex の <b class="ui">接続</b> をクリックします。</li>
+<li><b class="ui">保存</b> をクリックします。</li>
+<li>Naru で SSH ターミナルを開き、ステータス バーでそのタブのモードを選びます。</li>
+<li>AI CLI にサーバー作業を依頼します。</li>
+</ol>
+<p>モードはタブごとに選びます。アプリを再起動すると、選んだモードは保持されません。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>モード</th>
+<th>動作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">オフ</b></td>
+<td>何も任せません (初期設定)</td>
+</tr>
+<tr>
+<td><b class="ui">毎回確認</b></td>
+<td>すべてのコマンドを確認します</td>
+</tr>
+<tr>
+<td><b class="ui">参照のみ自動</b></td>
+<td>情報を調べるだけのコマンドは実行し、それ以外は確認します</td>
+</tr>
+<tr>
+<td><b class="ui">危険なものだけ確認</b></td>
+<td>危険そうなコマンドだけを確認します。削除、ファイルへの書き込み、<code>sudo</code>、機密情報に関わりそうなもの、別のサーバーの出力を読んだ後のコマンドなどです</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>サーバーが Windows の場合や OS が不明な場合は、自動のモードでも必ず確認します。判断はコマンドの文字列だけで行うため、見落とすことがあります。</li>
+<li>確認するときは、コマンドがターミナルの下に表示されます。<b class="ui">一度だけ実行</b> か <b class="ui">拒否</b> をクリックします。<b class="ui">承認の場所</b> で、<b class="ui">右パネル</b> に変えることもできます。</li>
+<li>コマンドの出力は、機密情報らしい部分を隠し、長い場合は切り詰めて AI に送ります。</li>
+<li>AI CLI が独自に確認を求めることもあります。Codex では、60 秒以内に応答しないと失敗することがあります。</li>
+<li>ステータス バーのモード メニューから <b class="ui">記録</b> を開けます。消去は <b class="ui">AI の設定…</b> で行います。記録に残るのは、機密部分を隠したコマンドと結果で、出力は残りません。</li>
+</ul>
+<h2 id="accounts">アカウントとパスワード</h2>
+<p><a class="shot" href="img/ja/accounts.png"><img src="img/ja/accounts.png" alt="アカウントのウィンドウ" loading="lazy" /></a></p>
+<p>アカウントは、複数のセッションで共有できるユーザー名とパスワードです。☰ → <b class="ui">アカウントとパスワード…</b> で開きます。</p>
+<ul>
+<li>ログインしてパスワードを保存すると、アカウントが作成されます。ユーザー名とパスワードが同じセッションは、1 つのアカウントを共有します。</li>
+<li>パスワードが変わった場合は、入力を求められたときに新しいパスワードを入力し、<b class="ui">保存</b> はオンのままにしてください。ログインに成功すると、保存済みのパスワードも更新されます。</li>
+<li>このウィンドウでは、各アカウントをどのセッションが使っているかを確認できます。ここでアカウントを変更すると、そのすべてに反映されます。</li>
+</ul>
+<h3 id="master">マスターパスワード</h3>
+<p>パスワードはこの PC に暗号化して保存され、その鍵は Windows アカウントに保管されます。別の PC や Windows の再インストール後にも保管庫を開きたい場合は、<b class="ui">マスターパスワード</b> を設定してください。</p>
+<p>保管庫がロックされた状態でマスターパスワードを忘れると、復元できません。新しい保管庫を作るしかありません。</p>
+<h2 id="pcs">複数の PC で使う</h2>
+<h3 id="sync">PC 同期</h3>
+<p><a class="shot" href="img/ja/sync.png"><img src="img/ja/sync.png" alt="ペアリング番号が表示された PC 同期のウィンドウ" loading="lazy" /></a></p>
+<p>同じネットワーク内の 2 台の PC で、セッション、グループ、アカウントとそのパスワード、レイアウト、保存したコマンドを共有できます。PC 同士が直接接続し、通信は暗号化されます。サーバーは経由しません。オンにするまで同期は行われません。</p>
+<ol>
+<li>両方の PC で ☰ → <b class="ui">PC 同期…</b> を開き、<b class="ui">同期</b> をオンにします。</li>
+<li>Windows ファイアウォールの確認が出たら、使用中のネットワークの種類に対してアクセスを許可します。</li>
+<li>両方の PC で <b class="ui">PC を追加</b> をクリックし、どちらか一方で相手の PC の横にある <b class="ui">接続</b> をクリックします。</li>
+<li>両方の PC に番号が表示されます。番号が同じなら、両方で <b class="ui">同じ</b> をクリックします。</li>
+</ol>
+<p>その後の変更は、相手の PC にすぐ反映されます。片方の PC が停止している間の変更は、次に両方の PC で Naru が起動したときに反映されます。セッションとアカウントごとに、最後に行われた変更が残り、削除も相手に伝わります。</p>
+<ul>
+<li>相手の PC が一覧にない場合は、<b class="ui">アドレスで探す</b> にその PC の IP アドレスを入力します。</li>
+<li>同期をやめるには、<strong>両方の</strong> PC で <b class="ui">接続を解除</b> をクリックします。すでに受け取った設定は残ります。</li>
+<li>キー ファイル、信頼したホスト キー、言語などのウィンドウの設定は同期されません。</li>
+<li>どちらの変更が新しいかは時刻で判断するため、両方の PC の時計を正しく合わせてください。</li>
+<li>0.5.0 の PC には S3 のセッションと保存したコマンドは表示されませんが、失われるわけではありません。両方の PC を更新してください。</li>
+</ul>
+<h3 id="export">エクスポートとインポート</h3>
+<p>☰ → <b class="ui">セッションのエクスポート…</b> でセッションをファイルに保存し、別の PC で <b class="ui">セッションのインポート…</b> を使って読み込みます。<b class="ui">パスワードを含める</b> をオンにすると、パスワードも書き出せます。その場合、ファイルは指定したパスフレーズで暗号化されます。秘密キー ファイル、レイアウト、保存したコマンド、S3 のプロキシ アカウントは含まれません。</p>
+<h2 id="settings">設定と更新</h2>
+<ul>
+<li><strong>言語</strong>: ☰ → <b class="ui">言語</b>。<b class="ui">システム</b> は Windows の設定に従います。</li>
+<li><strong>パネル</strong>: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> で表示と非表示を切り替えます。<b class="ui">パネルの位置</b> で左右に移動できます。</li>
+<li><strong>更新</strong>: Naru は 1 日に 1 回確認し、新しいバージョンがあるとタイトル バーにボタンを表示します。クリックするまで何もダウンロードしません。すぐに確認するには、☰ → <b class="ui">更新の確認</b> を選びます。</li>
+</ul>
+<h2 id="shortcuts">キーボード ショートカット</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>キー</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td>
+<td><b class="ui">クイック オープン</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td>
+<td><b class="ui">新しいタブ</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></td>
+<td><b class="ui">新しいセッション</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></td>
+<td><b class="ui">ローカル シェル</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td>
+<td><b class="ui">タブを閉じる</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Tab</kbd>、<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd></td>
+<td>次のタブ、前のタブ</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>1</kbd> … <kbd>Ctrl</kbd>+<kbd>9</kbd></td>
+<td>その番号のタブへ移動</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>、<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd></td>
+<td><b class="ui">右に分割</b>、<b class="ui">下に分割</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>矢印</kbd></td>
+<td>別のペインへ移動</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd></td>
+<td>パネルの表示と非表示</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td>
+<td><b class="ui">パネルの表示を切り替え</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd></td>
+<td>☰ メニュー</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td>
+<td>現在のタブのメニュー</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td>
+<td><b class="ui">ターミナル内を検索</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd></td>
+<td><b class="ui">AI に聞く</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd></td>
+<td><b class="ui">同時入力</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>、<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td>
+<td>ターミナルでのコピーと貼り付け</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>=</kbd>、<kbd>Ctrl</kbd>+<kbd>-</kbd>、<kbd>Ctrl</kbd>+<kbd>0</kbd></td>
+<td>文字を大きく、小さく、元に戻す</td>
+</tr>
+<tr>
+<td><kbd>F11</kbd></td>
+<td>モニター全体を覆う</td>
+</tr>
+</tbody>
+</table></div>
+<p>リモート画面がキーボードを使っている間、キー入力はリモート PC に送られます。Naru のショートカットを使うには、画面の外側をクリックしてください。</p>
+<h2 id="trouble">トラブルシューティング</h2>
+<p><strong>接続に失敗する、またはタイムアウトする。</strong> アドレスとポートを確認し、サーバーが起動していて、このネットワークから届くかを確認してください。VPN やファイアウォールが妨げている場合もあります。</p>
+<p><strong>SSH キーが使われない。</strong> セッションにキー ファイルを指定していない場合、Naru は <code>.ssh</code> のキーを 3 つまで使います。キーの名前がそれ以外なら、セッションの <b class="ui">認証</b> で指定してください。</p>
+<p><strong>リモート デスクトップが接続できない。</strong> リモート デスクトップがオンになっていて、PC がスリープしていないかを確認してください。Microsoft アカウントでサインインする PC の場合は、ユーザー名にメール アドレス全体を入力します。</p>
+<p><strong>リモート デスクトップでコピーと貼り付けができない。</strong> セッションの <b class="ui">詳細設定</b> で <b class="ui">クリップボード</b> がオンになっているかを確認してください。Windows 標準のリモート デスクトップ アプリでもコピーできない場合は、リモート PC のポリシーで禁止されています。</p>
+<p><strong>Mac の画面の反応が遅い。</strong> <b class="ui">ウィンドウに合わせる</b> をオンにすると、Mac がより小さい画像を送ります。可能なら有線ネットワークを使ってください。</p>
+<p><strong>PC 同期で相手の PC が見つからない。</strong> 両方の PC が同じネットワークにあり、<b class="ui">同期</b> がオンになっている必要があります。<b class="ui">アドレスで探す</b> を試してください。ファイアウォールの確認画面を閉じてしまった場合は、Windows セキュリティ → ファイアウォールとネットワーク保護 → ファイアウォールによるアプリケーションの許可 で Naru を許可します。</p>
+<p><strong>ファイル名が文字化けする。</strong> セッションの <b class="ui">エンコード</b> を別のものに変えてみてください。</p>
+<h2 id="data">データと削除</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>場所</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%APPDATA%\naru\sessions.json</code></td>
+<td>セッション、グループ、レイアウト、保存したコマンド、アカウント名。パスワードは含みません</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\secrets.naru</code></td>
+<td>暗号化されたパスワード</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\ui.json</code></td>
+<td>言語、ウィンドウの位置、最近の接続</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\edit</code></td>
+<td>編集中のサーバー ファイルのコピー。アップロードしていないものは残ります</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\ai-log.jsonl</code></td>
+<td>AI のサーバー作業の記録。出力は含みません</td>
+</tr>
+<tr>
+<td><code>%USERPROFILE%\.ssh\known_hosts</code></td>
+<td>信頼した SSH ホスト キー。OpenSSH と共有します</td>
+</tr>
+</tbody>
+</table></div>
+<p>Windows の設定で Naru をアンインストールしても、これらのファイルは残ります。すべて消すには、<code>%APPDATA%\naru</code> フォルダーも削除してください。<code>.ssh</code> はほかのプログラムも使うため、削除しないでください。</p>
+</main>
+</div>
+<script>
+  // The section stays the same when the language changes.
+  document.getElementById("lang").addEventListener("change", (e) => {
+    try { localStorage.setItem("naru-manual-lang", e.target.value); } catch {}
+    location.href = e.target.value + ".html" + location.hash;
+  });
+  if (matchMedia("(max-width: 899px)").matches) document.querySelector(".toc").open = false;
+</script>
+</body>
+</html>

@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Naru-Handbuch</title>
+<meta name="description" content="Naru ist eine App für den Fernzugriff unter Windows. SSH, Dateiübertragung, S3, Remotedesktop, VNC, Telnet, serielle Verbindungen und lokale Shells öffnen sich als Tabs in einem einzigen Fenster." />
+<link rel="icon" type="image/png" href="../assets/naru-icon.png" />
+<link rel="stylesheet" href="manual.css" />
+<link rel="alternate" hreflang="en" href="https://onmcore.github.io/naru-releases/manual/en.html" />
+<link rel="alternate" hreflang="ko" href="https://onmcore.github.io/naru-releases/manual/ko.html" />
+<link rel="alternate" hreflang="ja" href="https://onmcore.github.io/naru-releases/manual/ja.html" />
+<link rel="alternate" hreflang="zh-Hans" href="https://onmcore.github.io/naru-releases/manual/zh-Hans.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://onmcore.github.io/naru-releases/manual/zh-Hant.html" />
+<link rel="alternate" hreflang="de" href="https://onmcore.github.io/naru-releases/manual/de.html" />
+<link rel="alternate" hreflang="fr" href="https://onmcore.github.io/naru-releases/manual/fr.html" />
+<link rel="alternate" hreflang="es" href="https://onmcore.github.io/naru-releases/manual/es.html" />
+<link rel="alternate" hreflang="it" href="https://onmcore.github.io/naru-releases/manual/it.html" />
+<link rel="alternate" hreflang="pt-BR" href="https://onmcore.github.io/naru-releases/manual/pt-BR.html" />
+<link rel="alternate" hreflang="nl" href="https://onmcore.github.io/naru-releases/manual/nl.html" />
+<link rel="alternate" hreflang="pl" href="https://onmcore.github.io/naru-releases/manual/pl.html" />
+<link rel="alternate" hreflang="cs" href="https://onmcore.github.io/naru-releases/manual/cs.html" />
+<link rel="alternate" hreflang="ru" href="https://onmcore.github.io/naru-releases/manual/ru.html" />
+<link rel="alternate" hreflang="uk" href="https://onmcore.github.io/naru-releases/manual/uk.html" />
+<link rel="alternate" hreflang="tr" href="https://onmcore.github.io/naru-releases/manual/tr.html" />
+<link rel="alternate" hreflang="vi" href="https://onmcore.github.io/naru-releases/manual/vi.html" />
+<link rel="alternate" hreflang="id" href="https://onmcore.github.io/naru-releases/manual/id.html" />
+</head>
+<body>
+<header>
+  <a class="brand" href="#"><img src="../assets/naru-icon.png" alt="" />Naru</a>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="de" selected>Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt-BR">Português (Brasil)</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="tr">Türkçe</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option></select>
+  <a class="download" href="https://github.com/onmcore/naru-releases/releases/latest">Herunterladen</a>
+</header>
+<div class="page">
+<details class="toc" open><summary>Inhalt</summary><nav aria-label="Inhalt"><ol><li><a href="#install">Installieren und starten</a></li><li><a href="#window">Das Fenster</a></li><li><a href="#sessions">Sitzungen</a></li><li><a href="#ssh">SSH</a></li><li><a href="#terminal">Terminal</a></li><li><a href="#server">tmux und Container auf dem Server</a></li><li><a href="#files">Dateien</a></li><li><a href="#rdp">Remotedesktop</a></li><li><a href="#vnc">VNC</a></li><li><a href="#others">Telnet, seriell und lokale Shells</a></li><li><a href="#split">Tabs und geteilte Ansicht</a></li><li><a href="#ai">KI</a></li><li><a href="#accounts">Konten und Kennwörter</a></li><li><a href="#pcs">Mehrere PCs verwenden</a></li><li><a href="#settings">Einstellungen und Updates</a></li><li><a href="#shortcuts">Tastenkombinationen</a></li><li><a href="#trouble">Problembehandlung</a></li><li><a href="#data">Daten und Entfernen</a></li></ol></nav></details>
+<main>
+<h1>Naru-Handbuch</h1>
+<p>Naru ist eine App für den Fernzugriff unter Windows. SSH, Dateiübertragung, S3, Remotedesktop, VNC, Telnet, serielle Verbindungen und lokale Shells öffnen sich als Tabs in einem einzigen Fenster.</p>
+<h2 id="install">Installieren und starten</h2>
+<p>Sie benötigen Windows 10 (64 Bit) oder neuer. Laden Sie das Installationsprogramm <code>naru_…_x64-setup.exe</code> von der <a href="https://github.com/onmcore/naru-releases/releases/latest">Releases-Seite</a> herunter. Sie können Naru für alle Benutzer des PCs oder nur für sich selbst installieren.</p>
+<p>Windows meldet möglicherweise, dass der Computer durch Windows geschützt wurde, weil die Dateien kein Windows-Codesignaturzertifikat besitzen. Wenn Sie die Datei von der oben genannten Releases-Seite heruntergeladen haben, wählen Sie <strong>Weitere Informationen</strong> und dann <strong>Trotzdem ausführen</strong>.</p>
+<h3 id="first">Ihre erste Verbindung</h3>
+<ol>
+<li>Wählen Sie unter <b class="ui">Schnellverbindung</b> den Verbindungstyp und geben Sie eine Adresse wie <code>user@example.com</code> ein. Hängen Sie den Port an, wenn er vom Standard abweicht: <code>user@example.com:2222</code>.</li>
+<li>Klicken Sie auf <b class="ui">Verbinden</b>.</li>
+<li>Bei der ersten Verbindung zu einem SSH-Server zeigt Naru den Fingerabdruck des Schlüssels an. Vergleichen Sie ihn mit dem, den Sie vom Administrator des Servers haben, und klicken Sie dann auf <b class="ui">Vertrauen und speichern</b>.</li>
+<li>Geben Sie das Kennwort ein. Aktivieren Sie <b class="ui">Speichern</b>, damit es verschlüsselt abgelegt wird.</li>
+</ol>
+<p>Um die Verbindung in der Liste zu behalten, klicken Sie mit der rechten Maustaste auf ihren Tab und wählen Sie <b class="ui">Als Sitzung speichern</b>.</p>
+<h2 id="window">Das Fenster</h2>
+<p><a class="shot" href="img/de/home.png"><img src="img/de/home.png" alt="Naru-Fenster mit gespeicherten Sitzungen links und dem Startbildschirm rechts" loading="lazy" /></a></p>
+<ul>
+<li><strong>Linker Seitenbereich</strong>: Unten wechseln Sie zwischen <b class="ui">Sitzungen</b>, <b class="ui">Dateien</b>, <b class="ui">Befehle</b> und <b class="ui">Server</b>. <b class="ui">Dateien</b> erscheint, solange ein Tab mit Dateiunterstützung verbunden ist, und <b class="ui">Server</b> in einem SSH-Terminal. Bei Remote-Bildschirmen erscheint oben <b class="ui">Bildschirmsteuerung</b>.</li>
+<li><strong>Tabs</strong>: Jeder Tab ist eine Verbindung, oder mehrere, wenn Sie ihn teilen. <code>+</code> öffnet einen neuen Tab.</li>
+<li><strong>☰-Menü</strong>: alles, was nicht auf dem Bildschirm zu sehen ist, zum Beispiel Import, Konten, Synchronisierung, KI-Einstellungen und Sprache.</li>
+<li><strong>Statusleiste</strong>: Adresse, Übertragungen und Meldungen wie <b class="ui">Rückgängig</b> nach dem Löschen. Bei einem OpenSSH- oder dropbear-Server zeigt sie auch dessen Betriebssystem an.</li>
+</ul>
+<p>Der Punkt am Symbol einer Sitzung zeigt ihren Zustand: Grün bedeutet verbunden, Rot getrennt. Der Punkt rechts neben dem Namen ist die Farbe, die Sie für die Sitzung gewählt haben.</p>
+<p><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> öffnet <b class="ui">Schnellöffnen</b>. Geben Sie einen Teil eines Namens ein, um zu einer Sitzung, einem Tab oder einem Befehl zu springen, oder geben Sie <code>user@host</code> ein, um eine Verbindung herzustellen.</p>
+<h2 id="sessions">Sitzungen</h2>
+<p>Eine Sitzung ist eine gespeicherte Verbindung. Zum Verbinden doppelklicken Sie darauf.</p>
+<p><a class="shot" href="img/de/session.png"><img src="img/de/session.png" alt="Das Sitzungsfenster" loading="lazy" /></a></p>
+<ul>
+<li><strong>Anlegen</strong>: Klicken Sie im Seitenbereich auf <code>+</code> oder drücken Sie <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>. Wählen Sie oben den Typ, tragen Sie den Host ein und klicken Sie auf <b class="ui">Speichern</b> oder <b class="ui">Speichern und verbinden</b>.</li>
+<li><strong>Bearbeiten, duplizieren, löschen</strong>: Klicken Sie mit der rechten Maustaste auf die Sitzung. Ein Löschen können Sie mit <b class="ui">Rückgängig</b> in der Statusleiste zurücknehmen.</li>
+<li><strong>Gruppieren</strong>: Klicken Sie im Seitenbereich auf die Ordnerschaltfläche, um eine Gruppe anzulegen, und ziehen Sie dann Sitzungen hinein. Beim Löschen einer Gruppe bleiben ihre Sitzungen erhalten.</li>
+<li><strong>Reihenfolge</strong>: Ziehen Sie Sitzungen und Gruppen an die gewünschte Stelle.</li>
+<li><strong>Farbe und Notizen</strong>: Legen Sie diese im Sitzungsfenster fest, um Server auseinanderzuhalten.</li>
+</ul>
+<h3 id="ssh-config">Aus anderen Apps importieren</h3>
+<p>Öffnen Sie ☰ → <b class="ui">Sitzungen importieren…</b> und wählen Sie PuTTY, MobaXterm, Xshell oder SSH config. Naru sucht danach auf diesem PC. Wird nichts gefunden, wählen Sie die Datei oder den Ordner aus. Markieren Sie, was importiert werden soll, und speichern Sie. Die Originaldateien werden nicht geändert.</p>
+<p>Aus PuTTY, MobaXterm und Xshell werden keine Kennwörter und keine Passphrasen von Schlüsseln gelesen. Tunnel und Befehle nach der Anmeldung werden nicht übernommen. Eine Sitzung, die einen Proxy oder Sprunghost nutzte, würde sich direkt verbinden. Deshalb ist sie zunächst nicht ausgewählt.</p>
+<h2 id="ssh">SSH</h2>
+<p>Eine SSH-Verbindung überträgt sowohl das Terminal als auch die Dateien, Sie melden sich also nur einmal an.</p>
+<h3 id="ssh-auth">So meldet sich Naru an</h3>
+<p>Mit <b class="ui">Auto</b> probiert Naru Folgendes der Reihe nach:</p>
+<ol>
+<li>Die in der Sitzung festgelegte Schlüsseldatei</li>
+<li>Schlüssel im SSH-Agent (Windows-OpenSSH-Agent oder Pageant)</li>
+<li>Schlüssel in Ihrem Ordner <code>.ssh</code>: die <code>IdentityFile</code>, die <code>.ssh\config</code> für diesen Host angibt, oder <code>id_rsa</code>, <code>id_ecdsa</code> und <code>id_ed25519</code></li>
+<li>Das Kennwort</li>
+</ol>
+<p>Liegen Ihre Schlüssel in <code>.ssh</code>, müssen Sie also nichts einrichten. Um einen bestimmten Schlüssel zu verwenden, öffnen Sie die Sitzung, gehen Sie zu <b class="ui">Anmeldung</b> und wählen Sie die <b class="ui">Schlüsseldatei</b>. Verlangt der Server einen Einmalcode, fragt Naru Sie danach. Codes werden nie gespeichert.</p>
+<p>Manche Server lehnen die Anmeldung nach zu vielen Schlüsseln ab. Wählen Sie in der Sitzung die Schlüsseldatei aus oder deaktivieren Sie <b class="ui">Auch SSH-Agent-Schlüssel testen</b>.</p>
+<h3 id="host-key">Wenn sich der Hostschlüssel ändert</h3>
+<p>Naru blockiert die Verbindung, wenn der Schlüssel eines Servers vom gespeicherten abweicht. Möglicherweise wurde der Server neu installiert, oder jemand fängt die Verbindung ab. Fragen Sie zuerst beim Administrator nach. Ist die Änderung echt, entfernen Sie die alte Zeile für diesen Server aus <code>.ssh\known_hosts</code> und verbinden Sie sich erneut.</p>
+<h3 id="jump">Sprunghosts</h3>
+<p>Um einen Server über einen anderen zu erreichen, öffnen Sie die Sitzung, gehen Sie zu <b class="ui">Sprung</b> und fügen Sie eine gespeicherte Sitzung oder eine Adresse hinzu. Sie können mehrere hintereinanderschalten. Naru prüft bei jedem Schritt den Hostschlüssel und meldet sich an.</p>
+<h3 id="tunnels">Tunnel</h3>
+<p>Tunnel fügen Sie in der Sitzung unter <b class="ui">Tunnel</b> hinzu.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Typ</th>
+<th>Funktion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Lokal</b></td>
+<td>Öffnet auf diesem PC einen Port, der zu einer für den Server erreichbaren Adresse führt</td>
+</tr>
+<tr>
+<td><b class="ui">Remote</b></td>
+<td>Öffnet auf dem Server einen Port, der zu einer für diesen PC erreichbaren Adresse führt</td>
+</tr>
+<tr>
+<td><b class="ui">Dynamisch (SOCKS)</b></td>
+<td>Ein SOCKS5-Proxy auf diesem PC, dessen Datenverkehr über den Server nach außen geht</td>
+</tr>
+</tbody>
+</table></div>
+<p>Aktivieren Sie <b class="ui">Beim Verbinden starten</b>, damit der Tunnel automatisch geöffnet wird. Während der Verbindung schalten Sie Tunnel über die Statusleiste ein und aus. Sie werden zusammen mit der Verbindung geschlossen.</p>
+<h2 id="terminal">Terminal</h2>
+<ul>
+<li><strong>Kopieren</strong>: Markieren Sie den Text mit der Maus und drücken Sie <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>. Ein Doppelklick markiert ein Wort, ein Dreifachklick eine Zeile.</li>
+<li><strong>Einfügen</strong>: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> oder Rechtsklick. Hat der Text mehrere Zeilen, zeigt Naru ihn an und fragt vorher nach.</li>
+<li><strong>Suchen</strong>: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>.</li>
+<li><strong>Link öffnen</strong>: <kbd>Ctrl</kbd>+Klick auf eine Webadresse.</li>
+<li><strong>Schriftgröße</strong>: <kbd>Ctrl</kbd>+<kbd>=</kbd>, <kbd>Ctrl</kbd>+<kbd>-</kbd> und <kbd>Ctrl</kbd>+<kbd>0</kbd> zum Zurücksetzen.</li>
+<li><strong>In Programmen, die die Maus verwenden</strong> (vim, tmux und andere): Halten Sie <kbd>Shift</kbd> gedrückt, um Text zu markieren.</li>
+</ul>
+<p>Im Sitzungsfenster finden Sie unter <b class="ui">Terminal</b> Schriftgröße, Farbschema, Bildlaufpuffer, einen Befehl, der nach der Anmeldung ausgeführt wird, und mehr. Für einen Server mit der älteren koreanischen Codierung stellen Sie <b class="ui">Codierung</b> auf EUC-KR.</p>
+<p>Bricht eine Verbindung ab, klicken Sie auf <b class="ui">Neu verbinden</b> oder wählen Sie den Befehl per Rechtsklick auf den Tab. Der Bildschirminhalt bleibt erhalten.</p>
+<h3 id="reconnect">Automatisch neu verbinden</h3>
+<p>Ein SSH-Terminal, dessen Netzwerkverbindung abgebrochen ist, verbindet sich von selbst neu, bis zu 8-mal. Die Zeile unter dem Terminal zeigt die verbleibende Zeit, und <b class="ui">Stopp</b> beendet die Versuche. Naru verbindet eine Sitzung nicht neu, die Sie durch Abmelden oder mit <code>exit</code> beendet haben, und auch keine Verbindung, die der Server geschlossen hat. Naru hört auf, wenn es Sie etwas fragen müsste, zum Beispiel ein Kennwort. Zum Ausschalten wählen Sie ☰ → <b class="ui">Automatisch neu verbinden</b>. Auch der Remotedesktop richtet sich nach dieser Einstellung.</p>
+<h3 id="commands">Gespeicherte Befehle</h3>
+<p>Speichern Sie häufig benutzte Befehle und klicken Sie im Seitenbereich unter <b class="ui">Befehle</b> auf einen, um ihn im aktuellen Bereich auszuführen. Auch <b class="ui">Schnellöffnen</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) findet sie.</p>
+<ul>
+<li>Mit <b class="ui">Neuer Befehl</b> legen Sie einen an und ordnen ihn einer Gruppe zu. Er kann mehrere Zeilen haben.</li>
+<li>Ein Rechtsklick auf einen Befehl bietet <b class="ui">Ausführen</b>, <b class="ui">Nur einfügen</b>, <b class="ui">Ändern</b> und <b class="ui">Löschen</b>. <b class="ui">Nur einfügen</b> setzt ihn in die Eingabezeile, ohne Enter zu drücken.</li>
+<li>Steht in einem Befehl etwas wie <code>[[port=8080]]</code>, fragt Naru vor dem Ausführen nach dem Wert und zeigt den ausgefüllten Befehl an. Der Teil nach <code>=</code> ist der Vorgabewert.</li>
+<li>Befehle werden unverschlüsselt gespeichert. Tragen Sie keine Kennwörter ein.</li>
+</ul>
+<h3 id="broadcast">Gleichzeitige Eingabe</h3>
+<p>Teilen Sie einen Tab und drücken Sie dann <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> oder wählen Sie ☰ → <b class="ui">Gleichzeitige Eingabe</b>, um in alle verbundenen Terminalbereiche gleichzeitig zu tippen. Mit dem Schalter in jedem Bereich legen Sie fest, wer die Eingabe empfängt, und <b class="ui">Ausschalten</b> in der Leiste oben beendet das Ganze. Auch gespeicherte Befehle gehen an alle empfangenden Bereiche.</p>
+<h2 id="server">tmux und Container auf dem Server</h2>
+<p>Öffnen Sie in einem SSH-Terminal im Seitenbereich <b class="ui">Server</b>, um die tmux-Sitzungen und die Docker- oder Podman-Container des Servers zu sehen.</p>
+<ul>
+<li>Ein Klick auf eine tmux-Sitzung verbindet in einem neuen Tab mit ihr. Ein Klick auf einen laufenden Container öffnet eine Shell in einem neuen Tab.</li>
+<li>Ein Rechtsklick auf einen Container bietet <b class="ui">Protokoll anzeigen</b>, <b class="ui">Starten</b>, <b class="ui">Stoppen</b>, <b class="ui">Neu starten</b> und mehr.</li>
+<li>Mit <b class="ui">Neue Sitzung</b> legen Sie eine tmux-Sitzung an. Mit <kbd>F5</kbd> wird die Liste neu eingelesen.</li>
+<li>Fehlt Ihnen die Berechtigung für Docker, klicken Sie auf <b class="ui">Mit sudo anzeigen</b>. Ihr Konto muss sudo ohne Kennwort verwenden dürfen.</li>
+</ul>
+<p>Auf einem Windows-Server sehen Sie nur Docker-Container. So geöffnete Tabs haben keinen Dateibereich und erlauben keine Serverarbeit durch die KI.</p>
+<h2 id="files">Dateien</h2>
+<p><a class="shot" href="img/de/ssh.png"><img src="img/de/ssh.png" alt="Terminal mit geöffnetem Dateibereich" loading="lazy" /></a></p>
+<p>Öffnen Sie bei einer SSH-Sitzung <b class="ui">Dateien</b> im linken Seitenbereich (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>). SFTP-, FTP- und S3-Sitzungen zeigen die Dateien im ganzen Tab an.</p>
+<ul>
+<li><strong>Hochladen</strong>: Ziehen Sie Dateien oder Ordner aus dem Explorer in die Liste oder verwenden Sie <b class="ui">Hochladen</b>.</li>
+<li><strong>Herunterladen</strong>: Wählen Sie Elemente aus und klicken Sie auf <b class="ui">Herunterladen</b>.</li>
+<li><strong>Umbenennen und löschen</strong>: <kbd>F2</kbd> und <kbd>Del</kbd>. Wenn Sie einen Ordner löschen, wird alles darin gelöscht. Naru zählt zuerst die Elemente, fragt nach und löscht nur, was es gezählt hat. Symbolischen Links folgt es nicht, und einen Ordner, den es nicht vollständig lesen konnte, löscht es nicht. Auf dem Server gelöschte Dateien lassen sich nicht wiederherstellen.</li>
+<li><strong>Pfad kopieren</strong>: Klicken Sie mit der rechten Maustaste auf ein Element und wählen Sie <b class="ui">Pfad kopieren</b>.</li>
+<li><strong>Versteckte Dateien</strong>: <b class="ui">Versteckte Dateien anzeigen</b>.</li>
+<li><strong>Terminal-Ordner folgen</strong>: Wenn Sie in einem SSH-Terminal <code>cd</code> ausführen, wechselt der Dateibereich in diesen Ordner. Abschalten können Sie das mit <b class="ui">Terminal-Ordner folgen</b> in der Schaltflächenreihe. In Umgebungen wie tmux, <code>sudo -i</code> oder einem verschachtelten ssh folgt er nicht.</li>
+</ul>
+<p>Ist eine Datei bereits vorhanden, fragt Naru, ob sie übersprungen, umbenannt oder überschrieben werden soll. Eine unterbrochene Übertragung beschädigt die vorhandene Datei nicht. Klicken Sie in der Statusleiste auf die Übertragungsübersicht, um den Fortschritt zu sehen, abzubrechen oder es erneut zu versuchen.</p>
+<h3 id="edit">Serverdateien bearbeiten</h3>
+<p>Ein Doppelklick auf eine Textdatei öffnet sie in Ihrem Editor. Wenn Sie speichern, lädt Naru sie hoch. Den Editor wählen Sie beim ersten Mal aus, ändern können Sie ihn mit <b class="ui">Editor…</b> im Menü der Dateiliste. Dateien über 10MB und Dateien, die keine Textdateien sind, werden stattdessen heruntergeladen. Öffnen können Sie diese trotzdem mit <b class="ui">Bearbeiten</b> im Rechtsklickmenü.</p>
+<ul>
+<li>Dateien, die gerade bearbeitet werden, stehen unter <b class="ui">In Bearbeitung</b> über der Liste.</li>
+<li>Hat sich die Datei auf dem Server inzwischen geändert, fragt Naru vor dem Überschreiben: <b class="ui">Überschreiben</b>, <b class="ui">Unter neuem Namen hochladen</b> oder <b class="ui">Später</b>.</li>
+<li>Was wegen eines Verbindungsabbruchs nicht hochgeladen werden konnte, wird beim erneuten Verbinden hochgeladen. Nach einem Neustart der App geschieht das nicht von selbst, und es steht <b class="ui">Prüfen</b> da. Nicht hochgeladene Kopien bleiben erhalten, bis Sie sie verwerfen.</li>
+<li>Bei SFTP und FTP schreibt das Speichern direkt in die Datei auf dem Server. Bricht die Verbindung während des Hochladens ab, kann die Datei abgeschnitten sein. Verbinden Sie sich dann in Naru erneut und lassen Sie den Vorgang zu Ende laufen.</li>
+</ul>
+<h3 id="ftp">FTP</h3>
+<p>FTP-Sitzungen verwenden <b class="ui">Explizites FTPS</b>, sofern Sie nichts anderes wählen. <b class="ui">Klartext-FTP</b> sendet Ihr Kennwort und Ihre Dateien unverschlüsselt. Verwenden Sie es daher nur in einem Netzwerk, dem Sie vertrauen.</p>
+<h3 id="s3">S3</h3>
+<p>Wählen Sie in einer neuen Sitzung S3 und dann unter <b class="ui">Dienst</b> einen Eintrag: AWS, Cloudflare R2 oder <b class="ui">Andere</b>. Füllen Sie je nach Dienst die Felder <b class="ui">Region</b>, <b class="ui">Konto-ID</b> oder <b class="ui">Adresse</b> aus und dann <b class="ui">Zugriffsschlüssel</b> und <b class="ui">Geheimer Schlüssel</b>. Bei temporären Anmeldedaten kommt <b class="ui">Sitzungstoken</b> dazu. Wenn die Verbindung über einen HTTP-Proxy laufen soll, füllen Sie unter <b class="ui">Erweitert</b> das Feld <b class="ui">Proxy</b> aus. Verlangt der Proxy eine Anmeldung, wählen Sie bei <b class="ui">Proxy-Konto</b> ein gespeichertes Konto.</p>
+<ul>
+<li>Die oberste Ebene listet Ihre Buckets auf. Dürfen Sie keine Buckets auflisten, tragen Sie den Bucketnamen in der Sitzung bei <b class="ui">Bucket</b> ein.</li>
+<li>In der Bucketliste können Sie nichts hochladen, keine Ordner anlegen, nichts umbenennen und nichts löschen.</li>
+<li>Ordner lassen sich nicht umbenennen, Dateien über 5GB ebenfalls nicht.</li>
+<li><b class="ui">Pfad kopieren</b> kopiert den Pfad in der Form <code>s3://my-bucket/file.txt</code>.</li>
+<li>Klicken Sie mit der rechten Maustaste auf eine Datei und wählen Sie <b class="ui">Freigabelink kopieren…</b>, um einen Link zu erstellen, der <b class="ui">1 Stunde</b>, <b class="ui">1 Tag</b> oder <b class="ui">7 Tage</b> lang gilt.</li>
+</ul>
+<p><strong>Jeder, der einen Freigabelink erhält, kann diese Datei herunterladen.</strong> Ein Link lässt sich nicht zurückziehen. Ein mit temporären Anmeldedaten erstellter Link funktioniert nicht mehr, wenn diese ablaufen.</p>
+<h2 id="rdp">Remotedesktop</h2>
+<p>Damit verbinden Sie sich mit einem Windows-PC. Aktivieren Sie auf diesem PC den Remotedesktop unter Einstellungen → System → Remotedesktop. Windows Home kann keine Remotedesktopverbindungen annehmen, Sie können sich aber von dort aus verbinden.</p>
+<h3 id="rdp-display">Wo der Bildschirm geöffnet wird</h3>
+<p>Klicken Sie auf ▾ neben der Sitzung oder klicken Sie mit der rechten Maustaste auf die Sitzung.</p>
+<ul>
+<li><b class="ui">Im Tab</b>: im Naru-Fenster. Die Auflösung des Remote-PCs richtet sich nach der Größe des Tabs.</li>
+<li><b class="ui">Vollbild</b>: füllt den Monitor, den Sie auswählen.</li>
+<li><b class="ui">Alle Monitore</b>: erstreckt sich über alle Monitore.</li>
+</ul>
+<p>Naru merkt sich Ihre Wahl und verwendet sie beim nächsten Mal. Sie können während der Verbindung wechseln; beim Wechsel zu oder von <b class="ui">Alle Monitore</b> wird die Verbindung neu aufgebaut.</p>
+<h3 id="bar">Die Leiste im Vollbild</h3>
+<p>Im Vollbild bleibt oben eine kleine Leiste mit dem Verbindungsnamen. Bewegen Sie die Maus darüber, um den Rest zu sehen:</p>
+<ul>
+<li>Die Schaltfläche, um zum Tab zurückzukehren</li>
+<li>Die Stecknadel. Ist die Leiste nicht angeheftet, blendet sie sich aus, bis Sie die Maus an den oberen Rand bewegen</li>
+<li><b class="ui">Leistenposition</b>: links, Mitte oder rechts</li>
+<li><b class="ui">Bildschirmsteuerung</b></li>
+<li>Die anderen offenen Tabs, sodass Sie wechseln können, ohne den Vollbildmodus zu verlassen</li>
+</ul>
+<p>Zeigen Sie auf das Listensymbol, um die anderen Tabs zu öffnen, und auf das Reglersymbol, um die Einstellungen zu öffnen. Eine Sitzung, die Sie in der Leiste wählen, erscheint so, wie Sie sie zuvor verwendet haben.</p>
+<p>Solange eine Sitzung im Vollbild läuft, zeigt ihr Tab den Monitor an. Klicken Sie auf den Tab, um zum Vollbild zu wechseln.</p>
+<h3 id="clipboard">Zwischenablage und Screenshots</h3>
+<p>Kopieren Sie auf der einen Seite und fügen Sie auf der anderen ein. Text, Bilder und Dateien funktionieren zwischen diesem PC und dem Remote-PC. Eine Unternehmensrichtlinie auf dem Remote-PC kann dies sperren.</p>
+<p>In einem Tab erstellt <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> den Screenshot auf diesem PC.</p>
+<p>Die Tastatur unter <b class="ui">Bildschirmsteuerung</b> sendet Tasten, die sonst dieser PC abfängt. Schalten Sie das Licht einer Taste ein, geht sie auch von der echten Tastatur immer an den Remote-PC. Im Vollbild sind anfangs alle Lichter an; zeigen Sie auf das Tastatursymbol der Leiste, um sie zu sehen.</p>
+<p>Die Tasten sind Win, PrtSc, Alt+Tab, Alt+Esc, Ctrl+Esc und Ctrl+Shift+Esc. Halten Sie Shift, Ctrl oder Alt auf der echten Tastatur gedrückt und klicken Sie auf eine Taste, um beide zusammen zu senden. <b class="ui">Sicherheitsmenü</b> sendet Ctrl+Alt+Del, <b class="ui">Sperren</b> sperrt den Remote-PC.</p>
+<h3 id="rdp-more">Weitere Einstellungen</h3>
+<p>Unter <b class="ui">Erweitert</b> im Sitzungsfenster finden Sie Ton, Farbtiefe, die Freigabe der Laufwerke dieses PCs und die Gateway-Adresse.</p>
+<h2 id="vnc">VNC</h2>
+<p><a class="shot" href="img/de/vnc.png"><img src="img/de/vnc.png" alt="Ein VNC-Bildschirm mit der Bildschirmsteuerung im linken Seitenbereich" loading="lazy" /></a></p>
+<p>Damit verbinden Sie sich mit Macs, Linux-Rechnern und anderen PCs, auf denen ein VNC-Server läuft.</p>
+<p><strong>Mit einem Mac verbinden</strong>: Aktivieren Sie auf dem Mac die Bildschirmfreigabe unter Systemeinstellungen → Allgemein → Teilen. Geben Sie in Naru den Benutzernamen und das Kennwort des Mac ein.</p>
+<p><b class="ui">Bildschirmsteuerung</b> oben im linken Seitenbereich bietet:</p>
+<ul>
+<li><b class="ui">Monitor</b>: einen Monitor oder alle anzeigen</li>
+<li><b class="ui">An Fenster anpassen</b></li>
+<li><b class="ui">Zwischenablage holen</b> und <b class="ui">Zwischenablage senden</b></li>
+<li><b class="ui">Nur ansehen</b>: zuschauen, ohne Tastatur- oder Mauseingaben zu senden</li>
+<li>Ctrl+Alt+Del</li>
+</ul>
+<p>VNC selbst ist nicht verschlüsselt. Außerhalb eines vertrauenswürdigen Netzwerks stellen Sie in der Sitzung <b class="ui">Über SSH</b> ein, um die Verbindung über eine Ihrer SSH-Sitzungen zu leiten. Der Vollbildmodus funktioniert wie beim <a href="#rdp-display">Remotedesktop</a>.</p>
+<h2 id="others">Telnet, seriell und lokale Shells</h2>
+<ul>
+<li><strong>Telnet</strong>: für ältere Geräte. Die Verbindung ist nicht verschlüsselt.</li>
+<li><strong>Seriell</strong>: Wählen Sie Port und Geschwindigkeit. Stellen Sie <b class="ui">Parität</b>, <b class="ui">Flusssteuerung</b> und die übrigen Werte unter <b class="ui">Leitung</b> passend zum Gerät ein. Per Rechtsklick auf den Tab finden Sie <b class="ui">Break senden</b>.</li>
+<li><strong>Lokale Shells</strong>: PowerShell, Eingabeaufforderung und WSL öffnen Sie über den Startbildschirm oder das ☰-Menü. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> öffnet die erste davon.</li>
+</ul>
+<h2 id="split">Tabs und geteilte Ansicht</h2>
+<p><a class="shot" href="img/de/split.png"><img src="img/de/split.png" alt="Ein Tab, in vier Bereiche geteilt" loading="lazy" /></a></p>
+<ul>
+<li>Teilen Sie den aktuellen Bereich mit <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> (rechts) oder <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> (unten), oder wählen Sie mit <b class="ui">Teilen</b> im ☰-Menü ein Raster aus bis zu neun Bereichen.</li>
+<li>Ziehen Sie einen Tab auf einen Bereich, um ihn dort abzulegen. Ziehen Sie einen Bereich auf die Tableiste, um daraus wieder einen Tab zu machen.</li>
+<li>Wechseln Sie mit <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Pfeiltaste</kbd> zwischen den Bereichen. Ziehen Sie am Rand, um die Größe zu ändern.</li>
+<li>Klicken Sie mit der rechten Maustaste auf einen Tab und wählen Sie <b class="ui">In neues Fenster</b>, um ihn in ein anderes Fenster zu verschieben. Die Verbindung bleibt bestehen.</li>
+<li>Mit <kbd>F11</kbd> füllt das Naru-Fenster den ganzen Monitor.</li>
+</ul>
+<h3 id="layouts">Layout speichern</h3>
+<p>Wenn Sie oft dieselben Server nebeneinander öffnen, klicken Sie mit der rechten Maustaste auf den geteilten Tab und wählen Sie <b class="ui">Layout speichern</b>. Das Layout erscheint in der Sitzungsliste, und ein Doppelklick verbindet alle Bereiche gleichzeitig. Speichern Sie zuerst jede Verbindung als Sitzung. Mit <b class="ui">Alle</b>, <b class="ui">Sitzungen</b> und <b class="ui">Layouts</b> über der Liste filtern Sie diese.</p>
+<h2 id="ai">KI</h2>
+<p>Naru verwendet Claude Code oder Codex, die Sie auf diesem PC installiert haben und bei denen Sie angemeldet sind. Anfangs ist das ausgeschaltet. Öffnen Sie ☰ → <b class="ui">KI-Einstellungen…</b>, wählen Sie bei <b class="ui">Helfer</b> einen Eintrag und klicken Sie auf <b class="ui">Speichern</b>. Dort können Sie auch Programm, Modell und Denkaufwand wählen.</p>
+<h3 id="ai-ask">Aus dem Terminal fragen</h3>
+<p>Drücken Sie in einem Terminal <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> und tippen Sie Ihre Frage ein. Markieren Sie vorher Ausgabe, um sie mitzuschicken.</p>
+<ul>
+<li>Gesendet werden: Ihre Frage, die Umgebung (die Shell auf diesem PC oder das Betriebssystem und die Anmeldeshell des Servers) und die markierte Ausgabe. Claude Code fügt die E-Mail-Adresse des angemeldeten Kontos und den Pfad des Arbeitsordners hinzu (der Ihren Windows-Benutzernamen enthält).</li>
+<li>Naru fügt weder gespeicherte Kennwörter noch die Serveradresse hinzu. Was in der Ausgabe wie Kennwörter oder Schlüssel aussieht, blendet es aus, aber es kann nicht alles erkennen. <strong>Prüfen Sie den angezeigten Text, bevor Sie ihn senden.</strong></li>
+<li>Ein Befehl in der Antwort kommt nur dann in die Eingabezeile, wenn Sie auf <b class="ui">In die Eingabezeile einfügen</b> klicken. Er wird nie von selbst ausgeführt.</li>
+</ul>
+<h3 id="ai-work">Die KI auf Ihrem Server arbeiten lassen</h3>
+<p>Ihre KI-CLI kann Befehle auf den Servern ausführen, mit denen Sie in Naru verbunden sind.</p>
+<ol>
+<li>Aktivieren Sie in <b class="ui">KI-Einstellungen…</b> die Option <b class="ui">Serverarbeit</b>.</li>
+<li>Klicken Sie im selben Fenster bei Claude Code oder Codex auf <b class="ui">Verbinden</b>.</li>
+<li>Klicken Sie auf <b class="ui">Speichern</b>.</li>
+<li>Öffnen Sie in Naru ein SSH-Terminal und wählen Sie in der Statusleiste den Modus für diesen Tab.</li>
+<li>Bitten Sie Ihre KI-CLI, die Arbeit auf dem Server zu erledigen.</li>
+</ol>
+<p>Den Modus wählen Sie für jeden Tab einzeln. Nach einem Neustart der App ist er nicht mehr gesetzt.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Modus</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Aus</b></td>
+<td>Es wird nichts übergeben (Standard)</td>
+</tr>
+<tr>
+<td><b class="ui">Immer fragen</b></td>
+<td>Fragt bei jedem Befehl</td>
+</tr>
+<tr>
+<td><b class="ui">Nur Lesen automatisch</b></td>
+<td>Führt Befehle aus, die nur etwas nachsehen, und fragt bei allen anderen</td>
+</tr>
+<tr>
+<td><b class="ui">Nur bei Riskantem fragen</b></td>
+<td>Fragt nur, wenn ein Befehl riskant aussieht, etwa Löschen, Schreiben in Dateien, <code>sudo</code>, alles, was Geheimnisse betreffen kann, oder ein Befehl, nachdem die Ausgabe eines anderen Servers gelesen wurde</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Die automatischen Modi fragen immer, wenn der Server unter Windows läuft oder sein Betriebssystem unbekannt ist. Sie urteilen nur nach dem Text des Befehls und können deshalb etwas übersehen.</li>
+<li>Wenn nachgefragt wird, erscheint der Befehl unter dem Terminal. Klicken Sie auf <b class="ui">Einmal ausführen</b> oder <b class="ui">Ablehnen</b>. Unter <b class="ui">Bestätigen in</b> können Sie stattdessen <b class="ui">Rechter Bereich</b> wählen.</li>
+<li>Die Befehlsausgabe geht an die KI, wobei alles, was wie ein Geheimnis aussieht, ausgeblendet und lange Ausgabe gekürzt wird.</li>
+<li>Auch Ihre KI-CLI kann von sich aus nachfragen. Bei Codex kann eine Anfrage fehlschlagen, wenn Sie nicht innerhalb von 60 Sekunden antworten.</li>
+<li>Öffnen Sie <b class="ui">Protokoll</b> über das Modusmenü in der Statusleiste. Löschen können Sie es in <b class="ui">KI-Einstellungen…</b>. Das Protokoll enthält den maskierten Befehl und das Ergebnis, nicht die Ausgabe.</li>
+</ul>
+<h2 id="accounts">Konten und Kennwörter</h2>
+<p><a class="shot" href="img/de/accounts.png"><img src="img/de/accounts.png" alt="Das Kontenfenster" loading="lazy" /></a></p>
+<p>Ein Konto besteht aus Benutzername und Kennwort, die sich mehrere Sitzungen teilen können. Öffnen Sie ☰ → <b class="ui">Konten und Kennwörter…</b>.</p>
+<ul>
+<li>Wenn Sie sich anmelden und das Kennwort speichern, legt Naru das Konto an. Sitzungen mit demselben Benutzernamen und Kennwort teilen sich ein Konto.</li>
+<li>Wurde das Kennwort geändert, geben Sie bei der Nachfrage das neue ein und lassen Sie <b class="ui">Speichern</b> aktiviert. Das gespeicherte Kennwort wird nach erfolgreicher Anmeldung aktualisiert.</li>
+<li>Das Fenster zeigt, welche Sitzungen welches Konto verwenden. Ändern Sie hier ein Konto, gilt die Änderung für alle diese Sitzungen.</li>
+</ul>
+<h3 id="master">Hauptkennwort</h3>
+<p>Die Kennwörter werden auf diesem PC verschlüsselt, und der Schlüssel wird in Ihrem Windows-Konto aufbewahrt. Legen Sie ein <b class="ui">Hauptkennwort</b> fest, wenn Sie den Tresor auf einem anderen PC oder nach einer Neuinstallation von Windows öffnen möchten.</p>
+<p>Ist der Tresor gesperrt und Sie vergessen das Hauptkennwort, lässt es sich nicht wiederherstellen. Sie können dann nur einen neuen Tresor anlegen.</p>
+<h2 id="pcs">Mehrere PCs verwenden</h2>
+<h3 id="sync">PC-Synchronisierung</h3>
+<p><a class="shot" href="img/de/sync.png"><img src="img/de/sync.png" alt="Das Fenster zur PC-Synchronisierung mit der Kopplungsnummer" loading="lazy" /></a></p>
+<p>Zwei PCs im selben Netzwerk können Sitzungen, Gruppen, Konten samt Kennwörtern, Layouts und gespeicherte Befehle gemeinsam nutzen. Die PCs verbinden sich direkt miteinander, und der Datenverkehr ist verschlüsselt. Nichts läuft über einen Server. Die Synchronisierung ist aus, bis Sie sie einschalten.</p>
+<ol>
+<li>Öffnen Sie auf beiden PCs ☰ → <b class="ui">PCs synchronisieren…</b> und aktivieren Sie <b class="ui">Synchronisieren</b>.</li>
+<li>Fragt die Windows-Firewall nach, erlauben Sie den Zugriff für die Art von Netzwerk, in dem Sie sich befinden.</li>
+<li>Klicken Sie auf beiden PCs auf <b class="ui">PC hinzufügen</b> und dann auf einem der beiden neben dem anderen PC auf <b class="ui">Verbinden</b>.</li>
+<li>Beide PCs zeigen eine Nummer an. Sind die Nummern gleich, klicken Sie auf beiden auf <b class="ui">Gleich</b>.</li>
+</ol>
+<p>Danach erscheinen Änderungen sofort auf dem anderen PC. Änderungen, die vorgenommen werden, während ein PC ausgeschaltet ist, werden abgeglichen, sobald auf beiden PCs wieder gleichzeitig Naru läuft. Für jede Sitzung und jedes Konto gilt die neueste Änderung, und auch Löschungen werden weitergegeben.</p>
+<ul>
+<li>Wird der andere PC nicht aufgeführt, geben Sie seine IP-Adresse unter <b class="ui">Über Adresse suchen</b> ein.</li>
+<li>Zum Beenden klicken Sie auf <strong>beiden</strong> PCs auf <b class="ui">Entkoppeln</b>. Bereits empfangene Einstellungen bleiben erhalten.</li>
+<li>Schlüsseldateien, vertrauenswürdige Hostschlüssel und Fenstereinstellungen wie die Sprache werden nicht synchronisiert.</li>
+<li>Achten Sie darauf, dass die Uhren beider PCs richtig gehen, denn danach wird entschieden, welche Änderung neuer ist.</li>
+<li>Ein PC mit 0.5.0 zeigt keine S3-Sitzungen und keine gespeicherten Befehle an, sie gehen aber nicht verloren. Aktualisieren Sie beide PCs.</li>
+</ul>
+<h3 id="export">Exportieren und importieren</h3>
+<p>☰ → <b class="ui">Sitzungen exportieren…</b> speichert Sitzungen in einer Datei, und <b class="ui">Sitzungen importieren…</b> liest sie auf einem anderen PC ein. Aktivieren Sie <b class="ui">Kennwörter einschließen</b>, um Kennwörter mit aufzunehmen. Die Datei wird dann mit der Passphrase verschlüsselt, die Sie wählen. Private Schlüsseldateien, Layouts, gespeicherte Befehle und S3-Proxy-Konten sind nicht enthalten.</p>
+<h2 id="settings">Einstellungen und Updates</h2>
+<ul>
+<li><strong>Sprache</strong>: ☰ → <b class="ui">Sprache</b>. <b class="ui">System</b> folgt der Windows-Einstellung.</li>
+<li><strong>Seitenbereich</strong>: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> blendet ihn aus oder ein. <b class="ui">Bereichsseite</b> verschiebt ihn nach links oder rechts.</li>
+<li><strong>Updates</strong>: Naru prüft einmal täglich und zeigt in der Titelleiste eine Schaltfläche an, wenn es eine neue Version gibt. Heruntergeladen wird erst, wenn Sie darauf klicken. Um sofort zu prüfen, wählen Sie ☰ → <b class="ui">Nach Updates suchen</b>.</li>
+</ul>
+<h2 id="shortcuts">Tastenkombinationen</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Tasten</th>
+<th>Aktion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td>
+<td><b class="ui">Schnellöffnen</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td>
+<td><b class="ui">Neuer Tab</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></td>
+<td><b class="ui">Neue Sitzung</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></td>
+<td><b class="ui">Lokale Shell</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td>
+<td><b class="ui">Tab schließen</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd></td>
+<td>Nächster oder vorheriger Tab</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>1</kbd> … <kbd>Ctrl</kbd>+<kbd>9</kbd></td>
+<td>Zu diesem Tab wechseln</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd></td>
+<td><b class="ui">Rechts teilen</b>, <b class="ui">Unten teilen</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Pfeiltaste</kbd></td>
+<td>Zu einem anderen Bereich wechseln</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd></td>
+<td>Seitenbereich aus- oder einblenden</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td>
+<td><b class="ui">Bereichsinhalt wechseln</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd></td>
+<td>☰-Menü</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td>
+<td>Menü des aktuellen Tabs</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td>
+<td><b class="ui">Im Terminal suchen</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd></td>
+<td><b class="ui">KI fragen</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd></td>
+<td><b class="ui">Gleichzeitige Eingabe</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td>
+<td>Im Terminal kopieren und einfügen</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>=</kbd>, <kbd>Ctrl</kbd>+<kbd>-</kbd>, <kbd>Ctrl</kbd>+<kbd>0</kbd></td>
+<td>Schrift größer, kleiner, zurücksetzen</td>
+</tr>
+<tr>
+<td><kbd>F11</kbd></td>
+<td>Ganzen Monitor ausfüllen</td>
+</tr>
+</tbody>
+</table></div>
+<p>Solange ein Remote-Bildschirm die Tastatur hat, gehen die Tasten an den Remote-PC. Klicken Sie außerhalb des Bildschirms, um die Tastenkombinationen von Naru zu verwenden.</p>
+<h2 id="trouble">Problembehandlung</h2>
+<p><strong>Die Verbindung schlägt fehl oder läuft in eine Zeitüberschreitung.</strong> Prüfen Sie Adresse und Port sowie, ob der Server eingeschaltet und aus diesem Netzwerk erreichbar ist. Möglicherweise steht ein VPN oder eine Firewall im Weg.</p>
+<p><strong>Mein SSH-Schlüssel wird nicht verwendet.</strong> Ohne Schlüsseldatei in der Sitzung verwendet Naru bis zu drei Schlüssel aus <code>.ssh</code>. Hat Ihr Schlüssel einen anderen Namen, wählen Sie ihn in der Sitzung unter <b class="ui">Anmeldung</b> aus.</p>
+<p><strong>Remotedesktop verbindet sich nicht.</strong> Prüfen Sie, ob Remotedesktop aktiviert und der PC nicht im Energiesparmodus ist. Meldet sich der PC mit einem Microsoft-Konto an, verwenden Sie die vollständige E-Mail-Adresse als Benutzernamen.</p>
+<p><strong>Kopieren und Einfügen funktioniert nicht im Remotedesktop.</strong> Prüfen Sie, ob <b class="ui">Zwischenablage</b> in der Sitzung unter <b class="ui">Erweitert</b> aktiviert ist. Kann auch die Windows-eigene Remotedesktop-App nicht kopieren, sperrt eine Richtlinie des Remote-PCs die Funktion.</p>
+<p><strong>Der Mac-Bildschirm ist langsam.</strong> Aktivieren Sie <b class="ui">An Fenster anpassen</b>, damit der Mac ein kleineres Bild sendet, und verwenden Sie nach Möglichkeit ein kabelgebundenes Netzwerk.</p>
+<p><strong>Die PC-Synchronisierung findet den anderen PC nicht.</strong> Beide PCs müssen im selben Netzwerk sein und <b class="ui">Synchronisieren</b> aktiviert haben. Verwenden Sie <b class="ui">Über Adresse suchen</b>. Wenn Sie die Abfrage der Firewall geschlossen haben, lassen Sie Naru unter Windows-Sicherheit → Firewall &amp; Netzwerkschutz → Zugriff von App durch Firewall zulassen zu.</p>
+<p><strong>Dateinamen werden als unlesbare Zeichen angezeigt.</strong> Probieren Sie in der Sitzung die andere Einstellung unter <b class="ui">Codierung</b> aus.</p>
+<h2 id="data">Daten und Entfernen</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Speicherort</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%APPDATA%\naru\sessions.json</code></td>
+<td>Sitzungen, Gruppen, Layouts, gespeicherte Befehle und Kontonamen. Keine Kennwörter</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\secrets.naru</code></td>
+<td>Kennwörter, verschlüsselt</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\ui.json</code></td>
+<td>Sprache, Fensterposition, letzte Verbindungen</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\edit</code></td>
+<td>Kopien der bearbeiteten Serverdateien. Nicht hochgeladene bleiben erhalten</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\ai-log.jsonl</code></td>
+<td>Protokoll der Serverarbeit durch die KI. Ohne Ausgaben</td>
+</tr>
+<tr>
+<td><code>%USERPROFILE%\.ssh\known_hosts</code></td>
+<td>Vertrauenswürdige SSH-Hostschlüssel, gemeinsam mit OpenSSH genutzt</td>
+</tr>
+</tbody>
+</table></div>
+<p>Wenn Sie Naru in den Windows-Einstellungen entfernen, bleiben diese Dateien erhalten. Um alles zu löschen, löschen Sie zusätzlich den Ordner <code>%APPDATA%\naru</code>. Löschen Sie nicht <code>.ssh</code>, da andere Programme diesen Ordner verwenden.</p>
+</main>
+</div>
+<script>
+  // The section stays the same when the language changes.
+  document.getElementById("lang").addEventListener("change", (e) => {
+    try { localStorage.setItem("naru-manual-lang", e.target.value); } catch {}
+    location.href = e.target.value + ".html" + location.hash;
+  });
+  if (matchMedia("(max-width: 899px)").matches) document.querySelector(".toc").open = false;
+</script>
+</body>
+</html>

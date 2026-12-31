@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Naru 使用手冊</title>
+<meta name="description" content="Naru 是一款 Windows 遠端存取應用程式。SSH、檔案傳輸、S3、遠端桌面、VNC、Telnet、序列埠和本機 Shell，都能以索引標籤的形式開在同一個視窗中。" />
+<link rel="icon" type="image/png" href="../assets/naru-icon.png" />
+<link rel="stylesheet" href="manual.css" />
+<link rel="alternate" hreflang="en" href="https://onmcore.github.io/naru-releases/manual/en.html" />
+<link rel="alternate" hreflang="ko" href="https://onmcore.github.io/naru-releases/manual/ko.html" />
+<link rel="alternate" hreflang="ja" href="https://onmcore.github.io/naru-releases/manual/ja.html" />
+<link rel="alternate" hreflang="zh-Hans" href="https://onmcore.github.io/naru-releases/manual/zh-Hans.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://onmcore.github.io/naru-releases/manual/zh-Hant.html" />
+<link rel="alternate" hreflang="de" href="https://onmcore.github.io/naru-releases/manual/de.html" />
+<link rel="alternate" hreflang="fr" href="https://onmcore.github.io/naru-releases/manual/fr.html" />
+<link rel="alternate" hreflang="es" href="https://onmcore.github.io/naru-releases/manual/es.html" />
+<link rel="alternate" hreflang="it" href="https://onmcore.github.io/naru-releases/manual/it.html" />
+<link rel="alternate" hreflang="pt-BR" href="https://onmcore.github.io/naru-releases/manual/pt-BR.html" />
+<link rel="alternate" hreflang="nl" href="https://onmcore.github.io/naru-releases/manual/nl.html" />
+<link rel="alternate" hreflang="pl" href="https://onmcore.github.io/naru-releases/manual/pl.html" />
+<link rel="alternate" hreflang="cs" href="https://onmcore.github.io/naru-releases/manual/cs.html" />
+<link rel="alternate" hreflang="ru" href="https://onmcore.github.io/naru-releases/manual/ru.html" />
+<link rel="alternate" hreflang="uk" href="https://onmcore.github.io/naru-releases/manual/uk.html" />
+<link rel="alternate" hreflang="tr" href="https://onmcore.github.io/naru-releases/manual/tr.html" />
+<link rel="alternate" hreflang="vi" href="https://onmcore.github.io/naru-releases/manual/vi.html" />
+<link rel="alternate" hreflang="id" href="https://onmcore.github.io/naru-releases/manual/id.html" />
+</head>
+<body>
+<header>
+  <a class="brand" href="#"><img src="../assets/naru-icon.png" alt="" />Naru</a>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="zh-Hans">简体中文</option><option value="zh-Hant" selected>繁體中文</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt-BR">Português (Brasil)</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="tr">Türkçe</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option></select>
+  <a class="download" href="https://github.com/onmcore/naru-releases/releases/latest">下載</a>
+</header>
+<div class="page">
+<details class="toc" open><summary>目錄</summary><nav aria-label="目錄"><ol><li><a href="#install">安裝與啟動</a></li><li><a href="#window">視窗配置</a></li><li><a href="#sessions">工作階段</a></li><li><a href="#ssh">SSH</a></li><li><a href="#terminal">終端機</a></li><li><a href="#server">伺服器上的 tmux 和容器</a></li><li><a href="#files">檔案</a></li><li><a href="#rdp">遠端桌面</a></li><li><a href="#vnc">VNC</a></li><li><a href="#others">Telnet、序列埠和本機 Shell</a></li><li><a href="#split">索引標籤與分割畫面</a></li><li><a href="#ai">AI</a></li><li><a href="#accounts">帳戶和密碼</a></li><li><a href="#pcs">在多台電腦上使用</a></li><li><a href="#settings">設定與更新</a></li><li><a href="#shortcuts">鍵盤快速鍵</a></li><li><a href="#trouble">疑難排解</a></li><li><a href="#data">資料與解除安裝</a></li></ol></nav></details>
+<main>
+<h1>Naru 使用手冊</h1>
+<p>Naru 是一款 Windows 遠端存取應用程式。SSH、檔案傳輸、S3、遠端桌面、VNC、Telnet、序列埠和本機 Shell，都能以索引標籤的形式開在同一個視窗中。</p>
+<h2 id="install">安裝與啟動</h2>
+<p>需要 64 位元的 Windows 10 或更新版本。請從 <a href="https://github.com/onmcore/naru-releases/releases/latest">Releases 頁面</a>下載安裝程式 <code>naru_…_x64-setup.exe</code>。可安裝給這台電腦的所有使用者，或只給自己使用。</p>
+<p>由於這些檔案沒有 Windows 程式碼簽署憑證，Windows 可能會顯示「Windows 已保護您的電腦」。如果檔案是從上述 Releases 頁面下載的，請選擇 <strong>其他資訊</strong>，再選擇 <strong>仍要執行</strong>。</p>
+<h3 id="first">第一次連線</h3>
+<ol>
+<li>在 <b class="ui">快速連線</b> 中選擇連線類型，輸入像 <code>user@example.com</code> 這樣的位址。如果不是預設連接埠，請一併加上：<code>user@example.com:2222</code>。</li>
+<li>按一下 <b class="ui">連線</b>。</li>
+<li>第一次連線到 SSH 伺服器時，Naru 會顯示金鑰指紋。請與伺服器管理員提供的指紋比對，然後按一下 <b class="ui">信任並儲存</b>。</li>
+<li>輸入密碼。開啟 <b class="ui">儲存</b>，密碼會加密儲存。</li>
+</ol>
+<p>若要把連線保留在清單中，請在它的索引標籤上按右鍵，選擇 <b class="ui">儲存為工作階段</b>。</p>
+<h2 id="window">視窗配置</h2>
+<p><a class="shot" href="img/zh-Hant/home.png"><img src="img/zh-Hant/home.png" alt="Naru 視窗，左側是已儲存的工作階段，右側是起始畫面" loading="lazy" /></a></p>
+<ul>
+<li><strong>左側面板</strong>：在下方切換 <b class="ui">工作階段</b>、<b class="ui">檔案</b>、<b class="ui">命令</b> 和 <b class="ui">伺服器</b>。當支援檔案功能的索引標籤處於連線狀態時會出現 <b class="ui">檔案</b>，在 SSH 終端機中會出現 <b class="ui">伺服器</b>。顯示遠端畫面時，上方會出現 <b class="ui">螢幕控制</b>。</li>
+<li><strong>索引標籤</strong>：每個索引標籤是一個連線，分割後可以放入多個。按一下 <code>+</code> 開啟新的索引標籤。</li>
+<li><strong>☰ 功能表</strong>：畫面上沒有直接顯示的功能都在這裡，例如匯入、帳戶、同步、AI 設定和語言。</li>
+<li><strong>狀態列</strong>：顯示位址、傳輸狀況，以及刪除後的 <b class="ui">復原</b> 等訊息。連到 OpenSSH 或 dropbear 伺服器時，還會顯示伺服器的作業系統。</li>
+</ul>
+<p>工作階段圖示上的圓點代表狀態：綠色為已連線，紅色為已中斷。名稱右側的圓點是您為該工作階段選擇的顏色。</p>
+<p>按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> 開啟 <b class="ui">快速開啟</b>。輸入名稱的一部分即可跳到工作階段、索引標籤或命令，輸入 <code>user@host</code> 則可直接連線。</p>
+<h2 id="sessions">工作階段</h2>
+<p>工作階段就是儲存起來的連線。按兩下即可連線。</p>
+<p><a class="shot" href="img/zh-Hant/session.png"><img src="img/zh-Hant/session.png" alt="工作階段視窗" loading="lazy" /></a></p>
+<ul>
+<li><strong>新增</strong>：按一下面板中的 <code>+</code>，或按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>。在上方選擇類型、填入主機，然後按一下 <b class="ui">儲存</b> 或 <b class="ui">儲存並連線</b>。</li>
+<li><strong>編輯、複製、刪除</strong>：在工作階段上按右鍵。誤刪時可以按狀態列中的 <b class="ui">復原</b> 救回。</li>
+<li><strong>群組</strong>：按一下面板中的資料夾按鈕建立群組，再把工作階段拖曳進去。刪除群組時，其中的工作階段會保留。</li>
+<li><strong>排序</strong>：把工作階段和群組拖曳到想要的位置。</li>
+<li><strong>顏色和備忘</strong>：在工作階段視窗中設定，方便辨識伺服器。</li>
+</ul>
+<h3 id="ssh-config">從其他應用程式匯入</h3>
+<p>開啟 ☰ → <b class="ui">匯入工作階段…</b>，選擇 PuTTY、MobaXterm、Xshell 或 SSH config。Naru 會在這台電腦上尋找；如果找不到，請選擇檔案或資料夾。挑選要匯入的項目後儲存。原始檔案不會被更動。</p>
+<p>從 PuTTY、MobaXterm 和 Xshell 匯入時，不會讀取密碼和金鑰的複雜密碼，也不會帶入通道和登入後執行的命令。原本使用代理伺服器或跳板主機的工作階段會變成直接連線，因此一開始不會勾選。</p>
+<h2 id="ssh">SSH</h2>
+<p>一條 SSH 連線同時傳送終端機和檔案，因此只需登入一次。</p>
+<h3 id="ssh-auth">登入順序</h3>
+<p>選擇 <b class="ui">自動</b> 時，Naru 會依下列順序嘗試：</p>
+<ol>
+<li>工作階段中指定的金鑰檔案</li>
+<li>SSH 代理程式中的金鑰（Windows OpenSSH 代理程式或 Pageant）</li>
+<li><code>.ssh</code> 資料夾中的金鑰：<code>.ssh\config</code> 為此主機指定的 <code>IdentityFile</code>，若未指定則為 <code>id_rsa</code>、<code>id_ecdsa</code> 和 <code>id_ed25519</code></li>
+<li>密碼</li>
+</ol>
+<p>因此只要金鑰放在 <code>.ssh</code> 中，就不需要任何設定。若要使用特定金鑰，請開啟工作階段，在 <b class="ui">驗證</b> 中選擇 <b class="ui">金鑰檔案</b>。如果伺服器要求一次性驗證碼，Naru 會向您詢問。驗證碼不會儲存。</p>
+<p>有些伺服器在嘗試過多金鑰後會拒絕登入。這時請在工作階段中指定金鑰檔案，或關閉 <b class="ui">也嘗試 SSH 代理程式的金鑰</b>。</p>
+<h3 id="host-key">主機金鑰變更時</h3>
+<p>如果伺服器的金鑰與儲存的不同，Naru 會封鎖連線。可能是伺服器重新安裝過，也可能有人正在攔截連線。請先向管理員確認。如果確實有變更，請從 <code>.ssh\known_hosts</code> 中刪除該伺服器原有的那一行，再重新連線。</p>
+<h3 id="jump">跳板主機</h3>
+<p>若要經由另一台伺服器連到目標，請開啟工作階段，在 <b class="ui">跳板</b> 中新增已儲存的工作階段或位址。可以串接多台。Naru 在每一步都會檢查主機金鑰並登入。</p>
+<h3 id="tunnels">通道</h3>
+<p>在工作階段的 <b class="ui">通道</b> 中新增通道。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>類型</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">本機</b></td>
+<td>在這台電腦開啟一個連接埠，通往伺服器可以連到的位址</td>
+</tr>
+<tr>
+<td><b class="ui">遠端</b></td>
+<td>在伺服器上開啟一個連接埠，通往這台電腦可以連到的位址</td>
+</tr>
+<tr>
+<td><b class="ui">動態(SOCKS)</b></td>
+<td>在這台電腦提供一個經由伺服器連出的 SOCKS5 Proxy</td>
+</tr>
+</tbody>
+</table></div>
+<p>開啟 <b class="ui">連線時自動啟動</b>，通道就會自動開啟。連線期間可在狀態列開啟或關閉通道。連線結束時，通道也會一併關閉。</p>
+<h2 id="terminal">終端機</h2>
+<ul>
+<li><strong>複製</strong>：用滑鼠選取後按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>。按兩下選取單字，按三下選取整行。</li>
+<li><strong>貼上</strong>：<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> 或按右鍵。如果文字有多行，Naru 會先顯示內容並詢問您。</li>
+<li><strong>尋找</strong>：<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>。</li>
+<li><strong>開啟連結</strong>：按住 <kbd>Ctrl</kbd> 並按一下網址。</li>
+<li><strong>文字大小</strong>：<kbd>Ctrl</kbd>+<kbd>=</kbd>、<kbd>Ctrl</kbd>+<kbd>-</kbd>，按 <kbd>Ctrl</kbd>+<kbd>0</kbd> 重設。</li>
+<li><strong>在使用滑鼠的程式中</strong>（vim、tmux 等）：按住 <kbd>Shift</kbd> 選取文字。</li>
+</ul>
+<p>工作階段視窗的 <b class="ui">終端機</b> 中可以設定字型大小、色彩配置、捲動記錄、登入後執行的命令等。如果伺服器使用舊式韓文編碼，請將 <b class="ui">編碼</b> 設為 EUC-KR。</p>
+<p>連線中斷時，按一下 <b class="ui">重新連線</b>，或在索引標籤上按右鍵選擇它。畫面上原有的內容會保留。</p>
+<h3 id="reconnect">自動重新連線</h3>
+<p>因網路中斷而掉線的 SSH 終端機會自動重新連線，最多 8 次。終端機下方的那一行會顯示剩餘時間，按 <b class="ui">停止</b> 即可結束。如果工作階段是您以登出或 <code>exit</code> 結束的，或連線是伺服器關閉的，Naru 不會重新連線。如果需要向您詢問內容（例如密碼），它也會停下來。若要關閉，請選擇 ☰ → <b class="ui">自動重新連線</b>。遠端桌面也依照這項設定。</p>
+<h3 id="commands">儲存的命令</h3>
+<p>把常用的命令儲存起來，在面板的 <b class="ui">命令</b> 中按一下，就能在目前的窗格執行。<b class="ui">快速開啟</b>（<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>）也找得到它們。</p>
+<ul>
+<li>用 <b class="ui">新增命令</b> 建立命令，並放入群組。命令可以有多行。</li>
+<li>在命令上按右鍵，可選擇 <b class="ui">執行</b>、<b class="ui">僅輸入</b>、<b class="ui">編輯</b> 和 <b class="ui">刪除</b>。<b class="ui">僅輸入</b> 只把命令放到輸入列，不會按 Enter。</li>
+<li>在命令中寫入像 <code>[[port=8080]]</code> 的內容，Naru 會在執行前詢問值，並顯示填好後的結果。<code>=</code> 後面是預設值。</li>
+<li>命令以未加密的方式儲存。請勿在其中放入密碼。</li>
+</ul>
+<h3 id="broadcast">同步輸入</h3>
+<p>分割索引標籤後，按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> 或選擇 ☰ → <b class="ui">同步輸入</b>，即可同時對所有已連線的終端機窗格輸入。用各窗格上的開關選擇由哪些窗格接收，按上方橫列中的 <b class="ui">關閉</b> 結束。儲存的命令也會傳到每個接收中的窗格。</p>
+<h2 id="server">伺服器上的 tmux 和容器</h2>
+<p>在 SSH 終端機中，開啟面板中的 <b class="ui">伺服器</b>，即可看到伺服器上的 tmux 工作階段，以及 Docker 或 Podman 容器。</p>
+<ul>
+<li>按一下 tmux 工作階段，會在新的索引標籤中接上。按一下執行中的容器，會在新的索引標籤中開啟 Shell。</li>
+<li>在容器上按右鍵，可選擇 <b class="ui">檢視記錄</b>、<b class="ui">啟動</b>、<b class="ui">停止</b>、<b class="ui">重新啟動</b> 等。</li>
+<li>用 <b class="ui">新增工作階段</b> 建立 tmux 工作階段。按 <kbd>F5</kbd> 重新讀取清單。</li>
+<li>如果您沒有 Docker 的權限，請按一下 <b class="ui">用 sudo 檢視</b>。您的帳戶必須能免密碼使用 sudo。</li>
+</ul>
+<p>在 Windows 伺服器上只看得到 Docker 容器。以這種方式開啟的索引標籤沒有檔案面板，也無法進行 AI 伺服器作業。</p>
+<h2 id="files">檔案</h2>
+<p><a class="shot" href="img/zh-Hant/ssh.png"><img src="img/zh-Hant/ssh.png" alt="開啟檔案面板的終端機" loading="lazy" /></a></p>
+<p>在 SSH 工作階段中，開啟左側面板的 <b class="ui">檔案</b>（<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>）。SFTP、FTP 和 S3 工作階段則在整個索引標籤中顯示檔案。</p>
+<ul>
+<li><strong>上傳</strong>：從檔案總管把檔案或資料夾拖曳到清單中，或使用 <b class="ui">上傳</b>。</li>
+<li><strong>下載</strong>：選取項目後按一下 <b class="ui">下載</b>。</li>
+<li><strong>重新命名與刪除</strong>：<kbd>F2</kbd> 和 <kbd>Del</kbd>。刪除資料夾會一併刪除其中的所有內容。Naru 會先計算項目數量並向您確認，而且只刪除計算到的內容。它不會跟隨連結，無法完整讀取的資料夾也不會刪除。在伺服器上刪除的檔案無法復原。</li>
+<li><strong>複製路徑</strong>：在項目上按右鍵，選擇 <b class="ui">複製路徑</b>。</li>
+<li><strong>隱藏檔案</strong>：<b class="ui">顯示隱藏檔案</b>。</li>
+<li><strong>跟隨終端機資料夾</strong>：在 SSH 終端機中執行 <code>cd</code>，檔案面板會跟著切到該資料夾。可用按鈕列中的 <b class="ui">跟隨終端機資料夾</b> 關閉。在 tmux、<code>sudo -i</code> 或巢狀 ssh 等環境中不會跟隨。</li>
+</ul>
+<p>如果檔案已存在，Naru 會詢問要略過、重新命名還是覆寫。傳輸中斷不會損壞原有的檔案。按一下狀態列中的傳輸摘要，即可查看進度、取消或重試。</p>
+<h3 id="edit">編輯伺服器上的檔案</h3>
+<p>在文字檔上按兩下，會用您的編輯器開啟。儲存後，Naru 會把它上傳。第一次使用時選擇編輯器，之後可用檔案清單功能表中的 <b class="ui">編輯器…</b> 更換。超過 10MB 的檔案和非文字檔會改為下載。這類檔案仍可用右鍵功能表中的 <b class="ui">編輯</b> 開啟。</p>
+<ul>
+<li>正在編輯的檔案會顯示在清單上方的 <b class="ui">正在編輯</b> 之下。</li>
+<li>如果伺服器上的檔案在這段期間有變更，Naru 會在覆寫前詢問：<b class="ui">覆寫</b>、<b class="ui">用新名稱上傳</b> 或 <b class="ui">稍後</b>。</li>
+<li>因連線中斷而未能上傳的內容，會在重新連線後上傳。應用程式重新啟動後不會自動上傳，而是顯示 <b class="ui">需要確認</b>。尚未上傳的副本會一直保留，直到您選擇捨棄。</li>
+<li>使用 SFTP 和 FTP 時，儲存會直接寫入伺服器上的檔案。如果上傳途中連線中斷，檔案可能只寫了一部分，請在 Naru 中重新連線，讓它傳完。</li>
+</ul>
+<h3 id="ftp">FTP</h3>
+<p>除非另行選擇，FTP 工作階段使用 <b class="ui">明確式 FTPS</b>。<b class="ui">未加密 FTP</b> 會以未加密方式傳送密碼和檔案，因此請只在信任的網路上使用。</p>
+<h3 id="s3">S3</h3>
+<p>在新的工作階段中選擇 S3，然後選擇 <b class="ui">服務</b>：AWS、Cloudflare R2 或 <b class="ui">其他</b>。依服務填入 <b class="ui">區域</b>、<b class="ui">帳戶 ID</b> 或 <b class="ui">位址</b>，再填入 <b class="ui">存取金鑰</b> 和 <b class="ui">秘密金鑰</b>。使用暫時憑證時，還要填入 <b class="ui">工作階段權杖</b>。若要經由 HTTP 代理伺服器，請在 <b class="ui">進階</b> 下設定 <b class="ui">代理伺服器</b>；如果需要登入，在 <b class="ui">代理帳戶</b> 中選擇已儲存的帳戶。</p>
+<ul>
+<li>最上層列出您的儲存貯體。如果您沒有列出儲存貯體的權限，請在工作階段的 <b class="ui">儲存貯體</b> 中填入儲存貯體名稱。</li>
+<li>在儲存貯體清單中無法上傳、建立資料夾、重新命名或刪除。</li>
+<li>資料夾無法重新命名，超過 5GB 的檔案也不行。</li>
+<li><b class="ui">複製路徑</b> 會以 <code>s3://my-bucket/file.txt</code> 的形式複製。</li>
+<li>在檔案上按右鍵，選擇 <b class="ui">複製分享連結…</b>，可建立有效期間為 <b class="ui">1 小時</b>、<b class="ui">1 天</b> 或 <b class="ui">7 天</b> 的連結。</li>
+</ul>
+<p><strong>任何拿到分享連結的人都能下載該檔案。</strong> 連結一旦建立就無法收回。用暫時憑證建立的連結，會在憑證到期時失效。</p>
+<h2 id="rdp">遠端桌面</h2>
+<p>用來連線到 Windows 電腦。請在該電腦的 設定 → 系統 → 遠端桌面 中開啟遠端桌面。Windows 家用版無法接受遠端桌面連線，但可以用它連到其他電腦。</p>
+<h3 id="rdp-display">畫面開啟的位置</h3>
+<p>按一下工作階段旁的 ▾，或在工作階段上按右鍵。</p>
+<ul>
+<li><b class="ui">在索引標籤中</b>：顯示在 Naru 視窗內。遠端解析度會隨索引標籤大小調整。</li>
+<li><b class="ui">全螢幕</b>：填滿您選擇的螢幕。</li>
+<li><b class="ui">所有螢幕</b>：延伸到所有螢幕。</li>
+</ul>
+<p>Naru 會記住您的選擇，下次照樣使用。連線期間可以切換；切換到 <b class="ui">所有螢幕</b> 或從它切換回來時會重新連線。</p>
+<h3 id="bar">全螢幕時的工具列</h3>
+<p>全螢幕時，上方會保留一個顯示連線名稱的小工具列。將滑鼠移到上面即可看到其他項目：</p>
+<ul>
+<li>返回索引標籤的按鈕</li>
+<li>圖釘。取消釘選後，工具列會隱藏，直到您把滑鼠移到螢幕頂端</li>
+<li><b class="ui">工具列位置</b>：左、中或右</li>
+<li><b class="ui">螢幕控制</b></li>
+<li>其他開啟中的索引標籤，不必離開全螢幕就能切換</li>
+</ul>
+<p>將滑鼠移到清單圖示上會開啟其他索引標籤，移到滑桿圖示上會開啟設定。在工具列上選擇的工作階段，會照您先前使用它的方式顯示。</p>
+<p>工作階段處於全螢幕時，其索引標籤上會顯示螢幕標記。按一下該索引標籤即可前往全螢幕。</p>
+<h3 id="clipboard">剪貼簿與螢幕擷取</h3>
+<p>在一端複製，在另一端貼上。這台電腦與遠端電腦之間可以傳遞文字、圖片和檔案。遠端電腦上的公司原則可能會封鎖此功能。</p>
+<p>在索引標籤中，按 <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> 會擷取這台電腦的畫面。</p>
+<p><b class="ui">螢幕控制</b> 中的鍵盤會把這台電腦先接收的按鍵傳送到遠端電腦。開啟按鍵上的指示燈後，即使在實體鍵盤上按下，也一律傳送到遠端電腦。全螢幕時指示燈預設全部開啟，將滑鼠移到工具列的鍵盤圖示上即可看到。</p>
+<p>這些按鍵是 Win、PrtSc、Alt+Tab、Alt+Esc、Ctrl+Esc 和 Ctrl+Shift+Esc。在實體鍵盤上按住 Shift、Ctrl 或 Alt 再點選按鍵，會一起傳送。<b class="ui">安全性畫面</b> 傳送 Ctrl+Alt+Del，<b class="ui">鎖定</b> 鎖定遠端電腦。</p>
+<h3 id="rdp-more">更多設定</h3>
+<p>工作階段視窗的 <b class="ui">進階</b> 中有音效、色彩深度、分享這台電腦的磁碟機，以及閘道位址。</p>
+<h2 id="vnc">VNC</h2>
+<p><a class="shot" href="img/zh-Hant/vnc.png"><img src="img/zh-Hant/vnc.png" alt="VNC 畫面，左側面板中有螢幕控制" loading="lazy" /></a></p>
+<p>用於執行 VNC 伺服器的 Mac、Linux 及其他電腦。</p>
+<p><strong>連線到 Mac</strong>：在 Mac 的 系統設定 → 一般 → 共享 中開啟螢幕共享。在 Naru 中輸入該 Mac 的使用者名稱和密碼。</p>
+<p>左側面板上方的 <b class="ui">螢幕控制</b> 包含：</p>
+<ul>
+<li><b class="ui">顯示器</b>：顯示單一螢幕或全部螢幕</li>
+<li><b class="ui">調整為視窗大小</b></li>
+<li><b class="ui">取得剪貼簿</b> 和 <b class="ui">傳送剪貼簿</b></li>
+<li><b class="ui">僅供檢視</b>：只觀看，不傳送按鍵和滑鼠輸入</li>
+<li>Ctrl+Alt+Del</li>
+</ul>
+<p>VNC 本身不加密。如果網路不受信任，請在工作階段中設定 <b class="ui">經由 SSH</b>，經由您的某個 SSH 工作階段連線。全螢幕的用法與<a href="#rdp-display">遠端桌面</a>相同。</p>
+<h2 id="others">Telnet、序列埠和本機 Shell</h2>
+<ul>
+<li><strong>Telnet</strong>：用於舊型設備。不加密。</li>
+<li><strong>序列埠</strong>：選擇連接埠和速率。在 <b class="ui">線路</b> 區段依裝置需求設定 <b class="ui">同位檢查</b>、<b class="ui">流量控制</b> 等項目。在索引標籤上按右鍵即可使用 <b class="ui">傳送 Break</b>。</li>
+<li><strong>本機 Shell</strong>：PowerShell、命令提示字元和 WSL 可從起始畫面或 ☰ 功能表開啟。<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> 開啟第一個。</li>
+</ul>
+<h2 id="split">索引標籤與分割畫面</h2>
+<p><a class="shot" href="img/zh-Hant/split.png"><img src="img/zh-Hant/split.png" alt="分割成四個窗格的索引標籤" loading="lazy" /></a></p>
+<ul>
+<li>用 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>（向右）或 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd>（向下）分割目前的窗格，也可以在 ☰ 功能表的 <b class="ui">分割畫面</b> 中選擇最多九格的排列。</li>
+<li>把索引標籤拖曳到窗格上，即可放入該處。把窗格拖曳到索引標籤列，就會變回索引標籤。</li>
+<li>用 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>方向鍵</kbd> 在窗格間移動。拖曳邊界可調整大小。</li>
+<li>在索引標籤上按右鍵，選擇 <b class="ui">移至新視窗</b>，即可移到另一個視窗。連線不會中斷。</li>
+<li><kbd>F11</kbd> 讓 Naru 視窗覆蓋整個螢幕。</li>
+</ul>
+<h3 id="layouts">儲存版面配置</h3>
+<p>如果您常並排開啟同樣幾台伺服器，請在分割後的索引標籤上按右鍵，選擇 <b class="ui">儲存版面配置</b>。版面配置會出現在工作階段清單中，按兩下即可同時連線所有窗格。請先將每個連線儲存為工作階段。可用清單上方的 <b class="ui">全部</b>、<b class="ui">工作階段</b> 和 <b class="ui">版面配置</b> 篩選。</p>
+<h2 id="ai">AI</h2>
+<p>Naru 使用您在這台電腦上安裝並登入的 Claude Code 或 Codex。此功能一開始是關閉的。開啟 ☰ → <b class="ui">AI 設定…</b>，選擇 <b class="ui">助手</b>，然後按一下 <b class="ui">儲存</b>。您也可以在那裡選擇程式、模型和推理強度。</p>
+<h3 id="ai-ask">從終端機提問</h3>
+<p>在終端機中按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>，輸入您的問題。先選取輸出內容，即可一併傳送。</p>
+<ul>
+<li>傳送的內容：您的問題、環境（這台電腦的 Shell，或伺服器的作業系統和登入 Shell）以及選取的輸出。Claude Code 會另外附上已登入帳戶的電子郵件和工作資料夾路徑（其中包含您的 Windows 使用者名稱）。</li>
+<li>Naru 不會附上已儲存的密碼或伺服器位址。它會隱藏輸出中看似密碼或金鑰的內容，但無法全部抓出。<strong>傳送前請檢查顯示的文字。</strong></li>
+<li>只有當您按一下 <b class="ui">插入到輸入列</b> 時，回答中的命令才會插入到輸入列。它絕不會自行執行。</li>
+</ul>
+<h3 id="ai-work">讓 AI 在您的伺服器上作業</h3>
+<p>您的 AI CLI 可以在您於 Naru 中連線的伺服器上執行命令。</p>
+<ol>
+<li>在 <b class="ui">AI 設定…</b> 中開啟 <b class="ui">伺服器作業</b>。</li>
+<li>在同一個視窗中，為 Claude Code 或 Codex 按一下 <b class="ui">連線</b>。</li>
+<li>按一下 <b class="ui">儲存</b>。</li>
+<li>在 Naru 中開啟 SSH 終端機，在狀態列中為該索引標籤選擇模式。</li>
+<li>請您的 AI CLI 執行伺服器作業。</li>
+</ol>
+<p>模式依索引標籤分別選擇，重新啟動應用程式後不會保留。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>模式</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">關閉</b></td>
+<td>不交給 AI 任何作業（預設）</td>
+</tr>
+<tr>
+<td><b class="ui">每次詢問</b></td>
+<td>每個命令都詢問</td>
+</tr>
+<tr>
+<td><b class="ui">僅查詢自動執行</b></td>
+<td>只做查詢的命令直接執行，其餘則詢問</td>
+</tr>
+<tr>
+<td><b class="ui">僅危險時詢問</b></td>
+<td>只在命令看起來有風險時詢問，例如刪除、寫入檔案、<code>sudo</code>、任何可能牽涉機密資訊的操作，或在讀取另一台伺服器的輸出之後執行的命令</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>如果伺服器是 Windows 或作業系統不明，自動模式也一律詢問。判斷只依據命令文字，因此可能有遺漏。</li>
+<li>需要詢問時，命令會顯示在終端機下方。按一下 <b class="ui">執行一次</b> 或 <b class="ui">拒絕</b>。在 <b class="ui">核准位置</b> 中也可以改選 <b class="ui">右側面板</b>。</li>
+<li>命令輸出在傳給 AI 之前，會隱藏看似機密的內容，過長的部分會截掉。</li>
+<li>您的 AI CLI 也可能自行詢問。使用 Codex 時，如果 60 秒內沒有回應，要求可能會失敗。</li>
+<li>從狀態列的模式功能表開啟 <b class="ui">記錄</b>，可在 <b class="ui">AI 設定…</b> 中清除。紀錄只保留遮蔽後的命令和結果，不保留輸出。</li>
+</ul>
+<h2 id="accounts">帳戶和密碼</h2>
+<p><a class="shot" href="img/zh-Hant/accounts.png"><img src="img/zh-Hant/accounts.png" alt="帳戶視窗" loading="lazy" /></a></p>
+<p>帳戶是可供多個工作階段共用的使用者名稱和密碼。請開啟 ☰ → <b class="ui">帳戶和密碼…</b>。</p>
+<ul>
+<li>登入並儲存密碼時，Naru 會建立帳戶。使用者名稱和密碼相同的工作階段共用一個帳戶。</li>
+<li>如果密碼已變更，請在系統詢問時輸入新密碼，並維持 <b class="ui">儲存</b> 開啟。登入成功後，已儲存的密碼會隨之更新。</li>
+<li>視窗中會顯示每個帳戶由哪些工作階段使用。在此變更帳戶，會套用到這些工作階段。</li>
+</ul>
+<h3 id="master">主密碼</h3>
+<p>密碼會加密儲存在這台電腦上，金鑰則保存在您的 Windows 帳戶中。如果想在另一台電腦上，或重新安裝 Windows 之後開啟密碼保存庫，請設定 <b class="ui">主密碼</b>。</p>
+<p>如果密碼保存庫已鎖定而您忘記主密碼，將無法復原，只能建立新的保存庫。</p>
+<h2 id="pcs">在多台電腦上使用</h2>
+<h3 id="sync">電腦同步</h3>
+<p><a class="shot" href="img/zh-Hant/sync.png"><img src="img/zh-Hant/sync.png" alt="顯示配對號碼的電腦同步視窗" loading="lazy" /></a></p>
+<p>同一網路中的兩台電腦可以共用工作階段、群組、帳戶及其密碼、版面配置和儲存的命令。兩台電腦直接相連，通訊經過加密，不會經由任何伺服器。同步功能在您開啟之前是關閉的。</p>
+<ol>
+<li>在兩台電腦上開啟 ☰ → <b class="ui">電腦同步…</b>，並開啟 <b class="ui">同步</b>。</li>
+<li>如果 Windows 防火牆詢問，請允許在目前使用的網路類型上存取。</li>
+<li>在兩台電腦上按一下 <b class="ui">新增電腦</b>，然後在其中一台上按一下另一台電腦旁的 <b class="ui">連線</b>。</li>
+<li>兩台電腦都會顯示一組號碼。如果號碼相同，請在兩台上都按一下 <b class="ui">相同</b>。</li>
+</ol>
+<p>之後的變更會立即出現在另一台電腦上。其中一台電腦關機期間所做的變更，會在下次兩台電腦都執行 Naru 時同步。每個工作階段和帳戶以最後一次變更為準，刪除動作也會一併傳過去。</p>
+<ul>
+<li>如果另一台電腦沒有列出，請在 <b class="ui">依位址尋找</b> 中輸入它的 IP 位址。</li>
+<li>若要停止同步，請在<strong>兩台</strong>電腦上都按一下 <b class="ui">中斷連接</b>。已接收的設定會保留。</li>
+<li>金鑰檔案、信任的主機金鑰，以及語言等視窗設定不會同步。</li>
+<li>請讓兩台電腦的時鐘保持正確，因為系統依時間判斷哪一項變更較新。</li>
+<li>執行 0.5.0 的電腦不會顯示 S3 工作階段和儲存的命令，但它們並沒有遺失。請更新兩台電腦。</li>
+</ul>
+<h3 id="export">匯出與匯入</h3>
+<p>☰ → <b class="ui">匯出工作階段…</b> 將工作階段儲存到檔案，在另一台電腦上以 <b class="ui">匯入工作階段…</b> 讀取。開啟 <b class="ui">包含密碼</b> 可一併匯出密碼，此時檔案會以您設定的複雜密碼加密。私密金鑰檔案、版面配置、儲存的命令和 S3 代理帳戶不包含在內。</p>
+<h2 id="settings">設定與更新</h2>
+<ul>
+<li><strong>語言</strong>：☰ → <b class="ui">語言</b>。<b class="ui">系統</b> 表示跟隨 Windows。</li>
+<li><strong>面板</strong>：按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> 隱藏或顯示。<b class="ui">面板位置</b> 可將它移到左側或右側。</li>
+<li><strong>更新</strong>：Naru 每天檢查一次，有新版本時會在標題列顯示按鈕。在您按下之前不會下載任何內容。若要立即檢查，請選擇 ☰ → <b class="ui">檢查更新</b>。</li>
+</ul>
+<h2 id="shortcuts">鍵盤快速鍵</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>按鍵</th>
+<th>動作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td>
+<td><b class="ui">快速開啟</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td>
+<td><b class="ui">新增索引標籤</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></td>
+<td><b class="ui">新增工作階段</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></td>
+<td><b class="ui">本機 Shell</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td>
+<td><b class="ui">關閉索引標籤</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Tab</kbd>、<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd></td>
+<td>下一個或上一個索引標籤</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>1</kbd> … <kbd>Ctrl</kbd>+<kbd>9</kbd></td>
+<td>前往該編號的索引標籤</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>、<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd></td>
+<td><b class="ui">向右分割</b>、<b class="ui">向下分割</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>方向鍵</kbd></td>
+<td>移到另一個窗格</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd></td>
+<td>隱藏或顯示面板</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td>
+<td><b class="ui">切換面板內容</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd></td>
+<td>☰ 功能表</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td>
+<td>目前索引標籤的功能表</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td>
+<td><b class="ui">在終端機中尋找</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd></td>
+<td><b class="ui">詢問 AI</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd></td>
+<td><b class="ui">同步輸入</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>、<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td>
+<td>在終端機中複製與貼上</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>=</kbd>、<kbd>Ctrl</kbd>+<kbd>-</kbd>、<kbd>Ctrl</kbd>+<kbd>0</kbd></td>
+<td>放大、縮小、重設文字</td>
+</tr>
+<tr>
+<td><kbd>F11</kbd></td>
+<td>覆蓋整個螢幕</td>
+</tr>
+</tbody>
+</table></div>
+<p>當遠端畫面接收鍵盤輸入時，按鍵會傳到遠端電腦。若要使用 Naru 的快速鍵，請在畫面以外的地方按一下。</p>
+<h2 id="trouble">疑難排解</h2>
+<p><strong>連線失敗或逾時。</strong> 請檢查位址和連接埠，並確認伺服器已開機且可從目前的網路連到。也可能是 VPN 或防火牆擋住了連線。</p>
+<p><strong>沒有使用我的 SSH 金鑰。</strong> 如果工作階段中未指定金鑰檔案，Naru 最多使用 <code>.ssh</code> 中的三把金鑰。若您的金鑰是其他名稱，請在工作階段的 <b class="ui">驗證</b> 中選擇它。</p>
+<p><strong>遠端桌面無法連線。</strong> 請確認遠端桌面已開啟，且電腦沒有進入睡眠。如果該電腦使用 Microsoft 帳戶登入，使用者名稱請填完整的電子郵件地址。</p>
+<p><strong>遠端桌面中無法複製和貼上。</strong> 請確認工作階段的 <b class="ui">進階</b> 中已開啟 <b class="ui">剪貼簿</b>。如果 Windows 內建的遠端桌面應用程式也無法複製，表示是遠端電腦的原則封鎖了它。</p>
+<p><strong>Mac 畫面很慢。</strong> 開啟 <b class="ui">調整為視窗大小</b>，讓 Mac 傳送較小的畫面，並盡量使用有線網路。</p>
+<p><strong>電腦同步找不到另一台電腦。</strong> 兩台電腦必須在同一網路中，且都已開啟 <b class="ui">同步</b>。可以使用 <b class="ui">依位址尋找</b>。如果您關閉了防火牆提示，請在 Windows 安全性 → 防火牆與網路保護 → 允許應用程式通過防火牆 中允許 Naru。</p>
+<p><strong>檔案名稱顯示亂碼。</strong> 請在工作階段中改用其他 <b class="ui">編碼</b> 試試。</p>
+<h2 id="data">資料與解除安裝</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%APPDATA%\naru\sessions.json</code></td>
+<td>工作階段、群組、版面配置、儲存的命令和帳戶名稱。不含密碼</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\secrets.naru</code></td>
+<td>加密後的密碼</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\ui.json</code></td>
+<td>語言、視窗位置、最近的連線</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\edit</code></td>
+<td>正在編輯的伺服器檔案副本。尚未上傳的會保留</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\ai-log.jsonl</code></td>
+<td>AI 伺服器作業紀錄。不含輸出</td>
+</tr>
+<tr>
+<td><code>%USERPROFILE%\.ssh\known_hosts</code></td>
+<td>信任的 SSH 主機金鑰，與 OpenSSH 共用</td>
+</tr>
+</tbody>
+</table></div>
+<p>在 Windows 設定中解除安裝 Naru 後，這些檔案仍會保留。若要全部清除，請一併刪除 <code>%APPDATA%\naru</code> 資料夾。請勿刪除 <code>.ssh</code>，因為其他程式也會使用它。</p>
+</main>
+</div>
+<script>
+  // The section stays the same when the language changes.
+  document.getElementById("lang").addEventListener("change", (e) => {
+    try { localStorage.setItem("naru-manual-lang", e.target.value); } catch {}
+    location.href = e.target.value + ".html" + location.hash;
+  });
+  if (matchMedia("(max-width: 899px)").matches) document.querySelector(".toc").open = false;
+</script>
+</body>
+</html>

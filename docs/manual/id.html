@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Panduan Naru</title>
+<meta name="description" content="Naru adalah aplikasi akses jarak jauh untuk Windows. SSH, transfer file, S3, Desktop Jarak Jauh, VNC, Telnet, serial, dan shell lokal terbuka sebagai tab dalam satu jendela." />
+<link rel="icon" type="image/png" href="../assets/naru-icon.png" />
+<link rel="stylesheet" href="manual.css" />
+<link rel="alternate" hreflang="en" href="https://onmcore.github.io/naru-releases/manual/en.html" />
+<link rel="alternate" hreflang="ko" href="https://onmcore.github.io/naru-releases/manual/ko.html" />
+<link rel="alternate" hreflang="ja" href="https://onmcore.github.io/naru-releases/manual/ja.html" />
+<link rel="alternate" hreflang="zh-Hans" href="https://onmcore.github.io/naru-releases/manual/zh-Hans.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://onmcore.github.io/naru-releases/manual/zh-Hant.html" />
+<link rel="alternate" hreflang="de" href="https://onmcore.github.io/naru-releases/manual/de.html" />
+<link rel="alternate" hreflang="fr" href="https://onmcore.github.io/naru-releases/manual/fr.html" />
+<link rel="alternate" hreflang="es" href="https://onmcore.github.io/naru-releases/manual/es.html" />
+<link rel="alternate" hreflang="it" href="https://onmcore.github.io/naru-releases/manual/it.html" />
+<link rel="alternate" hreflang="pt-BR" href="https://onmcore.github.io/naru-releases/manual/pt-BR.html" />
+<link rel="alternate" hreflang="nl" href="https://onmcore.github.io/naru-releases/manual/nl.html" />
+<link rel="alternate" hreflang="pl" href="https://onmcore.github.io/naru-releases/manual/pl.html" />
+<link rel="alternate" hreflang="cs" href="https://onmcore.github.io/naru-releases/manual/cs.html" />
+<link rel="alternate" hreflang="ru" href="https://onmcore.github.io/naru-releases/manual/ru.html" />
+<link rel="alternate" hreflang="uk" href="https://onmcore.github.io/naru-releases/manual/uk.html" />
+<link rel="alternate" hreflang="tr" href="https://onmcore.github.io/naru-releases/manual/tr.html" />
+<link rel="alternate" hreflang="vi" href="https://onmcore.github.io/naru-releases/manual/vi.html" />
+<link rel="alternate" hreflang="id" href="https://onmcore.github.io/naru-releases/manual/id.html" />
+</head>
+<body>
+<header>
+  <a class="brand" href="#"><img src="../assets/naru-icon.png" alt="" />Naru</a>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt-BR">Português (Brasil)</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="tr">Türkçe</option><option value="vi">Tiếng Việt</option><option value="id" selected>Bahasa Indonesia</option></select>
+  <a class="download" href="https://github.com/onmcore/naru-releases/releases/latest">Unduh</a>
+</header>
+<div class="page">
+<details class="toc" open><summary>Daftar isi</summary><nav aria-label="Daftar isi"><ol><li><a href="#install">Memasang dan memulai</a></li><li><a href="#window">Jendela</a></li><li><a href="#sessions">Sesi</a></li><li><a href="#ssh">SSH</a></li><li><a href="#terminal">Terminal</a></li><li><a href="#server">tmux dan kontainer di server</a></li><li><a href="#files">File</a></li><li><a href="#rdp">Desktop Jarak Jauh</a></li><li><a href="#vnc">VNC</a></li><li><a href="#others">Telnet, serial, dan shell lokal</a></li><li><a href="#split">Tab dan tampilan terbagi</a></li><li><a href="#ai">AI</a></li><li><a href="#accounts">Akun dan kata sandi</a></li><li><a href="#pcs">Memakai beberapa PC</a></li><li><a href="#settings">Pengaturan dan pembaruan</a></li><li><a href="#shortcuts">Pintasan keyboard</a></li><li><a href="#trouble">Pemecahan masalah</a></li><li><a href="#data">Data dan penghapusan</a></li></ol></nav></details>
+<main>
+<h1>Panduan Naru</h1>
+<p>Naru adalah aplikasi akses jarak jauh untuk Windows. SSH, transfer file, S3, Desktop Jarak Jauh, VNC, Telnet, serial, dan shell lokal terbuka sebagai tab dalam satu jendela.</p>
+<h2 id="install">Memasang dan memulai</h2>
+<p>Anda memerlukan Windows 10 64-bit atau yang lebih baru. Unduh penginstal <code>naru_…_x64-setup.exe</code> dari <a href="https://github.com/onmcore/naru-releases/releases/latest">halaman Releases</a>. Anda dapat memasangnya untuk semua pengguna PC atau hanya untuk Anda.</p>
+<p>Windows mungkin menyatakan telah melindungi PC Anda, karena file ini tidak memiliki sertifikat penandatanganan kode Windows. Jika Anda mengunduh file dari halaman Rilis di atas, pilih <strong>Info selengkapnya</strong>, lalu <strong>Tetap jalankan</strong>.</p>
+<h3 id="first">Koneksi pertama Anda</h3>
+<ol>
+<li>Di <b class="ui">Sambung cepat</b>, pilih jenis koneksi lalu ketik alamat, misalnya <code>user@example.com</code>. Tambahkan port jika bukan port bawaan: <code>user@example.com:2222</code>.</li>
+<li>Klik <b class="ui">Sambung</b>.</li>
+<li>Saat pertama kali tersambung ke server SSH, Naru menampilkan sidik jari kunci. Cocokkan dengan sidik jari dari administrator server, lalu klik <b class="ui">Percayai dan simpan</b>.</li>
+<li>Masukkan kata sandi. Aktifkan <b class="ui">Simpan</b> untuk menyimpannya secara terenkripsi.</li>
+</ol>
+<p>Agar koneksi tetap ada di daftar, klik kanan tabnya lalu pilih <b class="ui">Simpan sebagai sesi</b>.</p>
+<h2 id="window">Jendela</h2>
+<p><a class="shot" href="img/id/home.png"><img src="img/id/home.png" alt="Jendela Naru dengan sesi tersimpan di kiri dan layar awal di kanan" loading="lazy" /></a></p>
+<ul>
+<li><strong>Panel kiri</strong>: di bagian bawah, beralihlah antara <b class="ui">Sesi</b>, <b class="ui">File</b>, <b class="ui">Perintah</b>, dan <b class="ui">Server</b>. <b class="ui">File</b> muncul selama tab yang mendukung file tersambung, dan <b class="ui">Server</b> muncul di terminal SSH. Untuk layar jarak jauh, <b class="ui">Kontrol layar</b> muncul di bagian atas.</li>
+<li><strong>Tab</strong>: setiap tab adalah satu koneksi, atau beberapa jika Anda membaginya. <code>+</code> membuka tab baru.</li>
+<li><strong>Menu ☰</strong>: semua yang tidak tampil di layar, seperti impor, akun, sinkronisasi, pengaturan AI, dan bahasa.</li>
+<li><strong>Bilah status</strong>: alamat, transfer, dan pesan seperti <b class="ui">Urungkan</b> setelah penghapusan. Di server OpenSSH atau dropbear, bilah ini juga menampilkan sistem operasi server.</li>
+</ul>
+<p>Titik pada ikon sesi menunjukkan statusnya: hijau berarti tersambung dan merah berarti terputus. Titik di sebelah kanan nama adalah warna yang Anda pilih untuk sesi itu.</p>
+<p><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> membuka <b class="ui">Buka cepat</b>. Ketik sebagian nama untuk melompat ke sesi, tab, atau perintah, atau ketik <code>user@host</code> untuk menyambung.</p>
+<h2 id="sessions">Sesi</h2>
+<p>Sesi adalah koneksi yang disimpan. Klik dua kali untuk menyambung.</p>
+<p><a class="shot" href="img/id/session.png"><img src="img/id/session.png" alt="Jendela sesi" loading="lazy" /></a></p>
+<ul>
+<li><strong>Membuat</strong>: klik <code>+</code> di panel, atau tekan <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>. Pilih jenisnya di bagian atas, isi host, lalu klik <b class="ui">Simpan</b> atau <b class="ui">Simpan dan sambung</b>.</li>
+<li><strong>Mengedit, menggandakan, menghapus</strong>: klik kanan sesi. Penghapusan dapat dibatalkan dengan <b class="ui">Urungkan</b> di bilah status.</li>
+<li><strong>Mengelompokkan</strong>: klik tombol folder di panel untuk membuat grup, lalu seret sesi ke dalamnya. Menghapus grup tidak menghapus sesinya.</li>
+<li><strong>Mengurutkan</strong>: seret sesi dan grup ke posisi yang Anda inginkan.</li>
+<li><strong>Warna dan catatan</strong>: atur di jendela sesi untuk membedakan server.</li>
+</ul>
+<h3 id="ssh-config">Impor dari aplikasi lain</h3>
+<p>Buka ☰ → <b class="ui">Impor sesi…</b> lalu pilih PuTTY, MobaXterm, Xshell, atau SSH config. Naru mencarinya di PC ini; jika tidak menemukan apa pun, pilih file atau foldernya. Pilih yang ingin diimpor, lalu simpan. File aslinya tidak diubah.</p>
+<p>Dari PuTTY, MobaXterm, dan Xshell, kata sandi dan frasa sandi kunci tidak dibaca, dan terowongan serta perintah setelah login tidak ikut dipindahkan. Sesi yang memakai proxy atau host lompat akan tersambung secara langsung, jadi sesi itu tidak langsung terpilih.</p>
+<h2 id="ssh">SSH</h2>
+<p>Satu koneksi SSH dipakai untuk terminal sekaligus file, jadi Anda cukup login sekali.</p>
+<h3 id="ssh-auth">Cara Naru login</h3>
+<p>Dengan <b class="ui">Otomatis</b>, Naru mencoba hal berikut secara berurutan:</p>
+<ol>
+<li>File kunci yang diatur di sesi</li>
+<li>Kunci di agen SSH (agen OpenSSH Windows atau Pageant)</li>
+<li>Kunci di folder <code>.ssh</code> Anda: <code>IdentityFile</code> yang ditentukan <code>.ssh\config</code> untuk host ini, atau <code>id_rsa</code>, <code>id_ecdsa</code>, dan <code>id_ed25519</code></li>
+<li>Kata sandi</li>
+</ol>
+<p>Jadi, jika kunci Anda ada di <code>.ssh</code>, tidak ada yang perlu diatur. Untuk memakai kunci tertentu, buka sesi, masuk ke <b class="ui">Autentikasi</b>, lalu pilih <b class="ui">File kunci</b>. Jika server meminta kode sekali pakai, Naru akan menanyakannya kepada Anda. Kode tidak pernah disimpan.</p>
+<p>Sebagian server menolak login setelah terlalu banyak kunci dicoba. Pilih file kunci di sesi, atau nonaktifkan <b class="ui">Coba juga kunci agen SSH</b>.</p>
+<h3 id="host-key">Saat kunci host berubah</h3>
+<p>Naru memblokir koneksi jika kunci server berbeda dari yang tersimpan. Server mungkin telah dipasang ulang, atau ada pihak yang menyadap koneksi. Tanyakan dulu kepada administrator. Jika perubahannya memang benar, hapus baris lama untuk server itu dari <code>.ssh\known_hosts</code>, lalu sambung lagi.</p>
+<h3 id="jump">Host lompat</h3>
+<p>Untuk menjangkau server melalui server lain, buka sesi, masuk ke <b class="ui">Host lompat</b>, lalu tambahkan sesi tersimpan atau alamat. Anda dapat merangkai beberapa host. Naru memeriksa kunci host dan login di setiap tahap.</p>
+<h3 id="tunnels">Terowongan</h3>
+<p>Tambahkan terowongan di sesi, di bagian <b class="ui">Terowongan</b>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Jenis</th>
+<th>Fungsinya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Lokal</b></td>
+<td>Membuka port di PC ini yang menuju alamat yang dapat dijangkau server</td>
+</tr>
+<tr>
+<td><b class="ui">Jarak jauh</b></td>
+<td>Membuka port di server yang menuju alamat yang dapat dijangkau PC ini</td>
+</tr>
+<tr>
+<td><b class="ui">Dinamis (SOCKS)</b></td>
+<td>Proxy SOCKS5 di PC ini yang keluar melalui server</td>
+</tr>
+</tbody>
+</table></div>
+<p>Aktifkan <b class="ui">Mulai saat tersambung</b> agar terowongan terbuka otomatis. Selagi tersambung, hidupkan dan matikan terowongan dari bilah status. Terowongan ditutup bersama koneksinya.</p>
+<h2 id="terminal">Terminal</h2>
+<ul>
+<li><strong>Salin</strong>: pilih dengan mouse lalu tekan <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>. Klik dua kali memilih satu kata, klik tiga kali memilih satu baris.</li>
+<li><strong>Tempel</strong>: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> atau klik kanan. Jika teksnya terdiri dari beberapa baris, Naru menampilkannya dan bertanya dulu.</li>
+<li><strong>Cari</strong>: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>.</li>
+<li><strong>Membuka tautan</strong>: <kbd>Ctrl</kbd> + klik alamat web.</li>
+<li><strong>Ukuran teks</strong>: <kbd>Ctrl</kbd>+<kbd>=</kbd>, <kbd>Ctrl</kbd>+<kbd>-</kbd>, dan <kbd>Ctrl</kbd>+<kbd>0</kbd> untuk mengatur ulang.</li>
+<li><strong>Di program yang memakai mouse</strong> (vim, tmux, dan lainnya): tahan <kbd>Shift</kbd> untuk memilih teks.</li>
+</ul>
+<p>Di jendela sesi, bagian <b class="ui">Terminal</b> berisi ukuran font, skema warna, riwayat gulir, perintah yang dijalankan setelah login, dan lainnya. Untuk server yang memakai pengodean Korea lama, atur <b class="ui">Pengodean</b> ke EUC-KR.</p>
+<p>Jika koneksi terputus, klik <b class="ui">Sambung ulang</b> atau klik kanan tab lalu pilih opsi tersebut. Isi layar tetap ada.</p>
+<h3 id="reconnect">Sambung ulang otomatis</h3>
+<p>Terminal SSH yang kehilangan jaringan akan menyambung ulang sendiri, hingga 8 kali. Baris di bawah terminal menunjukkan sisa waktunya, dan <b class="ui">Hentikan</b> mengakhiri percobaan. Naru tidak menyambung ulang sesi yang Anda akhiri dengan logout atau <code>exit</code>, maupun koneksi yang ditutup server. Naru juga berhenti jika harus menanyakan sesuatu kepada Anda, misalnya kata sandi. Untuk mematikannya, pilih ☰ → <b class="ui">Sambung ulang otomatis</b>. Desktop Jarak Jauh juga mengikuti pengaturan ini.</p>
+<h3 id="commands">Perintah tersimpan</h3>
+<p>Simpan perintah yang sering Anda pakai, lalu klik salah satunya di <b class="ui">Perintah</b> pada panel samping untuk menjalankannya di panel saat ini. <b class="ui">Buka cepat</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) juga dapat menemukannya.</p>
+<ul>
+<li>Buat dengan <b class="ui">Perintah baru</b> lalu masukkan ke sebuah grup. Perintah bisa terdiri dari beberapa baris.</li>
+<li>Klik kanan perintah untuk <b class="ui">Jalankan</b>, <b class="ui">Sisipkan saja</b>, <b class="ui">Edit</b>, dan <b class="ui">Hapus</b>. <b class="ui">Sisipkan saja</b> menaruhnya di baris perintah tanpa menekan Enter.</li>
+<li>Tulis sesuatu seperti <code>[[port=8080]]</code> di dalam perintah, dan Naru akan menanyakan nilainya sebelum menjalankan sambil menampilkan perintah yang sudah terisi. Bagian setelah <code>=</code> adalah nilai bawaan.</li>
+<li>Perintah disimpan tanpa enkripsi. Jangan menaruh kata sandi di dalamnya.</li>
+</ul>
+<h3 id="broadcast">Input serentak</h3>
+<p>Bagi sebuah tab, lalu tekan <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> atau pilih ☰ → <b class="ui">Input serentak</b> untuk mengetik ke semua panel terminal yang tersambung sekaligus. Sakelar di setiap panel menentukan apakah panel itu menerima ketikan Anda, dan <b class="ui">Matikan</b> di bilah atas mengakhirinya. Perintah tersimpan juga dikirim ke setiap panel penerima.</p>
+<h2 id="server">tmux dan kontainer di server</h2>
+<p>Di terminal SSH, buka <b class="ui">Server</b> di panel samping untuk melihat sesi tmux serta kontainer Docker atau Podman di server.</p>
+<ul>
+<li>Klik sesi tmux untuk masuk ke sesi itu di tab baru. Klik kontainer yang sedang berjalan untuk membuka shell di tab baru.</li>
+<li>Klik kanan kontainer untuk <b class="ui">Lihat log</b>, <b class="ui">Mulai</b>, <b class="ui">Hentikan</b>, <b class="ui">Mulai ulang</b>, dan lainnya.</li>
+<li>Buat sesi tmux dengan <b class="ui">Sesi baru</b>. Tekan <kbd>F5</kbd> untuk membaca ulang daftarnya.</li>
+<li>Jika Anda tidak punya izin untuk Docker, klik <b class="ui">Lihat dengan sudo</b>. Akun Anda harus dapat memakai sudo tanpa kata sandi.</li>
+</ul>
+<p>Di server Windows, Anda hanya melihat kontainer Docker. Tab yang dibuka dengan cara ini tidak memiliki panel file dan tidak bisa dipakai untuk kerja server oleh AI.</p>
+<h2 id="files">File</h2>
+<p><a class="shot" href="img/id/ssh.png"><img src="img/id/ssh.png" alt="Terminal dengan panel file terbuka" loading="lazy" /></a></p>
+<p>Untuk sesi SSH, buka <b class="ui">File</b> di panel kiri (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>). Sesi SFTP, FTP, dan S3 menampilkan file di seluruh tab.</p>
+<ul>
+<li><strong>Unggah</strong>: seret file atau folder dari File Explorer ke daftar, atau gunakan <b class="ui">Unggah</b>.</li>
+<li><strong>Unduh</strong>: pilih item lalu klik <b class="ui">Unduh</b>.</li>
+<li><strong>Ganti nama dan hapus</strong>: <kbd>F2</kbd> dan <kbd>Del</kbd>. Menghapus folder berarti menghapus semua isinya. Naru menghitung dulu itemnya, bertanya kepada Anda, lalu hanya menghapus yang sudah dihitung. Naru tidak mengikuti tautan, dan tidak menghapus folder yang tidak dapat dibacanya secara lengkap. File yang dihapus di server tidak dapat dipulihkan.</li>
+<li><strong>Menyalin jalur</strong>: klik kanan item lalu pilih <b class="ui">Salin jalur</b>.</li>
+<li><strong>File tersembunyi</strong>: <b class="ui">Tampilkan file tersembunyi</b>.</li>
+<li><strong>Ikuti folder terminal</strong>: saat Anda menjalankan <code>cd</code> di terminal SSH, panel file pindah ke folder itu. Matikan dengan <b class="ui">Ikuti folder terminal</b> di deretan tombol. Fitur ini tidak mengikuti di tempat seperti tmux, <code>sudo -i</code>, atau ssh bertingkat.</li>
+</ul>
+<p>Jika file sudah ada, Naru menanyakan apakah akan dilewati, diganti namanya, atau ditimpa. Transfer yang terhenti tidak merusak file yang sudah ada di sana. Klik ringkasan transfer di bilah status untuk melihat kemajuan, membatalkan, atau mencoba lagi.</p>
+<h3 id="edit">Mengedit file server</h3>
+<p>Klik dua kali file teks untuk membukanya di editor Anda. Saat Anda menyimpan, Naru mengunggahnya. Pilih editor saat pertama kali, dan ganti dengan <b class="ui">Editor…</b> di menu daftar file. File di atas 10MB dan file yang bukan teks akan diunduh. Anda tetap dapat membukanya dengan <b class="ui">Edit</b> di menu klik kanan.</p>
+<ul>
+<li>File yang sedang diedit tampil di bagian <b class="ui">Sedang diedit</b> di atas daftar.</li>
+<li>Jika file di server sudah berubah sementara itu, Naru bertanya sebelum menimpa: <b class="ui">Timpa</b>, <b class="ui">Unggah dengan nama baru</b>, atau <b class="ui">Nanti</b>.</li>
+<li>Yang gagal diunggah karena koneksi terputus akan diunggah saat Anda menyambung lagi. Setelah aplikasi dimulai ulang, file itu tidak diunggah sendiri dan ditandai <b class="ui">Perlu diperiksa</b>. Salinan yang belum diunggah tetap disimpan sampai Anda memilih untuk membuangnya.</li>
+<li>Dengan SFTP dan FTP, menyimpan berarti menulis langsung ke file di server. Jika koneksi terputus saat mengunggah, file bisa terpotong, jadi sambungkan lagi di Naru dan biarkan unggahannya selesai.</li>
+</ul>
+<h3 id="ftp">FTP</h3>
+<p>Sesi FTP memakai <b class="ui">FTPS eksplisit</b> kecuali Anda memilih yang lain. <b class="ui">FTP tanpa enkripsi</b> mengirim kata sandi dan file tanpa enkripsi, jadi gunakan hanya di jaringan yang Anda percayai.</p>
+<h3 id="s3">S3</h3>
+<p>Pilih S3 di sesi baru, lalu pilih <b class="ui">Layanan</b>: AWS, Cloudflare R2, atau <b class="ui">Lainnya</b>. Tergantung layanannya, isi <b class="ui">Wilayah</b>, <b class="ui">ID akun</b>, atau <b class="ui">Alamat</b>, lalu <b class="ui">Kunci akses</b> dan <b class="ui">Kunci rahasia</b>. Untuk kredensial sementara, tambahkan <b class="ui">Token sesi</b>. Untuk melewati proxy HTTP, isi <b class="ui">Proxy</b> di bagian <b class="ui">Lanjutan</b>, dan jika perlu login, pilih akun tersimpan di <b class="ui">Akun proxy</b>.</p>
+<ul>
+<li>Tingkat teratas menampilkan daftar bucket Anda. Jika Anda tidak diizinkan melihat daftar bucket, masukkan nama bucket di <b class="ui">Bucket</b> pada sesi.</li>
+<li>Di daftar bucket, Anda tidak dapat mengunggah, membuat folder, mengganti nama, atau menghapus.</li>
+<li>Folder tidak dapat diganti namanya, begitu juga file di atas 5GB.</li>
+<li><b class="ui">Salin jalur</b> menyalinnya dalam bentuk <code>s3://my-bucket/file.txt</code>.</li>
+<li>Klik kanan file lalu pilih <b class="ui">Salin tautan berbagi…</b> untuk membuat tautan yang berlaku selama <b class="ui">1 jam</b>, <b class="ui">1 hari</b>, atau <b class="ui">7 hari</b>.</li>
+</ul>
+<p><strong>Siapa pun yang mendapat tautan berbagi dapat mengunduh file tersebut.</strong> Tautan tidak dapat ditarik kembali. Tautan yang dibuat dengan kredensial sementara berhenti berfungsi saat kredensial itu kedaluwarsa.</p>
+<h2 id="rdp">Desktop Jarak Jauh</h2>
+<p>Gunakan ini untuk menyambung ke PC Windows. Di PC tersebut, aktifkan Desktop Jarak Jauh di Pengaturan → Sistem → Desktop Jarak Jauh. Windows Home tidak dapat menerima koneksi Desktop Jarak Jauh, tetapi Anda dapat menyambung dari Windows Home.</p>
+<h3 id="rdp-display">Tempat layar dibuka</h3>
+<p>Klik ▾ di samping sesi, atau klik kanan sesi.</p>
+<ul>
+<li><b class="ui">Di tab</b>: di dalam jendela Naru. Resolusi jarak jauh mengikuti ukuran tab.</li>
+<li><b class="ui">Layar penuh</b>: memenuhi monitor yang Anda pilih.</li>
+<li><b class="ui">Semua monitor</b>: membentang di semua monitor.</li>
+</ul>
+<p>Naru mengingat pilihan Anda dan memakainya lain kali. Anda dapat beralih selagi tersambung; beralih ke atau dari <b class="ui">Semua monitor</b> akan menyambung ulang.</p>
+<h3 id="bar">Bilah di layar penuh</h3>
+<p>Di layar penuh, sebuah bilah kecil berisi nama koneksi tetap ada di atas. Arahkan mouse ke bilah itu untuk melihat selengkapnya:</p>
+<ul>
+<li>Tombol untuk kembali ke tab</li>
+<li>Pin. Jika sematan dilepas, bilah bersembunyi sampai Anda menggerakkan mouse ke tepi atas</li>
+<li><b class="ui">Posisi bilah</b>: kiri, tengah, atau kanan</li>
+<li><b class="ui">Kontrol layar</b></li>
+<li>Tab terbuka lainnya, sehingga Anda dapat beralih tanpa keluar dari layar penuh</li>
+</ul>
+<p>Arahkan ke ikon daftar untuk membuka tab lain, dan ke ikon penggeser untuk membuka pengaturan. Sesi yang Anda pilih di bilah ditampilkan dengan cara yang terakhir Anda pakai untuknya.</p>
+<p>Saat sebuah sesi memakai layar penuh, tabnya menampilkan monitor. Klik tab itu untuk menuju layar penuh.</p>
+<h3 id="clipboard">Papan klip dan tangkapan layar</h3>
+<p>Salin di satu sisi dan tempel di sisi lain. Teks, gambar, dan file dapat dipindahkan antara PC ini dan PC jarak jauh. Kebijakan perusahaan pada PC jarak jauh dapat memblokirnya.</p>
+<p>Di tab, <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> mengambil tangkapan layar di PC ini.</p>
+<p>Papan ketik di <b class="ui">Kontrol layar</b> mengirim tombol yang biasanya diterima PC ini lebih dulu. Nyalakan lampu pada sebuah tombol agar selalu dikirim ke PC jarak jauh, bahkan dari papan ketik asli. Di layar penuh, semua lampu awalnya menyala; arahkan ke ikon papan ketik pada bilah untuk melihatnya.</p>
+<p>Tombolnya adalah Win, PrtSc, Alt+Tab, Alt+Esc, Ctrl+Esc, dan Ctrl+Shift+Esc. Tahan Shift, Ctrl, atau Alt di papan ketik asli lalu klik sebuah tombol untuk mengirimnya bersamaan. <b class="ui">Layar keamanan</b> mengirim Ctrl+Alt+Del, dan <b class="ui">Kunci</b> mengunci PC jarak jauh.</p>
+<h3 id="rdp-more">Pengaturan lainnya</h3>
+<p><b class="ui">Lanjutan</b> di jendela sesi berisi suara, kedalaman warna, berbagi drive PC ini, dan alamat gateway.</p>
+<h2 id="vnc">VNC</h2>
+<p><a class="shot" href="img/id/vnc.png"><img src="img/id/vnc.png" alt="Layar VNC dengan kontrol layar di panel kiri" loading="lazy" /></a></p>
+<p>Gunakan ini untuk Mac, Linux, dan PC lain yang menjalankan server VNC.</p>
+<p><strong>Menyambung ke Mac</strong>: di Mac, aktifkan Berbagi Layar di Pengaturan Sistem → Umum → Berbagi. Di Naru, masukkan nama pengguna dan kata sandi Mac.</p>
+<p><b class="ui">Kontrol layar</b> di bagian atas panel kiri berisi:</p>
+<ul>
+<li><b class="ui">Monitor</b>: menampilkan satu monitor atau semuanya</li>
+<li><b class="ui">Paskan ke jendela</b></li>
+<li><b class="ui">Ambil papan klip</b> dan <b class="ui">Kirim papan klip</b></li>
+<li><b class="ui">Lihat saja</b>: menonton tanpa mengirim input tombol atau mouse</li>
+<li>Ctrl+Alt+Del</li>
+</ul>
+<p>VNC sendiri tidak terenkripsi. Di luar jaringan tepercaya, atur <b class="ui">Lewat SSH</b> di sesi agar koneksi melewati salah satu sesi SSH Anda. Layar penuh bekerja sama seperti di <a href="#rdp-display">Desktop Jarak Jauh</a>.</p>
+<h2 id="others">Telnet, serial, dan shell lokal</h2>
+<ul>
+<li><strong>Telnet</strong>: untuk perangkat lama. Tidak terenkripsi.</li>
+<li><strong>Serial</strong>: pilih port dan kecepatan. Sesuaikan <b class="ui">Paritas</b>, <b class="ui">Kontrol aliran</b>, dan pengaturan lain di bagian <b class="ui">Saluran</b> dengan perangkatnya. Klik kanan tab untuk <b class="ui">Kirim Break</b>.</li>
+<li><strong>Shell lokal</strong>: PowerShell, Prompt Perintah, dan WSL dibuka dari layar awal atau menu ☰. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> membuka yang pertama.</li>
+</ul>
+<h2 id="split">Tab dan tampilan terbagi</h2>
+<p><a class="shot" href="img/id/split.png"><img src="img/id/split.png" alt="Satu tab yang dibagi menjadi empat panel" loading="lazy" /></a></p>
+<ul>
+<li>Bagi panel saat ini dengan <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> (kanan) atau <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> (bawah), atau pilih kisi hingga sembilan panel dengan <b class="ui">Bagi layar</b> di menu ☰.</li>
+<li>Seret tab ke sebuah panel untuk menempatkannya di sana. Seret panel ke bilah tab untuk menjadikannya tab lagi.</li>
+<li>Berpindah antarpanel dengan <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Panah</kbd>. Seret garis batas untuk mengubah ukuran.</li>
+<li>Klik kanan tab lalu pilih <b class="ui">Pindahkan ke jendela baru</b> untuk memindahkannya ke jendela lain. Koneksinya tetap tersambung.</li>
+<li><kbd>F11</kbd> membuat jendela Naru menutupi seluruh monitor.</li>
+</ul>
+<h3 id="layouts">Menyimpan tata letak</h3>
+<p>Jika Anda sering membuka server yang sama secara berdampingan, klik kanan tab yang terbagi lalu pilih <b class="ui">Simpan tata letak</b>. Tata letak muncul di daftar sesi, dan klik dua kali akan menyambungkan semua panel sekaligus. Simpan dulu setiap koneksi sebagai sesi. Gunakan <b class="ui">Semua</b>, <b class="ui">Sesi</b>, dan <b class="ui">Tata letak</b> di atas daftar untuk menyaringnya.</p>
+<h2 id="ai">AI</h2>
+<p>Naru memakai Claude Code atau Codex yang sudah Anda pasang dan sudah login di PC ini. Awalnya fitur ini nonaktif. Buka ☰ → <b class="ui">Pengaturan AI…</b>, pilih <b class="ui">Asisten</b>, lalu klik <b class="ui">Simpan</b>. Di sana Anda juga dapat memilih program, model, dan tingkat penalaran.</p>
+<h3 id="ai-ask">Bertanya dari terminal</h3>
+<p>Tekan <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> di terminal lalu ketik pertanyaan Anda. Pilih dulu keluaran jika ingin mengirimnya sekalian.</p>
+<ul>
+<li>Yang dikirim: pertanyaan Anda, lingkungannya (shell di PC ini, atau sistem operasi dan shell login server), dan keluaran yang dipilih. Claude Code menambahkan email akun yang sedang login dan jalur folder kerja (yang memuat nama pengguna Windows Anda).</li>
+<li>Naru tidak menambahkan kata sandi tersimpan atau alamat server. Naru menyembunyikan hal yang tampak seperti kata sandi atau kunci di keluaran, tetapi tidak bisa menangkap semuanya. <strong>Periksa teks yang ditampilkan sebelum mengirimnya.</strong></li>
+<li>Perintah dalam jawaban baru masuk ke baris perintah saat Anda mengeklik <b class="ui">Sisipkan di baris perintah</b>. Perintah itu tidak pernah berjalan sendiri.</li>
+</ul>
+<h3 id="ai-work">Membiarkan AI bekerja di server Anda</h3>
+<p>CLI AI Anda dapat menjalankan perintah di server yang sedang Anda sambungkan di Naru.</p>
+<ol>
+<li>Di <b class="ui">Pengaturan AI…</b>, aktifkan <b class="ui">Kerja server</b>.</li>
+<li>Di jendela yang sama, klik <b class="ui">Sambung</b> untuk Claude Code atau Codex.</li>
+<li>Klik <b class="ui">Simpan</b>.</li>
+<li>Buka terminal SSH di Naru dan pilih mode untuk tab itu di bilah status.</li>
+<li>Minta CLI AI Anda mengerjakan tugas di server.</li>
+</ol>
+<p>Anda memilih mode untuk setiap tab, dan pilihan itu tidak disimpan saat aplikasi dimulai ulang.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Fungsinya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Nonaktif</b></td>
+<td>Tidak ada yang diserahkan (bawaan)</td>
+</tr>
+<tr>
+<td><b class="ui">Selalu tanya</b></td>
+<td>Bertanya untuk setiap perintah</td>
+</tr>
+<tr>
+<td><b class="ui">Otomatis untuk baca</b></td>
+<td>Menjalankan perintah yang hanya melihat data dan bertanya untuk yang lain</td>
+</tr>
+<tr>
+<td><b class="ui">Tanya hanya jika berisiko</b></td>
+<td>Bertanya hanya jika perintah tampak berisiko, seperti menghapus, menulis ke file, <code>sudo</code>, apa pun yang mungkin menyangkut rahasia, atau perintah setelah membaca keluaran server lain</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Mode otomatis selalu bertanya jika server memakai Windows atau sistem operasinya tidak diketahui. Penilaiannya hanya berdasarkan teks perintah, jadi bisa ada yang terlewat.</li>
+<li>Saat bertanya, perintahnya muncul di bawah terminal. Klik <b class="ui">Jalankan sekali</b> atau <b class="ui">Tolak</b>. Di <b class="ui">Setujui di</b>, Anda bisa memilih <b class="ui">Panel kanan</b> sebagai gantinya.</li>
+<li>Keluaran perintah dikirim ke AI dengan bagian yang tampak seperti rahasia disembunyikan dan keluaran panjang dipotong.</li>
+<li>CLI AI Anda mungkin juga bertanya sendiri. Dengan Codex, permintaan bisa gagal jika Anda tidak menjawab dalam 60 detik.</li>
+<li>Buka <b class="ui">Log</b> dari menu mode di bilah status, dan hapus di <b class="ui">Pengaturan AI…</b>. Log menyimpan perintah yang sudah disamarkan beserta hasilnya, bukan keluarannya.</li>
+</ul>
+<h2 id="accounts">Akun dan kata sandi</h2>
+<p><a class="shot" href="img/id/accounts.png"><img src="img/id/accounts.png" alt="Jendela akun" loading="lazy" /></a></p>
+<p>Akun adalah nama pengguna dan kata sandi yang dapat dipakai bersama oleh beberapa sesi. Buka ☰ → <b class="ui">Akun dan kata sandi…</b>.</p>
+<ul>
+<li>Saat Anda login dan menyimpan kata sandi, Naru membuat akunnya. Sesi dengan nama pengguna dan kata sandi yang sama memakai satu akun.</li>
+<li>Jika kata sandi sudah berubah, masukkan yang baru saat diminta dan biarkan <b class="ui">Simpan</b> aktif. Kata sandi tersimpan diperbarui setelah login berhasil.</li>
+<li>Jendela ini menunjukkan sesi mana saja yang memakai setiap akun. Jika Anda mengubah akun di sini, perubahannya berlaku untuk semua sesi tersebut.</li>
+</ul>
+<h3 id="master">Kata sandi utama</h3>
+<p>Kata sandi dienkripsi di PC ini, dan kuncinya disimpan di akun Windows Anda. Atur <b class="ui">Kata sandi utama</b> jika Anda ingin membuka brankas di PC lain atau setelah memasang ulang Windows.</p>
+<p>Jika brankas terkunci dan Anda lupa kata sandi utama, kata sandi itu tidak dapat dipulihkan. Anda hanya bisa membuat brankas baru.</p>
+<h2 id="pcs">Memakai beberapa PC</h2>
+<h3 id="sync">Sinkronisasi PC</h3>
+<p><a class="shot" href="img/id/sync.png"><img src="img/id/sync.png" alt="Jendela sinkronisasi PC yang menampilkan angka penautan" loading="lazy" /></a></p>
+<p>Dua PC di jaringan yang sama dapat berbagi sesi, grup, akun beserta kata sandinya, tata letak, dan perintah tersimpan. Kedua PC tersambung langsung satu sama lain dan lalu lintasnya dienkripsi. Tidak ada yang melewati server. Sinkronisasi nonaktif sampai Anda mengaktifkannya.</p>
+<ol>
+<li>Di kedua PC, buka ☰ → <b class="ui">Sinkronkan PC…</b> lalu aktifkan <b class="ui">Sinkronisasi</b>.</li>
+<li>Jika Windows Firewall bertanya, izinkan akses untuk jenis jaringan yang sedang Anda pakai.</li>
+<li>Klik <b class="ui">Tambah PC</b> di kedua PC, lalu di salah satunya klik <b class="ui">Sambung</b> di samping PC yang lain.</li>
+<li>Kedua PC menampilkan sebuah angka. Jika angkanya sama, klik <b class="ui">Sama</b> di keduanya.</li>
+</ol>
+<p>Setelah itu, perubahan langsung muncul di PC lain. Perubahan yang dibuat saat salah satu PC mati akan diselaraskan ketika Naru berikutnya berjalan di kedua PC. Untuk setiap sesi dan akun, perubahan terbaru yang berlaku, dan penghapusan juga diteruskan.</p>
+<ul>
+<li>Jika PC lain tidak ada di daftar, masukkan alamat IP-nya di <b class="ui">Cari berdasarkan alamat</b>.</li>
+<li>Untuk berhenti, klik <b class="ui">Putuskan tautan</b> di <strong>kedua</strong> PC. Pengaturan yang sudah diterima tetap ada.</li>
+<li>File kunci, kunci host tepercaya, dan pengaturan jendela seperti bahasa tidak disinkronkan.</li>
+<li>Pastikan jam di kedua PC tepat, karena jam menentukan perubahan mana yang lebih baru.</li>
+<li>PC dengan versi 0.5.0 tidak menampilkan sesi S3 atau perintah tersimpan, tetapi datanya tidak hilang. Perbarui kedua PC.</li>
+</ul>
+<h3 id="export">Ekspor dan impor</h3>
+<p>☰ → <b class="ui">Ekspor sesi…</b> menyimpan sesi ke file, dan <b class="ui">Impor sesi…</b> membacanya di PC lain. Aktifkan <b class="ui">Sertakan kata sandi</b> agar kata sandi ikut diekspor. File itu kemudian dienkripsi dengan frasa sandi yang Anda pilih. File kunci privat, tata letak, perintah tersimpan, dan akun proxy S3 tidak disertakan.</p>
+<h2 id="settings">Pengaturan dan pembaruan</h2>
+<ul>
+<li><strong>Bahasa</strong>: ☰ → <b class="ui">Bahasa</b>. <b class="ui">Sistem</b> mengikuti Windows.</li>
+<li><strong>Panel samping</strong>: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> menyembunyikan atau menampilkannya. <b class="ui">Sisi panel</b> memindahkannya ke kiri atau kanan.</li>
+<li><strong>Pembaruan</strong>: Naru memeriksa sekali sehari dan menampilkan tombol di bilah judul jika ada versi baru. Tidak ada yang diunduh sampai Anda mengekliknya. Untuk memeriksa sekarang, pilih ☰ → <b class="ui">Periksa pembaruan</b>.</li>
+</ul>
+<h2 id="shortcuts">Pintasan keyboard</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Tombol</th>
+<th>Tindakan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td>
+<td><b class="ui">Buka cepat</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td>
+<td><b class="ui">Tab baru</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></td>
+<td><b class="ui">Sesi baru</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></td>
+<td><b class="ui">Shell lokal</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td>
+<td><b class="ui">Tutup tab</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd></td>
+<td>Tab berikutnya atau sebelumnya</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>1</kbd> … <kbd>Ctrl</kbd>+<kbd>9</kbd></td>
+<td>Buka tab tersebut</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd></td>
+<td><b class="ui">Bagi ke kanan</b>, <b class="ui">Bagi ke bawah</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Panah</kbd></td>
+<td>Pindah ke panel lain</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd></td>
+<td>Sembunyikan atau tampilkan panel samping</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td>
+<td><b class="ui">Ganti isi panel</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd></td>
+<td>Menu ☰</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td>
+<td>Menu tab saat ini</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td>
+<td><b class="ui">Cari di terminal</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd></td>
+<td><b class="ui">Tanya AI</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd></td>
+<td><b class="ui">Input serentak</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td>
+<td>Salin dan tempel di terminal</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>=</kbd>, <kbd>Ctrl</kbd>+<kbd>-</kbd>, <kbd>Ctrl</kbd>+<kbd>0</kbd></td>
+<td>Perbesar, perkecil, atur ulang teks</td>
+</tr>
+<tr>
+<td><kbd>F11</kbd></td>
+<td>Tutupi seluruh monitor</td>
+</tr>
+</tbody>
+</table></div>
+<p>Selagi keyboard terfokus pada layar jarak jauh, tombol dikirim ke PC jarak jauh. Klik di luar layar untuk memakai pintasan Naru.</p>
+<h2 id="trouble">Pemecahan masalah</h2>
+<p><strong>Koneksi gagal atau waktu tunggu habis.</strong> Periksa alamat dan port, serta apakah server menyala dan dapat dijangkau dari jaringan ini. VPN atau firewall mungkin menghalangi.</p>
+<p><strong>Kunci SSH saya tidak dipakai.</strong> Tanpa file kunci di sesi, Naru memakai maksimal tiga kunci dari <code>.ssh</code>. Jika kunci Anda bernama lain, pilih di bagian <b class="ui">Autentikasi</b> di sesi.</p>
+<p><strong>Desktop Jarak Jauh tidak tersambung.</strong> Pastikan Desktop Jarak Jauh aktif dan PC tidak dalam keadaan tidur. Jika Anda masuk ke PC tersebut dengan akun Microsoft, gunakan alamat email lengkap sebagai nama pengguna.</p>
+<p><strong>Salin dan tempel tidak berfungsi di Desktop Jarak Jauh.</strong> Pastikan <b class="ui">Papan klip</b> aktif di bagian <b class="ui">Lanjutan</b> di sesi. Jika aplikasi Desktop Jarak Jauh bawaan Windows juga tidak bisa menyalin, berarti kebijakan PC jarak jauh memblokirnya.</p>
+<p><strong>Layar Mac lambat.</strong> Aktifkan <b class="ui">Paskan ke jendela</b> agar Mac mengirim gambar yang lebih kecil, dan gunakan jaringan kabel jika bisa.</p>
+<p><strong>Sinkronisasi PC tidak menemukan PC lain.</strong> Kedua PC harus berada di jaringan yang sama dengan <b class="ui">Sinkronisasi</b> aktif. Gunakan <b class="ui">Cari berdasarkan alamat</b>. Jika Anda menutup permintaan izin firewall, izinkan Naru di Keamanan Windows → Firewall &amp; perlindungan jaringan → Izinkan aplikasi melalui firewall.</p>
+<p><strong>Nama file tampil kacau.</strong> Coba pilihan <b class="ui">Pengodean</b> yang lain di sesi.</p>
+<h2 id="data">Data dan penghapusan</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Lokasi</th>
+<th>Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%APPDATA%\naru\sessions.json</code></td>
+<td>Sesi, grup, tata letak, perintah tersimpan, dan nama akun. Tanpa kata sandi</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\secrets.naru</code></td>
+<td>Kata sandi, terenkripsi</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\ui.json</code></td>
+<td>Bahasa, posisi jendela, koneksi terbaru</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\edit</code></td>
+<td>Salinan file server yang sedang diedit. Yang belum diunggah tetap ada</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\ai-log.jsonl</code></td>
+<td>Log kerja server oleh AI. Tanpa keluaran</td>
+</tr>
+<tr>
+<td><code>%USERPROFILE%\.ssh\known_hosts</code></td>
+<td>Kunci host SSH tepercaya, dipakai bersama OpenSSH</td>
+</tr>
+</tbody>
+</table></div>
+<p>Menghapus Naru lewat Pengaturan Windows tidak menghapus file-file ini. Untuk menghapus semuanya, hapus juga folder <code>%APPDATA%\naru</code>. Jangan hapus <code>.ssh</code>, karena program lain memakainya.</p>
+</main>
+</div>
+<script>
+  // The section stays the same when the language changes.
+  document.getElementById("lang").addEventListener("change", (e) => {
+    try { localStorage.setItem("naru-manual-lang", e.target.value); } catch {}
+    location.href = e.target.value + ".html" + location.hash;
+  });
+  if (matchMedia("(max-width: 899px)").matches) document.querySelector(".toc").open = false;
+</script>
+</body>
+</html>
