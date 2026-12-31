@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Příručka Naru</title>
+<meta name="description" content="Naru je aplikace pro vzdálený přístup pro Windows. SSH, přenos souborů, Vzdálená plocha, VNC, Telnet, sériový port a místní shelly se otevírají jako karty v jednom okně." />
+<link rel="icon" type="image/png" href="../assets/naru-icon.png" />
+<link rel="stylesheet" href="manual.css" />
+<link rel="alternate" hreflang="en" href="https://onmcore.github.io/naru-releases/manual/en.html" />
+<link rel="alternate" hreflang="ko" href="https://onmcore.github.io/naru-releases/manual/ko.html" />
+<link rel="alternate" hreflang="ja" href="https://onmcore.github.io/naru-releases/manual/ja.html" />
+<link rel="alternate" hreflang="zh-Hans" href="https://onmcore.github.io/naru-releases/manual/zh-Hans.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://onmcore.github.io/naru-releases/manual/zh-Hant.html" />
+<link rel="alternate" hreflang="de" href="https://onmcore.github.io/naru-releases/manual/de.html" />
+<link rel="alternate" hreflang="fr" href="https://onmcore.github.io/naru-releases/manual/fr.html" />
+<link rel="alternate" hreflang="es" href="https://onmcore.github.io/naru-releases/manual/es.html" />
+<link rel="alternate" hreflang="it" href="https://onmcore.github.io/naru-releases/manual/it.html" />
+<link rel="alternate" hreflang="pt-BR" href="https://onmcore.github.io/naru-releases/manual/pt-BR.html" />
+<link rel="alternate" hreflang="nl" href="https://onmcore.github.io/naru-releases/manual/nl.html" />
+<link rel="alternate" hreflang="pl" href="https://onmcore.github.io/naru-releases/manual/pl.html" />
+<link rel="alternate" hreflang="cs" href="https://onmcore.github.io/naru-releases/manual/cs.html" />
+<link rel="alternate" hreflang="ru" href="https://onmcore.github.io/naru-releases/manual/ru.html" />
+<link rel="alternate" hreflang="uk" href="https://onmcore.github.io/naru-releases/manual/uk.html" />
+<link rel="alternate" hreflang="tr" href="https://onmcore.github.io/naru-releases/manual/tr.html" />
+<link rel="alternate" hreflang="vi" href="https://onmcore.github.io/naru-releases/manual/vi.html" />
+<link rel="alternate" hreflang="id" href="https://onmcore.github.io/naru-releases/manual/id.html" />
+</head>
+<body>
+<header>
+  <a class="brand" href="#"><img src="../assets/naru-icon.png" alt="" />Naru</a>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt-BR">Português (Brasil)</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="cs" selected>Čeština</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="tr">Türkçe</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option></select>
+  <a class="download" href="https://github.com/onmcore/naru-releases/releases/latest">Stáhnout</a>
+</header>
+<div class="page">
+<details class="toc" open><summary>Obsah</summary><nav aria-label="Obsah"><ol><li><a href="#install">Instalace a spuštění</a></li><li><a href="#window">Okno aplikace</a></li><li><a href="#sessions">Relace</a></li><li><a href="#ssh">SSH</a></li><li><a href="#terminal">Terminál</a></li><li><a href="#files">Soubory</a></li><li><a href="#rdp">Vzdálená plocha</a></li><li><a href="#vnc">VNC</a></li><li><a href="#others">Telnet, sériový port a místní shelly</a></li><li><a href="#split">Karty a rozdělené zobrazení</a></li><li><a href="#accounts">Účty a hesla</a></li><li><a href="#pcs">Více počítačů</a></li><li><a href="#settings">Nastavení a aktualizace</a></li><li><a href="#shortcuts">Klávesové zkratky</a></li><li><a href="#trouble">Řešení potíží</a></li><li><a href="#data">Data a odstranění</a></li></ol></nav></details>
+<main>
+<h1>Příručka Naru</h1>
+<p>Naru je aplikace pro vzdálený přístup pro Windows. SSH, přenos souborů, Vzdálená plocha, VNC, Telnet, sériový port a místní shelly se otevírají jako karty v jednom okně.</p>
+<h2 id="install">Instalace a spuštění</h2>
+<p>Potřebujete 64bitový systém Windows 10 nebo novější. Stáhněte si instalační program <code>naru_…_x64-setup.exe</code> ze <a href="https://github.com/onmcore/naru-releases/releases/latest">stránky Releases</a>. Můžete instalovat pro všechny uživatele počítače, nebo jen pro sebe.</p>
+<p>Windows může oznámit, že ochránil váš počítač, protože soubory nemají certifikát pro podepisování kódu pro Windows. Pokud jste soubor stáhli z výše uvedené stránky vydání, zvolte <strong>Další informace</strong> a potom <strong>Přesto spustit</strong>.</p>
+<h3 id="first">První připojení</h3>
+<ol>
+<li>V části <b class="ui">Rychlé připojení</b> vyberte typ připojení a zadejte adresu, například <code>user@example.com</code>. Pokud port není výchozí, přidejte ho: <code>user@example.com:2222</code>.</li>
+<li>Klikněte na <b class="ui">Připojit</b>.</li>
+<li>Při prvním připojení k serveru SSH zobrazí Naru otisk klíče. Porovnejte ho s otiskem od správce serveru a potom klikněte na <b class="ui">Důvěřovat a uložit</b>.</li>
+<li>Zadejte heslo. Zapněte volbu <b class="ui">Uložit</b>, aby se uložilo zašifrované.</li>
+</ol>
+<p>Chcete-li si připojení nechat v seznamu, klikněte na jeho kartu pravým tlačítkem a zvolte <b class="ui">Uložit jako relaci</b>.</p>
+<h2 id="window">Okno aplikace</h2>
+<p><a class="shot" href="img/cs/home.png"><img src="img/cs/home.png" alt="Okno Naru s uloženými relacemi vlevo a úvodní obrazovkou vpravo" loading="lazy" /></a></p>
+<ul>
+<li><strong>Levý panel</strong>: vaše relace. Když je připojená karta, která umí pracovat se soubory, obsahuje panel také část <b class="ui">Soubory</b>. U vzdálených obrazovek se nahoře zobrazí <b class="ui">Ovládání obrazovky</b>.</li>
+<li><strong>Karty</strong>: každá karta je jedno připojení, po rozdělení i několik. Tlačítkem <code>+</code> otevřete novou kartu.</li>
+<li><strong>Nabídka ☰</strong>: všechno, co není vidět na obrazovce, například import, účty, synchronizace a jazyk.</li>
+<li><strong>Stavový řádek</strong>: adresa, přenosy a zprávy, například tlačítko <b class="ui">Zpět</b> po odstranění.</li>
+</ul>
+<p>Tečka na ikoně relace ukazuje její stav: zelená znamená připojeno, červená odpojeno. Tečka vpravo od názvu je barva, kterou jste pro relaci zvolili.</p>
+<p>Zkratkou <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> otevřete <b class="ui">Rychlé otevření</b>. Napište část názvu a přejděte na relaci, kartu nebo příkaz, případně napište <code>user@host</code> a připojte se.</p>
+<h2 id="sessions">Relace</h2>
+<p>Relace je uložené připojení. Připojíte se poklikáním.</p>
+<p><a class="shot" href="img/cs/session.png"><img src="img/cs/session.png" alt="Okno relace" loading="lazy" /></a></p>
+<ul>
+<li><strong>Vytvoření</strong>: klikněte v panelu na <code>+</code> nebo stiskněte <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>. Nahoře vyberte typ, vyplňte hostitele a klikněte na <b class="ui">Uložit</b> nebo <b class="ui">Uložit a připojit</b>.</li>
+<li><strong>Úprava, duplikování, odstranění</strong>: klikněte na relaci pravým tlačítkem. Odstranění můžete vrátit tlačítkem <b class="ui">Zpět</b> na stavovém řádku.</li>
+<li><strong>Skupiny</strong>: tlačítkem složky v panelu vytvořte skupinu a potom do ní přetáhněte relace. Odstraněním skupiny o její relace nepřijdete.</li>
+<li><strong>Pořadí</strong>: relace a skupiny přetáhněte tam, kde je chcete mít.</li>
+<li><strong>Barva a poznámky</strong>: nastavíte je v okně relace, abyste servery snáz rozlišili.</li>
+</ul>
+<h3 id="ssh-config">Import z konfigurace SSH</h3>
+<p>Volba ☰ → <b class="ui">Importovat SSH config…</b> udělá z hostitelů v souboru <code>.ssh\config</code> relace. Samotný konfigurační soubor se nezmění.</p>
+<h2 id="ssh">SSH</h2>
+<p>Jedno připojení SSH přenáší terminál i soubory, takže se přihlašujete jen jednou.</p>
+<h3 id="ssh-auth">Jak se Naru přihlašuje</h3>
+<p>Při nastavení <b class="ui">Auto</b> zkouší Naru postupně:</p>
+<ol>
+<li>soubor klíče nastavený v relaci,</li>
+<li>klíče v agentovi SSH (agent OpenSSH ve Windows nebo Pageant),</li>
+<li>klíče ve složce <code>.ssh</code>: soubor <code>IdentityFile</code>, který pro tohoto hostitele uvádí <code>.ssh\config</code>, nebo <code>id_rsa</code>, <code>id_ecdsa</code> a <code>id_ed25519</code>,</li>
+<li>heslo.</li>
+</ol>
+<p>Pokud tedy máte klíče ve složce <code>.ssh</code>, nemusíte nic nastavovat. Chcete-li použít konkrétní klíč, otevřete relaci, přejděte do části <b class="ui">Ověření</b> a vyberte ho v poli <b class="ui">Soubor klíče</b>. Když server požaduje jednorázový kód, Naru se vás na něj zeptá. Kódy se nikdy neukládají.</p>
+<p>Některé servery přihlášení po příliš mnoha klíčích odmítnou. V takovém případě vyberte v relaci soubor klíče nebo vypněte volbu <b class="ui">Zkusit i klíče z agenta SSH</b>.</p>
+<h3 id="host-key">Když se změní klíč hostitele</h3>
+<p>Pokud se klíč serveru liší od uloženého, Naru připojení zablokuje. Server mohl být přeinstalován, nebo někdo může připojení odposlouchávat. Nejdřív to ověřte u správce. Je-li změna v pořádku, odstraňte ze souboru <code>.ssh\known_hosts</code> starý řádek daného serveru a připojte se znovu.</p>
+<h3 id="jump">Skokoví hostitelé</h3>
+<p>Chcete-li se k serveru dostat přes jiný server, otevřete relaci, přejděte do části <b class="ui">Skok</b> a přidejte uloženou relaci nebo adresu. Můžete jich zřetězit několik. Naru v každém kroku zkontroluje klíč hostitele a přihlásí se.</p>
+<h3 id="tunnels">Tunely</h3>
+<p>Tunely přidáte v relaci v části <b class="ui">Tunely</b>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Typ</th>
+<th>Co dělá</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Místní</b></td>
+<td>Otevře na tomto počítači port, který vede na adresu dostupnou ze serveru</td>
+</tr>
+<tr>
+<td><b class="ui">Vzdálený</b></td>
+<td>Otevře na serveru port, který vede na adresu dostupnou z tohoto počítače</td>
+</tr>
+<tr>
+<td><b class="ui">Dynamický (SOCKS)</b></td>
+<td>Proxy SOCKS5 na tomto počítači, jejíž provoz odchází přes server</td>
+</tr>
+</tbody>
+</table></div>
+<p>Zapnete-li volbu <b class="ui">Spustit po připojení</b>, tunel se otevře automaticky. Během připojení můžete tunely zapínat a vypínat ze stavového řádku. Zavřou se spolu s připojením.</p>
+<h2 id="terminal">Terminál</h2>
+<ul>
+<li><strong>Kopírování</strong>: označte text myší a stiskněte <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>. Poklikáním označíte slovo, trojitým kliknutím řádek.</li>
+<li><strong>Vkládání</strong>: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> nebo pravé tlačítko. Má-li text více řádků, Naru ho zobrazí a nejdřív se zeptá.</li>
+<li><strong>Hledání</strong>: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>.</li>
+<li><strong>Otevření odkazu</strong>: <kbd>Ctrl</kbd>+kliknutí na webovou adresu.</li>
+<li><strong>Velikost textu</strong>: <kbd>Ctrl</kbd>+<kbd>=</kbd>, <kbd>Ctrl</kbd>+<kbd>-</kbd>, výchozí obnovíte pomocí <kbd>Ctrl</kbd>+<kbd>0</kbd>.</li>
+<li><strong>V programech, které používají myš</strong> (vim, tmux a další): při označování textu podržte <kbd>Shift</kbd>.</li>
+</ul>
+<p>V okně relace najdete v části <b class="ui">Terminál</b> velikost písma, barevné schéma, historii posouvání, příkaz spouštěný po přihlášení a další nastavení. Pro server se starším korejským kódováním nastavte <b class="ui">Kódování</b> na EUC-KR.</p>
+<p>Když se připojení přeruší, klikněte na <b class="ui">Připojit znovu</b> nebo klikněte na kartu pravým tlačítkem a tuto volbu vyberte. Obsah obrazovky zůstane.</p>
+<h2 id="files">Soubory</h2>
+<p><a class="shot" href="img/cs/ssh.png"><img src="img/cs/ssh.png" alt="Terminál s otevřeným panelem souborů" loading="lazy" /></a></p>
+<p>U relace SSH otevřete v levém panelu část <b class="ui">Soubory</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>). Relace SFTP a FTP zobrazují soubory na celé kartě.</p>
+<ul>
+<li><strong>Nahrávání</strong>: přetáhněte do seznamu soubory nebo složky z Průzkumníka souborů, případně použijte <b class="ui">Nahrát</b>.</li>
+<li><strong>Stahování</strong>: vyberte položky a klikněte na <b class="ui">Stáhnout</b>.</li>
+<li><strong>Přejmenování a odstranění</strong>: <kbd>F2</kbd> a <kbd>Del</kbd>. Složka musí být před odstraněním prázdná. Soubory odstraněné na serveru nelze obnovit.</li>
+<li><strong>Skryté soubory</strong>: volba <b class="ui">Zobrazit skryté soubory</b>.</li>
+</ul>
+<p>Pokud soubor už existuje, Naru se zeptá, zda ho přeskočit, přejmenovat nebo přepsat. Přerušený přenos původní soubor nepoškodí. Kliknutím na souhrn přenosů na stavovém řádku zobrazíte průběh a můžete přenosy zrušit nebo zopakovat.</p>
+<h3 id="ftp">FTP</h3>
+<p>Relace FTP používají <b class="ui">Explicitní FTPS</b>, pokud nezvolíte jinak. Režim <b class="ui">Nešifrované FTP</b> posílá heslo i soubory nešifrovaně, proto ho používejte jen v důvěryhodné síti.</p>
+<h2 id="rdp">Vzdálená plocha</h2>
+<p>Slouží k připojení k počítači s Windows. Na daném počítači zapněte vzdálenou plochu v Nastavení → Systém → Vzdálená plocha. Windows Home připojení ke vzdálené ploše nepřijímá, ale můžete se z něj připojovat jinam.</p>
+<h3 id="rdp-display">Kde se obrazovka otevře</h3>
+<p>Klikněte na ▾ vedle relace nebo na relaci klikněte pravým tlačítkem.</p>
+<ul>
+<li><b class="ui">Na kartě</b>: uvnitř okna Naru. Vzdálené rozlišení se přizpůsobuje velikosti karty.</li>
+<li><b class="ui">Celá obrazovka</b>: vyplní vybraný monitor.</li>
+<li><b class="ui">Všechny monitory</b>: roztáhne se přes všechny monitory.</li>
+</ul>
+<p>Naru si volbu zapamatuje a příště ji použije. Můžete ji měnit i během připojení; při přepnutí na <b class="ui">Všechny monitory</b> nebo z tohoto režimu dojde k novému připojení.</p>
+<h3 id="bar">Lišta na celé obrazovce</h3>
+<p>Na celé obrazovce zůstává nahoře malá lišta s názvem připojení. Najetím myší zobrazíte zbytek:</p>
+<ul>
+<li>tlačítko pro návrat na kartu,</li>
+<li>připínáček: není-li lišta připnutá, skryje se, dokud nepřesunete myš k hornímu okraji,</li>
+<li><b class="ui">Umístění lišty</b>: vlevo, uprostřed nebo vpravo,</li>
+<li><b class="ui">Ovládání obrazovky</b>,</li>
+<li>ostatní otevřené karty, takže mezi nimi přepnete bez opuštění celé obrazovky.</li>
+</ul>
+<h3 id="clipboard">Schránka a snímky obrazovky</h3>
+<p>Na jedné straně zkopírujte a na druhé vložte. Text, obrázky i soubory se přenášejí mezi tímto a vzdáleným počítačem. Firemní zásady na vzdáleném počítači to mohou blokovat.</p>
+<p>Na kartě pořídí <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> snímek obrazovky na tomto počítači. Chcete-li zkratky s klávesou Windows posílat na vzdálený počítač, zapněte v části <b class="ui">Ovládání obrazovky</b> volbu <b class="ui">Odesílat klávesu Windows</b>. Na celé obrazovce jdou vždy na vzdálený počítač.</p>
+<p>Přes <b class="ui">Ovládání obrazovky</b> lze také odeslat Ctrl+Alt+Del.</p>
+<h3 id="rdp-more">Další nastavení</h3>
+<p>V okně relace najdete v části <b class="ui">Upřesnit</b> zvuk, barevnou hloubku, sdílení disků tohoto počítače a adresu brány.</p>
+<h2 id="vnc">VNC</h2>
+<p><a class="shot" href="img/cs/vnc.png"><img src="img/cs/vnc.png" alt="Obrazovka VNC s ovládáním obrazovky v levém panelu" loading="lazy" /></a></p>
+<p>Slouží k připojení k počítačům Mac, Linuxu a dalším počítačům se serverem VNC.</p>
+<p><strong>Připojení k Macu</strong>: na Macu zapněte Sdílení obrazovky v Nastavení systému → Obecné → Sdílení. V Naru zadejte uživatelské jméno a heslo z Macu.</p>
+<p>Část <b class="ui">Ovládání obrazovky</b> nahoře v levém panelu obsahuje:</p>
+<ul>
+<li><b class="ui">Monitor</b>: zobrazí jeden monitor, nebo všechny</li>
+<li><b class="ui">Přizpůsobit oknu</b></li>
+<li><b class="ui">Získat schránku</b> a <b class="ui">Odeslat schránku</b></li>
+<li><b class="ui">Jen zobrazení</b>: sledování bez odesílání kláves a myši</li>
+<li>Ctrl+Alt+Del</li>
+</ul>
+<p>Samotné VNC není šifrované. Mimo důvěryhodnou síť nastavte v relaci volbu <b class="ui">Přes SSH</b>, aby připojení šlo přes některou z vašich relací SSH. Celá obrazovka funguje stejně jako u <a href="#rdp-display">Vzdálené plochy</a>.</p>
+<h2 id="others">Telnet, sériový port a místní shelly</h2>
+<ul>
+<li><strong>Telnet</strong>: pro starší zařízení. Není šifrovaný.</li>
+<li><strong>Sériový port</strong>: vyberte port a rychlost. V části <b class="ui">Linka</b> nastavte <b class="ui">Parita</b>, <b class="ui">Řízení toku</b> a další parametry podle zařízení. Volbu <b class="ui">Odeslat Break</b> najdete po kliknutí na kartu pravým tlačítkem.</li>
+<li><strong>Místní shelly</strong>: PowerShell, Příkazový řádek a WSL otevřete z úvodní obrazovky nebo z nabídky ☰. Zkratka <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> otevře první z nich.</li>
+</ul>
+<h2 id="split">Karty a rozdělené zobrazení</h2>
+<p><a class="shot" href="img/cs/split.png"><img src="img/cs/split.png" alt="Jedna karta rozdělená na čtyři panely" loading="lazy" /></a></p>
+<ul>
+<li>Aktuální panel rozdělíte pomocí <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> (vpravo) nebo <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> (dolů), případně v nabídce ☰ přes položku <b class="ui">Rozdělení</b> vyberete mřížku až devíti panelů.</li>
+<li>Přetažením karty na panel ji tam umístíte. Přetažením panelu na lištu karet z něj znovu uděláte kartu.</li>
+<li>Mezi panely se přesouváte pomocí <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Šipka</kbd>. Velikost změníte tažením za okraj.</li>
+<li>Kliknutím na kartu pravým tlačítkem a volbou <b class="ui">Přesunout do nového okna</b> ji přesunete do jiného okna. Zůstane připojená.</li>
+<li><kbd>F11</kbd> roztáhne okno Naru přes celý monitor.</li>
+</ul>
+<h3 id="layouts">Uložení rozložení</h3>
+<p>Pokud často otevíráte stejné servery vedle sebe, klikněte na rozdělenou kartu pravým tlačítkem a zvolte <b class="ui">Uložit rozložení</b>. Rozložení se objeví v seznamu relací a poklikáním připojíte všechny panely najednou. Nejdřív uložte každé připojení jako relaci. Seznam můžete filtrovat pomocí <b class="ui">Vše</b>, <b class="ui">Relace</b> a <b class="ui">Rozložení</b> nad ním.</p>
+<h2 id="accounts">Účty a hesla</h2>
+<p><a class="shot" href="img/cs/accounts.png"><img src="img/cs/accounts.png" alt="Okno účtů" loading="lazy" /></a></p>
+<p>Účet je uživatelské jméno a heslo, které může sdílet více relací. Otevřete ☰ → <b class="ui">Účty a hesla…</b>.</p>
+<ul>
+<li>Když se přihlásíte a uložíte heslo, Naru účet vytvoří. Relace se stejným uživatelským jménem a heslem sdílejí jeden účet.</li>
+<li>Pokud se heslo změnilo, zadejte po výzvě nové a nechte zapnutou volbu <b class="ui">Uložit</b>. Uložené heslo se aktualizuje po úspěšném přihlášení.</li>
+<li>Okno ukazuje, které relace který účet používají. Když účet změníte tady, projeví se to ve všech.</li>
+</ul>
+<h3 id="master">Hlavní heslo</h3>
+<p>Hesla se šifrují na tomto počítači a klíč je uložen ve vašem účtu Windows. Chcete-li trezor hesel otevřít na jiném počítači nebo po přeinstalaci Windows, nastavte <b class="ui">Hlavní heslo</b>.</p>
+<p>Pokud je trezor zamčený a hlavní heslo zapomenete, nelze ho obnovit. Můžete jen založit nový trezor.</p>
+<h2 id="pcs">Více počítačů</h2>
+<h3 id="sync">Synchronizace počítačů</h3>
+<p><a class="shot" href="img/cs/sync.png"><img src="img/cs/sync.png" alt="Okno synchronizace počítačů s párovacím číslem" loading="lazy" /></a></p>
+<p>Dva počítače ve stejné síti mohou sdílet relace, skupiny, účty včetně hesel a rozložení. Počítače se spojují přímo mezi sebou a provoz je šifrovaný. Nic neprochází přes server. Synchronizace je vypnutá, dokud ji nezapnete.</p>
+<ol>
+<li>Na obou počítačích otevřete ☰ → <b class="ui">Synchronizovat počítače…</b> a zapněte <b class="ui">Synchronizace</b>.</li>
+<li>Pokud se zeptá brána Windows Firewall, povolte přístup pro typ sítě, ve které jste.</li>
+<li>Na obou počítačích klikněte na <b class="ui">Přidat počítač</b> a potom na jednom z nich na <b class="ui">Připojit</b> vedle druhého počítače.</li>
+<li>Oba počítače zobrazí číslo. Jsou-li čísla stejná, klikněte na obou na <b class="ui">Stejná</b>.</li>
+</ol>
+<p>Potom se změny na druhém počítači projeví okamžitě. Změny provedené, když byl některý počítač vypnutý, se sladí, až na obou zase poběží Naru. U každé relace a účtu platí nejnovější změna a přenášejí se i odstranění.</p>
+<ul>
+<li>Pokud druhý počítač v seznamu není, zadejte jeho IP adresu do pole <b class="ui">Najít podle adresy</b>.</li>
+<li>Chcete-li synchronizaci ukončit, klikněte na <strong>obou</strong> počítačích na <b class="ui">Zrušit propojení</b>. Už přijatá nastavení zůstanou.</li>
+<li>Soubory klíčů, důvěryhodné klíče hostitelů a nastavení okna, například jazyk, se nesynchronizují.</li>
+<li>Udržujte na obou počítačích správný čas, protože podle něj se určuje, která změna je novější.</li>
+</ul>
+<h3 id="export">Export a import</h3>
+<p>Volba ☰ → <b class="ui">Exportovat relace…</b> uloží relace do souboru a <b class="ui">Importovat relace…</b> ho načte na jiném počítači. Chcete-li přidat i hesla, zapněte <b class="ui">Zahrnout hesla</b>. Soubor se pak zašifruje přístupovou frází, kterou si zvolíte. Soubory soukromých klíčů a rozložení se nezahrnují.</p>
+<h2 id="settings">Nastavení a aktualizace</h2>
+<ul>
+<li><strong>Jazyk</strong>: ☰ → <b class="ui">Jazyk</b>. Volba <b class="ui">Systémový</b> se řídí jazykem Windows.</li>
+<li><strong>Panel</strong>: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> ho skryje nebo zobrazí. Volbou <b class="ui">Strana panelu</b> ho přesunete doleva nebo doprava.</li>
+<li><strong>Aktualizace</strong>: Naru je kontroluje jednou denně a když je k dispozici nová verze, zobrazí tlačítko v záhlaví okna. Nic se nestáhne, dokud na něj nekliknete. Okamžitou kontrolu spustíte přes ☰ → <b class="ui">Zkontrolovat aktualizace</b>.</li>
+</ul>
+<h2 id="shortcuts">Klávesové zkratky</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Klávesy</th>
+<th>Akce</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td>
+<td><b class="ui">Rychlé otevření</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td>
+<td><b class="ui">Nová karta</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></td>
+<td><b class="ui">Nová relace</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></td>
+<td><b class="ui">Místní shell</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td>
+<td><b class="ui">Zavřít kartu</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd></td>
+<td>Další nebo předchozí karta</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>1</kbd> … <kbd>Ctrl</kbd>+<kbd>9</kbd></td>
+<td>Přechod na příslušnou kartu</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd></td>
+<td><b class="ui">Rozdělit vpravo</b>, <b class="ui">Rozdělit dolů</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Šipka</kbd></td>
+<td>Přechod na jiný panel</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd></td>
+<td>Skrytí nebo zobrazení panelu</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td>
+<td><b class="ui">Přepnout relace/soubory</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd></td>
+<td>Nabídka ☰</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td>
+<td>Nabídka aktuální karty</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td>
+<td><b class="ui">Najít v terminálu</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td>
+<td>Kopírování a vkládání v terminálu</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>=</kbd>, <kbd>Ctrl</kbd>+<kbd>-</kbd>, <kbd>Ctrl</kbd>+<kbd>0</kbd></td>
+<td>Větší, menší a výchozí text</td>
+</tr>
+<tr>
+<td><kbd>F11</kbd></td>
+<td>Roztažení přes celý monitor</td>
+</tr>
+</tbody>
+</table></div>
+<p>Když má klávesnici vzdálená obrazovka, klávesy jdou na vzdálený počítač. Chcete-li používat zkratky Naru, klikněte mimo obrazovku.</p>
+<h2 id="trouble">Řešení potíží</h2>
+<p><strong>Připojení selže nebo vyprší časový limit.</strong> Zkontrolujte adresu a port a také to, že je server zapnutý a z této sítě dostupný. Bránit může VPN nebo firewall.</p>
+<p><strong>Můj klíč SSH se nepoužije.</strong> Není-li v relaci nastaven soubor klíče, použije Naru nejvýše tři klíče ze složky <code>.ssh</code>. Pokud má váš klíč jiný název, vyberte ho v relaci v části <b class="ui">Ověření</b>.</p>
+<p><strong>Vzdálená plocha se nepřipojí.</strong> Zkontrolujte, že je vzdálená plocha zapnutá a počítač není v režimu spánku. Pokud se do počítače přihlašujete účtem Microsoft, zadejte jako uživatelské jméno celou e-mailovou adresu.</p>
+<p><strong>Ve Vzdálené ploše nefunguje kopírování a vkládání.</strong> Zkontrolujte, že je v relaci v části <b class="ui">Upřesnit</b> zapnutá volba <b class="ui">Schránka</b>. Pokud nejde kopírovat ani v systémové aplikaci Připojení ke vzdálené ploše, brání tomu zásady vzdáleného počítače.</p>
+<p><strong>Obrazovka Macu je pomalá.</strong> Zapněte <b class="ui">Přizpůsobit oknu</b>, aby Mac posílal menší obraz, a pokud můžete, použijte kabelovou síť.</p>
+<p><strong>Synchronizace nenajde druhý počítač.</strong> Oba počítače musí být ve stejné síti a mít zapnutou volbu <b class="ui">Synchronizace</b>. Použijte pole <b class="ui">Najít podle adresy</b>. Pokud jste zavřeli výzvu firewallu, povolte Naru v Zabezpečení Windows → Brána firewall a ochrana sítě → Povolit aplikaci průchod bránou firewall.</p>
+<p><strong>Názvy souborů se zobrazují nečitelně.</strong> Zkuste v relaci druhou možnost v poli <b class="ui">Kódování</b>.</p>
+<h2 id="data">Data a odstranění</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Umístění</th>
+<th>Obsah</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%APPDATA%\naru\sessions.json</code></td>
+<td>Relace, skupiny, rozložení a názvy účtů. Bez hesel</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\secrets.naru</code></td>
+<td>Zašifrovaná hesla</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\ui.json</code></td>
+<td>Jazyk, poloha okna, nedávná připojení</td>
+</tr>
+<tr>
+<td><code>%USERPROFILE%\.ssh\known_hosts</code></td>
+<td>Důvěryhodné klíče hostitelů SSH, společné s OpenSSH</td>
+</tr>
+</tbody>
+</table></div>
+<p>Po odinstalování Naru v Nastavení Windows tyto soubory zůstanou. Chcete-li smazat všechno, odstraňte také složku <code>%APPDATA%\naru</code>. Složku <code>.ssh</code> neodstraňujte, používají ji i jiné programy.</p>
+</main>
+</div>
+<script>
+  // The section stays the same when the language changes.
+  document.getElementById("lang").addEventListener("change", (e) => {
+    try { localStorage.setItem("naru-manual-lang", e.target.value); } catch {}
+    location.href = e.target.value + ".html" + location.hash;
+  });
+  if (matchMedia("(max-width: 899px)").matches) document.querySelector(".toc").open = false;
+</script>
+</body>
+</html>

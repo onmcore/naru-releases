@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Instrukcja Naru</title>
+<meta name="description" content="Naru to aplikacja do zdalnego dostępu dla systemu Windows. SSH, przesyłanie plików, Pulpit zdalny, VNC, Telnet, port szeregowy i lokalne powłoki otwierają się jako karty w jednym oknie." />
+<link rel="icon" type="image/png" href="../assets/naru-icon.png" />
+<link rel="stylesheet" href="manual.css" />
+<link rel="alternate" hreflang="en" href="https://onmcore.github.io/naru-releases/manual/en.html" />
+<link rel="alternate" hreflang="ko" href="https://onmcore.github.io/naru-releases/manual/ko.html" />
+<link rel="alternate" hreflang="ja" href="https://onmcore.github.io/naru-releases/manual/ja.html" />
+<link rel="alternate" hreflang="zh-Hans" href="https://onmcore.github.io/naru-releases/manual/zh-Hans.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://onmcore.github.io/naru-releases/manual/zh-Hant.html" />
+<link rel="alternate" hreflang="de" href="https://onmcore.github.io/naru-releases/manual/de.html" />
+<link rel="alternate" hreflang="fr" href="https://onmcore.github.io/naru-releases/manual/fr.html" />
+<link rel="alternate" hreflang="es" href="https://onmcore.github.io/naru-releases/manual/es.html" />
+<link rel="alternate" hreflang="it" href="https://onmcore.github.io/naru-releases/manual/it.html" />
+<link rel="alternate" hreflang="pt-BR" href="https://onmcore.github.io/naru-releases/manual/pt-BR.html" />
+<link rel="alternate" hreflang="nl" href="https://onmcore.github.io/naru-releases/manual/nl.html" />
+<link rel="alternate" hreflang="pl" href="https://onmcore.github.io/naru-releases/manual/pl.html" />
+<link rel="alternate" hreflang="cs" href="https://onmcore.github.io/naru-releases/manual/cs.html" />
+<link rel="alternate" hreflang="ru" href="https://onmcore.github.io/naru-releases/manual/ru.html" />
+<link rel="alternate" hreflang="uk" href="https://onmcore.github.io/naru-releases/manual/uk.html" />
+<link rel="alternate" hreflang="tr" href="https://onmcore.github.io/naru-releases/manual/tr.html" />
+<link rel="alternate" hreflang="vi" href="https://onmcore.github.io/naru-releases/manual/vi.html" />
+<link rel="alternate" hreflang="id" href="https://onmcore.github.io/naru-releases/manual/id.html" />
+</head>
+<body>
+<header>
+  <a class="brand" href="#"><img src="../assets/naru-icon.png" alt="" />Naru</a>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt-BR">Português (Brasil)</option><option value="nl">Nederlands</option><option value="pl" selected>Polski</option><option value="cs">Čeština</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="tr">Türkçe</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option></select>
+  <a class="download" href="https://github.com/onmcore/naru-releases/releases/latest">Pobierz</a>
+</header>
+<div class="page">
+<details class="toc" open><summary>Spis treści</summary><nav aria-label="Spis treści"><ol><li><a href="#install">Instalacja i pierwsze uruchomienie</a></li><li><a href="#window">Okno programu</a></li><li><a href="#sessions">Sesje</a></li><li><a href="#ssh">SSH</a></li><li><a href="#terminal">Terminal</a></li><li><a href="#files">Pliki</a></li><li><a href="#rdp">Pulpit zdalny</a></li><li><a href="#vnc">VNC</a></li><li><a href="#others">Telnet, port szeregowy i lokalne powłoki</a></li><li><a href="#split">Karty i widok podzielony</a></li><li><a href="#accounts">Konta i hasła</a></li><li><a href="#pcs">Praca na kilku komputerach</a></li><li><a href="#settings">Ustawienia i aktualizacje</a></li><li><a href="#shortcuts">Skróty klawiaturowe</a></li><li><a href="#trouble">Rozwiązywanie problemów</a></li><li><a href="#data">Dane i usuwanie</a></li></ol></nav></details>
+<main>
+<h1>Instrukcja Naru</h1>
+<p>Naru to aplikacja do zdalnego dostępu dla systemu Windows. SSH, przesyłanie plików, Pulpit zdalny, VNC, Telnet, port szeregowy i lokalne powłoki otwierają się jako karty w jednym oknie.</p>
+<h2 id="install">Instalacja i pierwsze uruchomienie</h2>
+<p>Potrzebny jest 64-bitowy system Windows 10 lub nowszy. Pobierz instalator <code>naru_…_x64-setup.exe</code> ze <a href="https://github.com/onmcore/naru-releases/releases/latest">strony Releases</a>. Możesz zainstalować program dla wszystkich użytkowników komputera albo tylko dla siebie.</p>
+<p>System Windows może poinformować, że ochronił ten komputer, ponieważ pliki nie mają certyfikatu podpisywania kodu dla Windows. Jeśli plik pochodzi ze strony wydań podanej wyżej, wybierz <strong>Więcej informacji</strong>, a potem <strong>Uruchom mimo to</strong>.</p>
+<h3 id="first">Pierwsze połączenie</h3>
+<ol>
+<li>W polu <b class="ui">Szybkie połączenie</b> wybierz typ połączenia i wpisz adres, na przykład <code>user@example.com</code>. Dodaj port, jeśli jest inny niż domyślny: <code>user@example.com:2222</code>.</li>
+<li>Kliknij <b class="ui">Połącz</b>.</li>
+<li>Przy pierwszym połączeniu z serwerem SSH Naru pokazuje odcisk klucza. Porównaj go z odciskiem od administratora serwera, a potem kliknij <b class="ui">Zaufaj i zapisz</b>.</li>
+<li>Wpisz hasło. Włącz opcję <b class="ui">Zapisz</b>, aby zapisać je w zaszyfrowanej postaci.</li>
+</ol>
+<p>Aby zachować połączenie na liście, kliknij jego kartę prawym przyciskiem myszy i wybierz <b class="ui">Zapisz jako sesję</b>.</p>
+<h2 id="window">Okno programu</h2>
+<p><a class="shot" href="img/pl/home.png"><img src="img/pl/home.png" alt="Okno Naru z zapisanymi sesjami po lewej i ekranem startowym po prawej" loading="lazy" /></a></p>
+<ul>
+<li><strong>Lewy panel</strong>: Twoje sesje. Gdy otwarta jest połączona karta obsługująca pliki, w panelu pojawia się też sekcja <b class="ui">Pliki</b>. Przy zdalnych ekranach na górze widać <b class="ui">Sterowanie ekranem</b>.</li>
+<li><strong>Karty</strong>: każda karta to jedno połączenie, a po podziale kilka. Przycisk <code>+</code> otwiera nową kartę.</li>
+<li><strong>Menu ☰</strong>: wszystko, czego nie widać na ekranie, na przykład import, konta, synchronizacja i język.</li>
+<li><strong>Pasek stanu</strong>: adres, transfery i komunikaty, na przykład przycisk <b class="ui">Cofnij</b> po usunięciu.</li>
+</ul>
+<p>Kropka na ikonie sesji pokazuje jej stan: zielona oznacza połączenie, czerwona brak połączenia. Kropka po prawej stronie nazwy to kolor wybrany dla tej sesji.</p>
+<p>Skrót <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> otwiera <b class="ui">Szybkie otwieranie</b>. Wpisz fragment nazwy, aby przejść do sesji, karty lub polecenia, albo wpisz <code>user@host</code>, aby się połączyć.</p>
+<h2 id="sessions">Sesje</h2>
+<p>Sesja to zapisane połączenie. Aby się połączyć, kliknij ją dwukrotnie.</p>
+<p><a class="shot" href="img/pl/session.png"><img src="img/pl/session.png" alt="Okno sesji" loading="lazy" /></a></p>
+<ul>
+<li><strong>Tworzenie</strong>: kliknij <code>+</code> w panelu lub naciśnij <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>. Wybierz typ na górze, podaj hosta i kliknij <b class="ui">Zapisz</b> albo <b class="ui">Zapisz i połącz</b>.</li>
+<li><strong>Edycja, duplikowanie, usuwanie</strong>: kliknij sesję prawym przyciskiem myszy. Usunięcie możesz cofnąć przyciskiem <b class="ui">Cofnij</b> na pasku stanu.</li>
+<li><strong>Grupy</strong>: kliknij przycisk folderu w panelu, aby utworzyć grupę, a potem przeciągnij do niej sesje. Usunięcie grupy nie usuwa jej sesji.</li>
+<li><strong>Kolejność</strong>: przeciągaj sesje i grupy tam, gdzie chcesz je mieć.</li>
+<li><strong>Kolor i notatki</strong>: ustaw je w oknie sesji, aby łatwiej odróżniać serwery.</li>
+</ul>
+<h3 id="ssh-config">Import z konfiguracji SSH</h3>
+<p>☰ → <b class="ui">Importuj SSH config…</b> zamienia hosty z pliku <code>.ssh\config</code> w sesje. Sam plik konfiguracji nie jest zmieniany.</p>
+<h2 id="ssh">SSH</h2>
+<p>Jedno połączenie SSH obsługuje i terminal, i pliki, więc logujesz się tylko raz.</p>
+<h3 id="ssh-auth">Jak Naru się loguje</h3>
+<p>Przy ustawieniu <b class="ui">Auto</b> Naru próbuje po kolei:</p>
+<ol>
+<li>pliku klucza ustawionego w sesji,</li>
+<li>kluczy z agenta SSH (agenta OpenSSH z Windows lub programu Pageant),</li>
+<li>kluczy z folderu <code>.ssh</code>: pliku <code>IdentityFile</code> wskazanego dla tego hosta w <code>.ssh\config</code> albo plików <code>id_rsa</code>, <code>id_ecdsa</code> i <code>id_ed25519</code>,</li>
+<li>hasła.</li>
+</ol>
+<p>Jeśli więc Twoje klucze są w folderze <code>.ssh</code>, nie trzeba niczego ustawiać. Aby użyć konkretnego klucza, otwórz sesję, przejdź do <b class="ui">Logowanie</b> i wskaż go w polu <b class="ui">Plik klucza</b>. Jeśli serwer poprosi o kod jednorazowy, Naru zapyta Cię o niego. Kody nigdy nie są zapisywane.</p>
+<p>Niektóre serwery odrzucają logowanie po zbyt wielu próbach z kluczami. Wskaż wtedy plik klucza w sesji lub wyłącz opcję <b class="ui">Próbuj też kluczy agenta SSH</b>.</p>
+<h3 id="host-key">Gdy klucz hosta się zmieni</h3>
+<p>Naru blokuje połączenie, jeśli klucz serwera różni się od zapisanego. Serwer mógł zostać zainstalowany od nowa albo ktoś może przechwytywać połączenie. Najpierw skontaktuj się z administratorem. Jeśli zmiana jest prawdziwa, usuń stary wiersz tego serwera z pliku <code>.ssh\known_hosts</code> i połącz się ponownie.</p>
+<h3 id="jump">Hosty przesiadkowe</h3>
+<p>Aby dostać się do serwera przez inny serwer, otwórz sesję, przejdź do <b class="ui">Przeskok</b> i dodaj zapisaną sesję lub adres. Możesz połączyć ich kilka w łańcuch. Naru na każdym etapie sprawdza klucz hosta i loguje się.</p>
+<h3 id="tunnels">Tunele</h3>
+<p>Tunele dodaje się w sesji, w sekcji <b class="ui">Tunele</b>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Typ</th>
+<th>Działanie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Lokalny</b></td>
+<td>Otwiera na tym komputerze port prowadzący do adresu dostępnego z serwera</td>
+</tr>
+<tr>
+<td><b class="ui">Zdalny</b></td>
+<td>Otwiera na serwerze port prowadzący do adresu dostępnego z tego komputera</td>
+</tr>
+<tr>
+<td><b class="ui">Dynamiczny (SOCKS)</b></td>
+<td>Serwer proxy SOCKS5 na tym komputerze, z ruchem wychodzącym przez serwer</td>
+</tr>
+</tbody>
+</table></div>
+<p>Włącz opcję <b class="ui">Uruchom po połączeniu</b>, aby tunel otwierał się automatycznie. Podczas połączenia możesz włączać i wyłączać tunele z paska stanu. Zamykają się razem z połączeniem.</p>
+<h2 id="terminal">Terminal</h2>
+<ul>
+<li><strong>Kopiowanie</strong>: zaznacz tekst myszą i naciśnij <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>. Dwukrotne kliknięcie zaznacza słowo, trzykrotne cały wiersz.</li>
+<li><strong>Wklejanie</strong>: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> lub prawy przycisk myszy. Jeśli tekst ma kilka wierszy, Naru pokaże go i najpierw zapyta.</li>
+<li><strong>Szukanie</strong>: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>.</li>
+<li><strong>Otwieranie linków</strong>: <kbd>Ctrl</kbd>+kliknięcie adresu WWW.</li>
+<li><strong>Rozmiar tekstu</strong>: <kbd>Ctrl</kbd>+<kbd>=</kbd>, <kbd>Ctrl</kbd>+<kbd>-</kbd>, a <kbd>Ctrl</kbd>+<kbd>0</kbd> przywraca domyślny.</li>
+<li><strong>W programach korzystających z myszy</strong> (vim, tmux i inne): aby zaznaczyć tekst, przytrzymaj <kbd>Shift</kbd>.</li>
+</ul>
+<p>W oknie sesji sekcja <b class="ui">Terminal</b> zawiera rozmiar czcionki, schemat kolorów, historię przewijania, polecenie uruchamiane po zalogowaniu i inne ustawienia. Dla serwera korzystającego ze starszego kodowania koreańskiego ustaw <b class="ui">Kodowanie</b> na EUC-KR.</p>
+<p>Gdy połączenie zostanie przerwane, kliknij <b class="ui">Połącz ponownie</b> albo kliknij kartę prawym przyciskiem myszy i wybierz to polecenie. To, co było na ekranie, zostaje.</p>
+<h2 id="files">Pliki</h2>
+<p><a class="shot" href="img/pl/ssh.png"><img src="img/pl/ssh.png" alt="Terminal z otwartym panelem plików" loading="lazy" /></a></p>
+<p>W sesji SSH otwórz sekcję <b class="ui">Pliki</b> w lewym panelu (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>). Sesje SFTP i FTP pokazują pliki w całej karcie.</p>
+<ul>
+<li><strong>Wysyłanie</strong>: przeciągnij pliki lub foldery z Eksploratora plików na listę albo użyj przycisku <b class="ui">Wyślij</b>.</li>
+<li><strong>Pobieranie</strong>: zaznacz elementy i kliknij <b class="ui">Pobierz</b>.</li>
+<li><strong>Zmiana nazwy i usuwanie</strong>: <kbd>F2</kbd> i <kbd>Del</kbd>. Folder musi być pusty, aby można go było usunąć. Plików usuniętych na serwerze nie da się odzyskać.</li>
+<li><strong>Ukryte pliki</strong>: opcja <b class="ui">Pokaż ukryte pliki</b>.</li>
+</ul>
+<p>Jeśli plik już istnieje, Naru pyta, czy go pominąć, zmienić nazwę, czy nadpisać. Przerwany transfer nie uszkadza istniejącego wcześniej pliku. Kliknij podsumowanie transferów na pasku stanu, aby zobaczyć postęp, anulować lub ponowić.</p>
+<h3 id="ftp">FTP</h3>
+<p>Sesje FTP domyślnie używają trybu <b class="ui">FTPS jawny</b>. Tryb <b class="ui">FTP bez szyfrowania</b> przesyła hasło i pliki bez szyfrowania, więc używaj go tylko w zaufanej sieci.</p>
+<h2 id="rdp">Pulpit zdalny</h2>
+<p>Służy do łączenia się z komputerem z systemem Windows. Na tamtym komputerze włącz Pulpit zdalny w Ustawienia → System → Pulpit zdalny. Windows Home nie przyjmuje połączeń pulpitu zdalnego, ale można się z niego łączyć.</p>
+<h3 id="rdp-display">Gdzie otwiera się ekran</h3>
+<p>Kliknij ▾ obok sesji albo kliknij sesję prawym przyciskiem myszy.</p>
+<ul>
+<li><b class="ui">W karcie</b>: w oknie Naru. Zdalna rozdzielczość dopasowuje się do rozmiaru karty.</li>
+<li><b class="ui">Pełny ekran</b>: wypełnia wybrany monitor.</li>
+<li><b class="ui">Wszystkie monitory</b>: rozciąga się na wszystkie monitory.</li>
+</ul>
+<p>Naru zapamiętuje wybór i używa go następnym razem. Możesz go zmienić w trakcie połączenia; przełączenie na <b class="ui">Wszystkie monitory</b> lub z tego trybu powoduje ponowne połączenie.</p>
+<h3 id="bar">Pasek na pełnym ekranie</h3>
+<p>Na pełnym ekranie u góry pozostaje mały pasek z nazwą połączenia. Najedź na niego myszą, aby zobaczyć resztę:</p>
+<ul>
+<li>przycisk powrotu do karty,</li>
+<li>pinezkę: gdy pasek nie jest przypięty, chowa się, dopóki nie przesuniesz myszy do górnej krawędzi,</li>
+<li><b class="ui">Położenie paska</b>: z lewej, na środku lub z prawej,</li>
+<li><b class="ui">Sterowanie ekranem</b>,</li>
+<li>pozostałe otwarte karty, dzięki czemu można je przełączać bez wychodzenia z pełnego ekranu.</li>
+</ul>
+<h3 id="clipboard">Schowek i zrzuty ekranu</h3>
+<p>Skopiuj po jednej stronie i wklej po drugiej. Tekst, obrazy i pliki przenoszą się między tym komputerem a zdalnym. Zasady firmowe na zdalnym komputerze mogą to blokować.</p>
+<p>W karcie skrót <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> robi zrzut ekranu na tym komputerze. Aby skróty z klawiszem Windows trafiały na zdalny komputer, włącz opcję <b class="ui">Wysyłaj klawisz Windows</b> w sekcji <b class="ui">Sterowanie ekranem</b>. Na pełnym ekranie zawsze trafiają na zdalny komputer.</p>
+<p>Sekcja <b class="ui">Sterowanie ekranem</b> pozwala też wysłać Ctrl+Alt+Del.</p>
+<h3 id="rdp-more">Więcej ustawień</h3>
+<p>W oknie sesji sekcja <b class="ui">Zaawansowane</b> zawiera dźwięk, głębię kolorów, udostępnianie dysków tego komputera i adres bramy.</p>
+<h2 id="vnc">VNC</h2>
+<p><a class="shot" href="img/pl/vnc.png"><img src="img/pl/vnc.png" alt="Ekran VNC z sekcją sterowania ekranem w lewym panelu" loading="lazy" /></a></p>
+<p>Służy do łączenia się z komputerami Mac, systemem Linux i innymi komputerami z serwerem VNC.</p>
+<p><strong>Łączenie z komputerem Mac</strong>: na Macu włącz Udostępnianie ekranu w Ustawienia systemowe → Ogólne → Udostępnianie. W Naru podaj nazwę użytkownika i hasło z Maca.</p>
+<p>Sekcja <b class="ui">Sterowanie ekranem</b> u góry lewego panelu zawiera:</p>
+<ul>
+<li><b class="ui">Monitor</b>: pokazuje jeden monitor lub wszystkie</li>
+<li><b class="ui">Dopasuj do okna</b></li>
+<li><b class="ui">Pobierz schowek</b> i <b class="ui">Wyślij schowek</b></li>
+<li><b class="ui">Tylko podgląd</b>: oglądanie bez wysyłania klawiszy i ruchów myszy</li>
+<li>Ctrl+Alt+Del</li>
+</ul>
+<p>Samo VNC nie jest szyfrowane. Poza zaufaną siecią ustaw w sesji opcję <b class="ui">Przez SSH</b>, aby połączenie przechodziło przez jedną z Twoich sesji SSH. Pełny ekran działa tak samo jak w <a href="#rdp-display">Pulpicie zdalnym</a>.</p>
+<h2 id="others">Telnet, port szeregowy i lokalne powłoki</h2>
+<ul>
+<li><strong>Telnet</strong>: do starszych urządzeń. Nie jest szyfrowany.</li>
+<li><strong>Port szeregowy</strong>: wybierz port i prędkość. W sekcji <b class="ui">Linia</b> ustaw <b class="ui">Parzystość</b>, <b class="ui">Sterowanie przepływem</b> i pozostałe parametry zgodnie z urządzeniem. Polecenie <b class="ui">Wyślij Break</b> znajdziesz po kliknięciu karty prawym przyciskiem myszy.</li>
+<li><strong>Lokalne powłoki</strong>: PowerShell, Wiersz polecenia i WSL można otworzyć z ekranu startowego lub menu ☰. Skrót <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> otwiera pierwszą z nich.</li>
+</ul>
+<h2 id="split">Karty i widok podzielony</h2>
+<p><a class="shot" href="img/pl/split.png"><img src="img/pl/split.png" alt="Jedna karta podzielona na cztery panele" loading="lazy" /></a></p>
+<ul>
+<li>Podziel bieżący panel skrótem <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> (w prawo) lub <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> (w dół) albo wybierz siatkę do dziewięciu paneli w menu ☰, w pozycji <b class="ui">Podział</b>.</li>
+<li>Przeciągnij kartę na panel, aby ją tam umieścić. Przeciągnij panel na pasek kart, aby znów stał się kartą.</li>
+<li>Między panelami przechodzisz skrótem <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Strzałka</kbd>. Rozmiar zmienisz, przeciągając krawędź.</li>
+<li>Kliknij kartę prawym przyciskiem myszy i wybierz <b class="ui">Przenieś do nowego okna</b>, aby przenieść ją do innego okna. Połączenie nie zostaje przerwane.</li>
+<li><kbd>F11</kbd> rozciąga okno Naru na cały monitor.</li>
+</ul>
+<h3 id="layouts">Zapisywanie układu</h3>
+<p>Jeśli często otwierasz te same serwery obok siebie, kliknij prawym przyciskiem myszy podzieloną kartę i wybierz <b class="ui">Zapisz układ</b>. Układ pojawi się na liście sesji, a dwukrotne kliknięcie połączy od razu wszystkie panele. Najpierw zapisz każde połączenie jako sesję. Listę możesz filtrować przyciskami <b class="ui">Wszystkie</b>, <b class="ui">Sesje</b> i <b class="ui">Układy</b> nad nią.</p>
+<h2 id="accounts">Konta i hasła</h2>
+<p><a class="shot" href="img/pl/accounts.png"><img src="img/pl/accounts.png" alt="Okno kont" loading="lazy" /></a></p>
+<p>Konto to nazwa użytkownika i hasło, z których może korzystać wiele sesji. Otwórz ☰ → <b class="ui">Konta i hasła…</b>.</p>
+<ul>
+<li>Gdy zalogujesz się i zapiszesz hasło, Naru tworzy konto. Sesje z tą samą nazwą użytkownika i tym samym hasłem współdzielą jedno konto.</li>
+<li>Jeśli hasło się zmieniło, podaj nowe, gdy program o to poprosi, i zostaw włączoną opcję <b class="ui">Zapisz</b>. Zapisane hasło zaktualizuje się po udanym logowaniu.</li>
+<li>Okno pokazuje, które sesje używają każdego konta. Zmiana konta w tym miejscu dotyczy ich wszystkich.</li>
+</ul>
+<h3 id="master">Hasło główne</h3>
+<p>Hasła są szyfrowane na tym komputerze, a klucz jest przechowywany na Twoim koncie Windows. Ustaw <b class="ui">Hasło główne</b>, jeśli chcesz otwierać sejf haseł na innym komputerze lub po ponownej instalacji Windows.</p>
+<p>Jeśli sejf haseł jest zablokowany, a zapomnisz hasła głównego, nie da się go odzyskać. Można tylko utworzyć nowy sejf.</p>
+<h2 id="pcs">Praca na kilku komputerach</h2>
+<h3 id="sync">Synchronizacja komputerów</h3>
+<p><a class="shot" href="img/pl/sync.png"><img src="img/pl/sync.png" alt="Okno synchronizacji komputerów z numerem parowania" loading="lazy" /></a></p>
+<p>Dwa komputery w tej samej sieci mogą współdzielić sesje, grupy, konta wraz z hasłami oraz układy. Komputery łączą się ze sobą bezpośrednio, a ruch jest szyfrowany. Nic nie przechodzi przez serwer. Synchronizacja jest wyłączona, dopóki jej nie włączysz.</p>
+<ol>
+<li>Na obu komputerach otwórz ☰ → <b class="ui">Synchronizuj komputery…</b> i włącz opcję <b class="ui">Synchronizacja</b>.</li>
+<li>Jeśli Zapora systemu Windows o to zapyta, zezwól na dostęp dla typu sieci, w której jesteś.</li>
+<li>Na obu komputerach kliknij <b class="ui">Dodaj komputer</b>, a potem na jednym z nich kliknij <b class="ui">Połącz</b> obok drugiego komputera.</li>
+<li>Na obu komputerach pojawi się numer. Jeśli numery są takie same, kliknij na obu <b class="ui">Ta sama</b>.</li>
+</ol>
+<p>Od tej chwili zmiany od razu pojawiają się na drugim komputerze. Zmiany wprowadzone, gdy któryś komputer był wyłączony, zostaną uzgodnione, gdy następnym razem Naru będzie działać na obu. Dla każdej sesji i konta wygrywa najnowsza zmiana, a usunięcia również są przekazywane.</p>
+<ul>
+<li>Jeśli drugiego komputera nie ma na liście, wpisz jego adres IP w polu <b class="ui">Szukaj po adresie</b>.</li>
+<li>Aby zakończyć synchronizację, kliknij <b class="ui">Rozłącz</b> na <strong>obu</strong> komputerach. Ustawienia, które zostały już odebrane, pozostają.</li>
+<li>Pliki kluczy, zaufane klucze hostów i ustawienia okna, takie jak język, nie są synchronizowane.</li>
+<li>Pilnuj, aby zegary na obu komputerach były ustawione prawidłowo, bo to one decydują, która zmiana jest nowsza.</li>
+</ul>
+<h3 id="export">Eksport i import</h3>
+<p>☰ → <b class="ui">Eksportuj sesje…</b> zapisuje sesje do pliku, a <b class="ui">Importuj sesje…</b> odczytuje go na innym komputerze. Włącz opcję <b class="ui">Dołącz hasła</b>, aby dołączyć hasła. Plik jest wtedy szyfrowany wybraną przez Ciebie frazą hasła. Pliki kluczy prywatnych i układy nie są dołączane.</p>
+<h2 id="settings">Ustawienia i aktualizacje</h2>
+<ul>
+<li><strong>Język</strong>: ☰ → <b class="ui">Język</b>. Wybór <b class="ui">Systemowy</b> oznacza język systemu Windows.</li>
+<li><strong>Panel</strong>: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> ukrywa go lub pokazuje. Opcja <b class="ui">Strona panelu</b> przenosi go na lewą lub prawą stronę.</li>
+<li><strong>Aktualizacje</strong>: Naru sprawdza je raz dziennie i gdy jest nowa wersja, pokazuje przycisk na pasku tytułu. Nic nie jest pobierane, dopóki go nie klikniesz. Aby sprawdzić od razu, wybierz ☰ → <b class="ui">Sprawdź aktualizacje</b>.</li>
+</ul>
+<h2 id="shortcuts">Skróty klawiaturowe</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Klawisze</th>
+<th>Działanie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td>
+<td><b class="ui">Szybkie otwieranie</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td>
+<td><b class="ui">Nowa karta</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></td>
+<td><b class="ui">Nowa sesja</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></td>
+<td><b class="ui">Powłoka lokalna</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td>
+<td><b class="ui">Zamknij kartę</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd></td>
+<td>Następna lub poprzednia karta</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>1</kbd> … <kbd>Ctrl</kbd>+<kbd>9</kbd></td>
+<td>Przejście do wybranej karty</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd></td>
+<td><b class="ui">Podziel w prawo</b>, <b class="ui">Podziel w dół</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Strzałka</kbd></td>
+<td>Przejście do innego panelu</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd></td>
+<td>Ukrycie lub pokazanie panelu</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td>
+<td><b class="ui">Przełącz sesje/pliki</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd></td>
+<td>Menu ☰</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td>
+<td>Menu bieżącej karty</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td>
+<td><b class="ui">Znajdź w terminalu</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td>
+<td>Kopiowanie i wklejanie w terminalu</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>=</kbd>, <kbd>Ctrl</kbd>+<kbd>-</kbd>, <kbd>Ctrl</kbd>+<kbd>0</kbd></td>
+<td>Większy, mniejszy i domyślny tekst</td>
+</tr>
+<tr>
+<td><kbd>F11</kbd></td>
+<td>Rozciągnięcie na cały monitor</td>
+</tr>
+</tbody>
+</table></div>
+<p>Gdy klawiatura jest przechwycona przez zdalny ekran, klawisze trafiają na zdalny komputer. Kliknij poza ekranem, aby używać skrótów Naru.</p>
+<h2 id="trouble">Rozwiązywanie problemów</h2>
+<p><strong>Połączenie się nie udaje lub przekracza limit czasu.</strong> Sprawdź adres i port oraz to, czy serwer jest włączony i dostępny z tej sieci. Przeszkodą może być VPN lub zapora.</p>
+<p><strong>Mój klucz SSH nie jest używany.</strong> Gdy w sesji nie ma pliku klucza, Naru używa maksymalnie trzech kluczy z folderu <code>.ssh</code>. Jeśli Twój klucz ma inną nazwę, wskaż go w sesji w sekcji <b class="ui">Logowanie</b>.</p>
+<p><strong>Pulpit zdalny nie łączy się.</strong> Sprawdź, czy Pulpit zdalny jest włączony, a komputer nie jest uśpiony. Jeśli na tym komputerze logujesz się kontem Microsoft, jako nazwę użytkownika podaj pełny adres e-mail.</p>
+<p><strong>Kopiowanie i wklejanie nie działa w Pulpicie zdalnym.</strong> Sprawdź, czy w sesji, w sekcji <b class="ui">Zaawansowane</b>, włączona jest opcja <b class="ui">Schowek</b>. Jeśli kopiować nie może też systemowa aplikacja Pulpitu zdalnego, blokują to zasady na zdalnym komputerze.</p>
+<p><strong>Ekran Maca działa wolno.</strong> Włącz opcję <b class="ui">Dopasuj do okna</b>, aby Mac wysyłał mniejszy obraz, i w miarę możliwości korzystaj z sieci przewodowej.</p>
+<p><strong>Synchronizacja komputerów nie znajduje drugiego komputera.</strong> Oba komputery muszą być w tej samej sieci i mieć włączoną opcję <b class="ui">Synchronizacja</b>. Skorzystaj z pola <b class="ui">Szukaj po adresie</b>. Jeśli zamknięto monit zapory, zezwól na Naru w Zabezpieczenia Windows → Zapora i ochrona sieci → Zezwalaj aplikacji na dostęp przez zaporę.</p>
+<p><strong>Nazwy plików wyświetlają się jako nieczytelne znaki.</strong> Wybierz w sesji drugie ustawienie w polu <b class="ui">Kodowanie</b>.</p>
+<h2 id="data">Dane i usuwanie</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Lokalizacja</th>
+<th>Zawartość</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%APPDATA%\naru\sessions.json</code></td>
+<td>Sesje, grupy, układy i nazwy kont. Bez haseł</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\secrets.naru</code></td>
+<td>Zaszyfrowane hasła</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\ui.json</code></td>
+<td>Język, położenie okna, ostatnie połączenia</td>
+</tr>
+<tr>
+<td><code>%USERPROFILE%\.ssh\known_hosts</code></td>
+<td>Zaufane klucze hostów SSH, wspólne z OpenSSH</td>
+</tr>
+</tbody>
+</table></div>
+<p>Odinstalowanie Naru w Ustawieniach systemu Windows zachowuje te pliki. Aby usunąć wszystko, skasuj także folder <code>%APPDATA%\naru</code>. Nie usuwaj folderu <code>.ssh</code>, bo korzystają z niego inne programy.</p>
+</main>
+</div>
+<script>
+  // The section stays the same when the language changes.
+  document.getElementById("lang").addEventListener("change", (e) => {
+    try { localStorage.setItem("naru-manual-lang", e.target.value); } catch {}
+    location.href = e.target.value + ".html" + location.hash;
+  });
+  if (matchMedia("(max-width: 899px)").matches) document.querySelector(".toc").open = false;
+</script>
+</body>
+</html>

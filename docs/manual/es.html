@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Manual de Naru</title>
+<meta name="description" content="Naru es una aplicación de acceso remoto para Windows. SSH, transferencia de archivos, Escritorio remoto, VNC, Telnet, puerto serie y shells locales se abren como pestañas en una sola ventana." />
+<link rel="icon" type="image/png" href="../assets/naru-icon.png" />
+<link rel="stylesheet" href="manual.css" />
+<link rel="alternate" hreflang="en" href="https://onmcore.github.io/naru-releases/manual/en.html" />
+<link rel="alternate" hreflang="ko" href="https://onmcore.github.io/naru-releases/manual/ko.html" />
+<link rel="alternate" hreflang="ja" href="https://onmcore.github.io/naru-releases/manual/ja.html" />
+<link rel="alternate" hreflang="zh-Hans" href="https://onmcore.github.io/naru-releases/manual/zh-Hans.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://onmcore.github.io/naru-releases/manual/zh-Hant.html" />
+<link rel="alternate" hreflang="de" href="https://onmcore.github.io/naru-releases/manual/de.html" />
+<link rel="alternate" hreflang="fr" href="https://onmcore.github.io/naru-releases/manual/fr.html" />
+<link rel="alternate" hreflang="es" href="https://onmcore.github.io/naru-releases/manual/es.html" />
+<link rel="alternate" hreflang="it" href="https://onmcore.github.io/naru-releases/manual/it.html" />
+<link rel="alternate" hreflang="pt-BR" href="https://onmcore.github.io/naru-releases/manual/pt-BR.html" />
+<link rel="alternate" hreflang="nl" href="https://onmcore.github.io/naru-releases/manual/nl.html" />
+<link rel="alternate" hreflang="pl" href="https://onmcore.github.io/naru-releases/manual/pl.html" />
+<link rel="alternate" hreflang="cs" href="https://onmcore.github.io/naru-releases/manual/cs.html" />
+<link rel="alternate" hreflang="ru" href="https://onmcore.github.io/naru-releases/manual/ru.html" />
+<link rel="alternate" hreflang="uk" href="https://onmcore.github.io/naru-releases/manual/uk.html" />
+<link rel="alternate" hreflang="tr" href="https://onmcore.github.io/naru-releases/manual/tr.html" />
+<link rel="alternate" hreflang="vi" href="https://onmcore.github.io/naru-releases/manual/vi.html" />
+<link rel="alternate" hreflang="id" href="https://onmcore.github.io/naru-releases/manual/id.html" />
+</head>
+<body>
+<header>
+  <a class="brand" href="#"><img src="../assets/naru-icon.png" alt="" />Naru</a>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es" selected>Español</option><option value="it">Italiano</option><option value="pt-BR">Português (Brasil)</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="tr">Türkçe</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option></select>
+  <a class="download" href="https://github.com/onmcore/naru-releases/releases/latest">Descargar</a>
+</header>
+<div class="page">
+<details class="toc" open><summary>Contenido</summary><nav aria-label="Contenido"><ol><li><a href="#install">Instalar y empezar</a></li><li><a href="#window">La ventana</a></li><li><a href="#sessions">Sesiones</a></li><li><a href="#ssh">SSH</a></li><li><a href="#terminal">Terminal</a></li><li><a href="#files">Archivos</a></li><li><a href="#rdp">Escritorio remoto</a></li><li><a href="#vnc">VNC</a></li><li><a href="#others">Telnet, puerto serie y shells locales</a></li><li><a href="#split">Pestañas y vista dividida</a></li><li><a href="#accounts">Cuentas y contraseñas</a></li><li><a href="#pcs">Usar varios equipos</a></li><li><a href="#settings">Ajustes y actualizaciones</a></li><li><a href="#shortcuts">Atajos de teclado</a></li><li><a href="#trouble">Solución de problemas</a></li><li><a href="#data">Datos y desinstalación</a></li></ol></nav></details>
+<main>
+<h1>Manual de Naru</h1>
+<p>Naru es una aplicación de acceso remoto para Windows. SSH, transferencia de archivos, Escritorio remoto, VNC, Telnet, puerto serie y shells locales se abren como pestañas en una sola ventana.</p>
+<h2 id="install">Instalar y empezar</h2>
+<p>Necesitas Windows 10 de 64 bits o posterior. Descarga el instalador <code>naru_…_x64-setup.exe</code> desde la <a href="https://github.com/onmcore/naru-releases/releases/latest">página de Releases</a>. Puedes instalar Naru para todos los usuarios del equipo o solo para ti.</p>
+<p>Es posible que Windows indique que ha protegido tu PC, porque los archivos no llevan un certificado de firma de código de Windows. Si descargaste el archivo desde la página de versiones anterior, elige <strong>Más información</strong> y después <strong>Ejecutar de todas formas</strong>.</p>
+<h3 id="first">Tu primera conexión</h3>
+<ol>
+<li>En <b class="ui">Conexión rápida</b>, elige el tipo de conexión y escribe una dirección como <code>user@example.com</code>. Añade el puerto si no es el predeterminado: <code>user@example.com:2222</code>.</li>
+<li>Haz clic en <b class="ui">Conectar</b>.</li>
+<li>En la primera conexión a un servidor SSH, Naru muestra la huella digital de la clave. Compárala con la que te dé el administrador del servidor y haz clic en <b class="ui">Confiar y guardar</b>.</li>
+<li>Escribe la contraseña. Activa <b class="ui">Guardar</b> para almacenarla cifrada.</li>
+</ol>
+<p>Para conservar la conexión en la lista, haz clic derecho en su pestaña y elige <b class="ui">Guardar como sesión</b>.</p>
+<h2 id="window">La ventana</h2>
+<p><a class="shot" href="img/es/home.png"><img src="img/es/home.png" alt="Ventana de Naru con las sesiones guardadas a la izquierda y la pantalla de inicio a la derecha" loading="lazy" /></a></p>
+<ul>
+<li><strong>Panel izquierdo</strong>: tus sesiones. Mientras esté conectada una pestaña que admita archivos, el panel también incluye <b class="ui">Archivos</b>. En las pantallas remotas, <b class="ui">Controles de pantalla</b> aparecen en la parte superior.</li>
+<li><strong>Pestañas</strong>: cada pestaña es una conexión, o varias si la divides. <code>+</code> abre una pestaña nueva.</li>
+<li><strong>Menú ☰</strong>: todo lo que no está a la vista, como importar, cuentas, sincronización e idioma.</li>
+<li><strong>Barra de estado</strong>: dirección, transferencias y mensajes como <b class="ui">Deshacer</b> después de eliminar algo.</li>
+</ul>
+<p>El punto sobre el icono de una sesión muestra su estado: verde significa conectada y rojo, desconectada. El punto a la derecha del nombre es el color que elegiste para esa sesión.</p>
+<p><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> abre <b class="ui">Apertura rápida</b>. Escribe parte de un nombre para ir a una sesión, pestaña o comando, o escribe <code>user@host</code> para conectarte.</p>
+<h2 id="sessions">Sesiones</h2>
+<p>Una sesión es una conexión guardada. Haz doble clic en ella para conectarte.</p>
+<p><a class="shot" href="img/es/session.png"><img src="img/es/session.png" alt="La ventana de sesión" loading="lazy" /></a></p>
+<ul>
+<li><strong>Crear</strong>: haz clic en <code>+</code> en el panel o pulsa <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>. Elige el tipo arriba, indica el host y haz clic en <b class="ui">Guardar</b> o en <b class="ui">Guardar y conectar</b>.</li>
+<li><strong>Editar, duplicar, eliminar</strong>: haz clic derecho en la sesión. Puedes recuperar lo eliminado con <b class="ui">Deshacer</b> en la barra de estado.</li>
+<li><strong>Agrupar</strong>: haz clic en el botón de carpeta del panel para crear un grupo y arrastra las sesiones a él. Al eliminar un grupo, sus sesiones se conservan.</li>
+<li><strong>Ordenar</strong>: arrastra las sesiones y los grupos donde quieras.</li>
+<li><strong>Color y notas</strong>: configúralos en la ventana de sesión para distinguir los servidores.</li>
+</ul>
+<h3 id="ssh-config">Importar desde la configuración de SSH</h3>
+<p>☰ → <b class="ui">Importar SSH config…</b> convierte en sesiones los hosts de <code>.ssh\config</code>. Tu archivo de configuración no se modifica.</p>
+<h2 id="ssh">SSH</h2>
+<p>Una sola conexión SSH sirve para el terminal y para los archivos, así que solo inicias sesión una vez.</p>
+<h3 id="ssh-auth">Cómo inicia sesión Naru</h3>
+<p>Con <b class="ui">Auto</b>, Naru prueba lo siguiente, en este orden:</p>
+<ol>
+<li>El archivo de clave indicado en la sesión</li>
+<li>Las claves del agente SSH (agente OpenSSH de Windows o Pageant)</li>
+<li>Las claves de tu carpeta <code>.ssh</code>: el <code>IdentityFile</code> que <code>.ssh\config</code> asigne a ese host, o <code>id_rsa</code>, <code>id_ecdsa</code> e <code>id_ed25519</code></li>
+<li>La contraseña</li>
+</ol>
+<p>Por tanto, si tus claves están en <code>.ssh</code>, no hace falta configurar nada. Para usar una clave concreta, abre la sesión, ve a <b class="ui">Autenticación</b> y elige el <b class="ui">Archivo de clave</b>. Si el servidor pide un código de un solo uso, Naru te lo pide. Los códigos nunca se guardan.</p>
+<p>Algunos servidores rechazan el inicio de sesión tras probar demasiadas claves. Elige el archivo de clave en la sesión o desactiva <b class="ui">Probar también el agente SSH</b>.</p>
+<h3 id="host-key">Cuando cambia la clave del host</h3>
+<p>Naru bloquea la conexión si la clave de un servidor no coincide con la guardada. Puede que se haya reinstalado el servidor o que alguien esté interceptando la conexión. Consulta primero con el administrador. Si el cambio es legítimo, elimina de <code>.ssh\known_hosts</code> la línea antigua de ese servidor y vuelve a conectarte.</p>
+<h3 id="jump">Hosts de salto</h3>
+<p>Para llegar a un servidor a través de otro, abre la sesión, ve a <b class="ui">Salto</b> y añade una sesión guardada o una dirección. Puedes encadenar varios. Naru comprueba la clave del host e inicia sesión en cada paso.</p>
+<h3 id="tunnels">Túneles</h3>
+<p>Añade túneles en la sesión, en <b class="ui">Túneles</b>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Local</b></td>
+<td>Abre en este equipo un puerto que lleva a una dirección a la que llega el servidor</td>
+</tr>
+<tr>
+<td><b class="ui">Remoto</b></td>
+<td>Abre en el servidor un puerto que lleva a una dirección a la que llega este equipo</td>
+</tr>
+<tr>
+<td><b class="ui">Dinámico (SOCKS)</b></td>
+<td>Un proxy SOCKS5 en este equipo que sale a través del servidor</td>
+</tr>
+</tbody>
+</table></div>
+<p>Activa <b class="ui">Iniciar al conectar</b> para que el túnel se abra automáticamente. Mientras estés conectado, puedes activar y desactivar los túneles desde la barra de estado. Se cierran junto con la conexión.</p>
+<h2 id="terminal">Terminal</h2>
+<ul>
+<li><strong>Copiar</strong>: selecciona con el ratón y pulsa <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>. Con doble clic se selecciona una palabra y con triple clic, una línea.</li>
+<li><strong>Pegar</strong>: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> o clic derecho. Si el texto tiene varias líneas, Naru lo muestra y pregunta antes.</li>
+<li><strong>Buscar</strong>: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>.</li>
+<li><strong>Abrir un enlace</strong>: <kbd>Ctrl</kbd> + clic en una dirección web.</li>
+<li><strong>Tamaño del texto</strong>: <kbd>Ctrl</kbd>+<kbd>=</kbd>, <kbd>Ctrl</kbd>+<kbd>-</kbd> y <kbd>Ctrl</kbd>+<kbd>0</kbd> para restablecerlo.</li>
+<li><strong>En programas que usan el ratón</strong> (vim, tmux y otros): mantén pulsada la tecla <kbd>Shift</kbd> para seleccionar texto.</li>
+</ul>
+<p>En la ventana de sesión, <b class="ui">Terminal</b> incluye el tamaño de fuente, los colores, el historial, un comando que se ejecuta tras iniciar sesión y más. Si un servidor usa la antigua codificación coreana, ajusta <b class="ui">Codificación</b> a EUC-KR.</p>
+<p>Si se corta una conexión, haz clic en <b class="ui">Reconectar</b> o haz clic derecho en la pestaña y elige esa opción. Lo que había en la pantalla se conserva.</p>
+<h2 id="files">Archivos</h2>
+<p><a class="shot" href="img/es/ssh.png"><img src="img/es/ssh.png" alt="Terminal con el panel de archivos abierto" loading="lazy" /></a></p>
+<p>En una sesión SSH, abre <b class="ui">Archivos</b> en el panel izquierdo (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>). Las sesiones SFTP y FTP muestran los archivos en toda la pestaña.</p>
+<ul>
+<li><strong>Subir</strong>: arrastra archivos o carpetas desde el Explorador de archivos a la lista, o usa <b class="ui">Subir</b>.</li>
+<li><strong>Descargar</strong>: selecciona los elementos y haz clic en <b class="ui">Descargar</b>.</li>
+<li><strong>Cambiar nombre y eliminar</strong>: <kbd>F2</kbd> y <kbd>Del</kbd>. Una carpeta tiene que estar vacía para poder eliminarla. Los archivos eliminados en el servidor no se pueden recuperar.</li>
+<li><strong>Archivos ocultos</strong>: <b class="ui">Mostrar archivos ocultos</b>.</li>
+</ul>
+<p>Si un archivo ya existe, Naru pregunta si quieres omitirlo, cambiarle el nombre o sobrescribirlo. Una transferencia interrumpida no daña el archivo que había. Haz clic en el resumen de transferencias de la barra de estado para ver el progreso, cancelar o reintentar.</p>
+<h3 id="ftp">FTP</h3>
+<p>Las sesiones FTP usan <b class="ui">FTPS explícito</b> salvo que elijas otra cosa. <b class="ui">FTP sin cifrar</b> envía la contraseña y los archivos sin cifrar, así que úsalo solo en una red de confianza.</p>
+<h2 id="rdp">Escritorio remoto</h2>
+<p>Sirve para conectarte a un equipo con Windows. En ese equipo, activa el Escritorio remoto en Configuración → Sistema → Escritorio remoto. Windows Home no puede recibir conexiones de Escritorio remoto, pero sí puedes conectarte desde él.</p>
+<h3 id="rdp-display">Dónde se abre la pantalla</h3>
+<p>Haz clic en ▾ junto a la sesión o haz clic derecho en ella.</p>
+<ul>
+<li><b class="ui">En la pestaña</b>: dentro de la ventana de Naru. La resolución remota se adapta al tamaño de la pestaña.</li>
+<li><b class="ui">Pantalla completa</b>: ocupa el monitor que elijas.</li>
+<li><b class="ui">Todos los monitores</b>: se extiende por todos los monitores.</li>
+</ul>
+<p>Naru recuerda tu elección y la usa la próxima vez. Puedes cambiar de modo durante la conexión; al pasar a <b class="ui">Todos los monitores</b> o salir de ese modo se vuelve a conectar.</p>
+<h3 id="bar">La barra en pantalla completa</h3>
+<p>En pantalla completa, arriba queda una pequeña barra con el nombre de la conexión. Pasa el ratón por encima para ver el resto:</p>
+<ul>
+<li>El botón para volver a la pestaña</li>
+<li>La chincheta. Si la barra no está fijada, se oculta hasta que lleves el ratón al borde superior</li>
+<li><b class="ui">Posición de la barra</b>: izquierda, centro o derecha</li>
+<li><b class="ui">Controles de pantalla</b></li>
+<li>Las demás pestañas abiertas, para cambiar sin salir de la pantalla completa</li>
+</ul>
+<h3 id="clipboard">Portapapeles y capturas de pantalla</h3>
+<p>Copia en un lado y pega en el otro. El texto, las imágenes y los archivos funcionan entre este equipo y el remoto. Una directiva de empresa del equipo remoto puede bloquearlo.</p>
+<p>En una pestaña, <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> hace la captura de pantalla en este equipo. Para que los atajos con la tecla Windows vayan al equipo remoto, activa <b class="ui">Enviar tecla Windows</b> en <b class="ui">Controles de pantalla</b>. En pantalla completa siempre van al equipo remoto.</p>
+<p>Desde <b class="ui">Controles de pantalla</b> también puedes enviar Ctrl+Alt+Del.</p>
+<h3 id="rdp-more">Más ajustes</h3>
+<p>En <b class="ui">Avanzado</b>, en la ventana de sesión, están el sonido, la profundidad de color, el uso compartido de las unidades de este equipo y la dirección de la puerta de enlace.</p>
+<h2 id="vnc">VNC</h2>
+<p><a class="shot" href="img/es/vnc.png"><img src="img/es/vnc.png" alt="Una pantalla VNC con los controles de pantalla en el panel izquierdo" loading="lazy" /></a></p>
+<p>Úsalo para Mac, Linux y otros equipos que ejecuten un servidor VNC.</p>
+<p><strong>Conectarse a un Mac</strong>: en el Mac, activa Compartir pantalla en Ajustes del Sistema → General → Compartir. En Naru, escribe el nombre de usuario y la contraseña del Mac.</p>
+<p>El apartado <b class="ui">Controles de pantalla</b>, en la parte superior del panel izquierdo, ofrece:</p>
+<ul>
+<li><b class="ui">Monitor</b>: ver un monitor o todos</li>
+<li><b class="ui">Ajustar a ventana</b></li>
+<li><b class="ui">Traer portapapeles</b> y <b class="ui">Enviar portapapeles</b></li>
+<li><b class="ui">Solo ver</b>: observar sin enviar pulsaciones ni acciones del ratón</li>
+<li>Ctrl+Alt+Del</li>
+</ul>
+<p>VNC no está cifrado de por sí. Fuera de una red de confianza, configura <b class="ui">Vía SSH</b> en la sesión para pasar por una de tus sesiones SSH. La pantalla completa funciona igual que en <a href="#rdp-display">Escritorio remoto</a>.</p>
+<h2 id="others">Telnet, puerto serie y shells locales</h2>
+<ul>
+<li><strong>Telnet</strong>: para equipos antiguos. No está cifrado.</li>
+<li><strong>Puerto serie</strong>: elige el puerto y la velocidad. Ajusta <b class="ui">Paridad</b>, <b class="ui">Control de flujo</b> y el resto en <b class="ui">Línea</b> según el dispositivo. Haz clic derecho en la pestaña para usar <b class="ui">Enviar Break</b>.</li>
+<li><strong>Shells locales</strong>: PowerShell, Símbolo del sistema y WSL se abren desde la pantalla de inicio o el menú ☰. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> abre el primero.</li>
+</ul>
+<h2 id="split">Pestañas y vista dividida</h2>
+<p><a class="shot" href="img/es/split.png"><img src="img/es/split.png" alt="Una pestaña dividida en cuatro paneles" loading="lazy" /></a></p>
+<ul>
+<li>Divide el panel actual con <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> (derecha) o <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> (abajo), o elige una cuadrícula de hasta nueve paneles con <b class="ui">Dividir</b> en el menú ☰.</li>
+<li>Arrastra una pestaña a un panel para colocarla ahí. Arrastra un panel a la barra de pestañas para que vuelva a ser una pestaña.</li>
+<li>Muévete entre paneles con <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Flecha</kbd>. Arrastra el borde para cambiar el tamaño.</li>
+<li>Haz clic derecho en una pestaña y elige <b class="ui">Mover a nueva ventana</b> para llevarla a otra ventana. Sigue conectada.</li>
+<li><kbd>F11</kbd> hace que la ventana de Naru ocupe todo el monitor.</li>
+</ul>
+<h3 id="layouts">Guardar un diseño</h3>
+<p>Si sueles abrir los mismos servidores uno al lado del otro, haz clic derecho en la pestaña dividida y elige <b class="ui">Guardar diseño</b>. El diseño aparece en la lista de sesiones y, con un doble clic, se conectan todos los paneles a la vez. Antes, guarda cada conexión como sesión. Usa <b class="ui">Todos</b>, <b class="ui">Sesiones</b> y <b class="ui">Diseños</b>, encima de la lista, para filtrarla.</p>
+<h2 id="accounts">Cuentas y contraseñas</h2>
+<p><a class="shot" href="img/es/accounts.png"><img src="img/es/accounts.png" alt="La ventana de cuentas" loading="lazy" /></a></p>
+<p>Una cuenta es un nombre de usuario y una contraseña que pueden compartir varias sesiones. Abre ☰ → <b class="ui">Cuentas y contraseñas…</b>.</p>
+<ul>
+<li>Cuando inicias sesión y guardas la contraseña, Naru crea la cuenta. Las sesiones con el mismo usuario y contraseña comparten una.</li>
+<li>Si la contraseña ha cambiado, escribe la nueva cuando se te pida y deja activado <b class="ui">Guardar</b>. La guardada se actualiza cuando el inicio de sesión tiene éxito.</li>
+<li>La ventana muestra qué sesiones usan cada cuenta. Si cambias una cuenta aquí, el cambio se aplica a todas ellas.</li>
+</ul>
+<h3 id="master">Contraseña maestra</h3>
+<p>Las contraseñas se cifran en este equipo y la clave se conserva en tu cuenta de Windows. Define una <b class="ui">Contraseña maestra</b> si quieres abrir el almacén en otro equipo o después de reinstalar Windows.</p>
+<p>Si el almacén está bloqueado y olvidas la contraseña maestra, no se puede recuperar. Solo puedes crear un almacén nuevo.</p>
+<h2 id="pcs">Usar varios equipos</h2>
+<h3 id="sync">Sincronización entre equipos</h3>
+<p><a class="shot" href="img/es/sync.png"><img src="img/es/sync.png" alt="La ventana de sincronización mostrando el número de vinculación" loading="lazy" /></a></p>
+<p>Dos equipos de la misma red pueden compartir sesiones, grupos, cuentas con sus contraseñas y diseños. Los equipos se conectan directamente entre sí y el tráfico va cifrado. Nada pasa por un servidor. La sincronización está desactivada hasta que la actives.</p>
+<ol>
+<li>En los dos equipos, abre ☰ → <b class="ui">Sincronizar PC…</b> y activa <b class="ui">Sincronizar</b>.</li>
+<li>Si el Firewall de Windows pregunta, permite el acceso para el tipo de red en el que estés.</li>
+<li>Haz clic en <b class="ui">Añadir PC</b> en los dos equipos y, en uno de ellos, haz clic en <b class="ui">Conectar</b> junto al otro equipo.</li>
+<li>Los dos equipos muestran un número. Si los números son iguales, haz clic en <b class="ui">Igual</b> en ambos.</li>
+</ol>
+<p>A partir de entonces, los cambios aparecen enseguida en el otro equipo. Los cambios hechos mientras un equipo está apagado se ponen al día la próxima vez que Naru esté funcionando en los dos. En cada sesión y cuenta prevalece el cambio más reciente, y las eliminaciones también se transmiten.</p>
+<ul>
+<li>Si el otro equipo no aparece en la lista, escribe su dirección IP en <b class="ui">Buscar por dirección</b>.</li>
+<li>Para dejar de sincronizar, haz clic en <b class="ui">Desvincular</b> en <strong>los dos</strong> equipos. Los ajustes ya recibidos se conservan.</li>
+<li>No se sincronizan los archivos de clave, las claves de host de confianza ni los ajustes de la ventana, como el idioma.</li>
+<li>Mantén bien ajustado el reloj de los dos equipos, porque de él depende qué cambio es más reciente.</li>
+</ul>
+<h3 id="export">Exportar e importar</h3>
+<p>☰ → <b class="ui">Exportar sesiones…</b> guarda las sesiones en un archivo, y <b class="ui">Importar sesiones…</b> lo lee en otro equipo. Activa <b class="ui">Incluir contraseñas</b> para añadir las contraseñas. En ese caso, el archivo se cifra con la frase de contraseña que elijas. Los archivos de clave privada y los diseños no se incluyen.</p>
+<h2 id="settings">Ajustes y actualizaciones</h2>
+<ul>
+<li><strong>Idioma</strong>: ☰ → <b class="ui">Idioma</b>. <b class="ui">Sistema</b> usa el idioma de Windows.</li>
+<li><strong>Panel lateral</strong>: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> lo oculta o lo muestra. <b class="ui">Lado del panel</b> lo mueve a la izquierda o a la derecha.</li>
+<li><strong>Actualizaciones</strong>: Naru comprueba una vez al día y muestra un botón en la barra de título cuando hay una versión nueva. No se descarga nada hasta que hagas clic en él. Para comprobarlo ahora, elige ☰ → <b class="ui">Buscar actualizaciones</b>.</li>
+</ul>
+<h2 id="shortcuts">Atajos de teclado</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Teclas</th>
+<th>Acción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td>
+<td><b class="ui">Apertura rápida</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td>
+<td><b class="ui">Nueva pestaña</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></td>
+<td><b class="ui">Nueva sesión</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></td>
+<td><b class="ui">Shell local</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td>
+<td><b class="ui">Cerrar pestaña</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd></td>
+<td>Pestaña siguiente o anterior</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>1</kbd> … <kbd>Ctrl</kbd>+<kbd>9</kbd></td>
+<td>Ir a esa pestaña</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd></td>
+<td><b class="ui">Dividir a la derecha</b>, <b class="ui">Dividir hacia abajo</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Flecha</kbd></td>
+<td>Ir a otro panel</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd></td>
+<td>Ocultar o mostrar el panel lateral</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td>
+<td><b class="ui">Alternar sesiones/archivos</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd></td>
+<td>Menú ☰</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td>
+<td>Menú de la pestaña actual</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td>
+<td><b class="ui">Buscar en terminal</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td>
+<td>Copiar y pegar en el terminal</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>=</kbd>, <kbd>Ctrl</kbd>+<kbd>-</kbd>, <kbd>Ctrl</kbd>+<kbd>0</kbd></td>
+<td>Agrandar, reducir o restablecer el texto</td>
+</tr>
+<tr>
+<td><kbd>F11</kbd></td>
+<td>Ocupar todo el monitor</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mientras una pantalla remota tiene el foco del teclado, las teclas van al equipo remoto. Haz clic fuera de la pantalla para usar los atajos de Naru.</p>
+<h2 id="trouble">Solución de problemas</h2>
+<p><strong>La conexión falla o se agota el tiempo de espera.</strong> Comprueba la dirección y el puerto, y que el servidor esté encendido y sea accesible desde esta red. Puede que una VPN o un firewall lo impidan.</p>
+<p><strong>No se usa mi clave SSH.</strong> Si la sesión no tiene un archivo de clave, Naru usa hasta tres claves de <code>.ssh</code>. Si tu clave tiene otro nombre, elígela en <b class="ui">Autenticación</b>, en la sesión.</p>
+<p><strong>El Escritorio remoto no conecta.</strong> Comprueba que el Escritorio remoto esté activado y que el equipo no esté en suspensión. Si en ese equipo se inicia sesión con una cuenta Microsoft, usa la dirección de correo completa como nombre de usuario.</p>
+<p><strong>Copiar y pegar no funciona en el Escritorio remoto.</strong> Comprueba que <b class="ui">Portapapeles</b> esté activado en <b class="ui">Avanzado</b>, en la sesión. Si la aplicación Escritorio remoto de Windows tampoco puede copiar, lo bloquea una directiva del equipo remoto.</p>
+<p><strong>La pantalla del Mac va lenta.</strong> Activa <b class="ui">Ajustar a ventana</b> para que el Mac envíe una imagen más pequeña y, si puedes, usa una red por cable.</p>
+<p><strong>La sincronización no encuentra el otro equipo.</strong> Los dos equipos deben estar en la misma red y tener <b class="ui">Sincronizar</b> activado. Usa <b class="ui">Buscar por dirección</b>. Si cerraste el aviso del firewall, permite Naru en Seguridad de Windows → Firewall y protección de red → Permitir una aplicación a través del firewall.</p>
+<p><strong>Los nombres de archivo se ven mal.</strong> Prueba la otra opción de <b class="ui">Codificación</b> en la sesión.</p>
+<h2 id="data">Datos y desinstalación</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Ubicación</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%APPDATA%\naru\sessions.json</code></td>
+<td>Sesiones, grupos, diseños y nombres de cuenta. Sin contraseñas</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\secrets.naru</code></td>
+<td>Contraseñas, cifradas</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\ui.json</code></td>
+<td>Idioma, posición de la ventana, conexiones recientes</td>
+</tr>
+<tr>
+<td><code>%USERPROFILE%\.ssh\known_hosts</code></td>
+<td>Claves de host SSH de confianza, compartidas con OpenSSH</td>
+</tr>
+</tbody>
+</table></div>
+<p>Si desinstalas Naru desde la Configuración de Windows, estos archivos se conservan. Para borrarlo todo, elimina también la carpeta <code>%APPDATA%\naru</code>. No elimines <code>.ssh</code>, porque otros programas la usan.</p>
+</main>
+</div>
+<script>
+  // The section stays the same when the language changes.
+  document.getElementById("lang").addEventListener("change", (e) => {
+    try { localStorage.setItem("naru-manual-lang", e.target.value); } catch {}
+    location.href = e.target.value + ".html" + location.hash;
+  });
+  if (matchMedia("(max-width: 899px)").matches) document.querySelector(".toc").open = false;
+</script>
+</body>
+</html>

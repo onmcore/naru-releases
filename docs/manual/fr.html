@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Manuel de Naru</title>
+<meta name="description" content="Naru est une application d’accès à distance pour Windows. SSH, transfert de fichiers, Bureau à distance, VNC, Telnet, liaisons série et shells locaux s’ouvrent dans des onglets d’une seule fenêtre." />
+<link rel="icon" type="image/png" href="../assets/naru-icon.png" />
+<link rel="stylesheet" href="manual.css" />
+<link rel="alternate" hreflang="en" href="https://onmcore.github.io/naru-releases/manual/en.html" />
+<link rel="alternate" hreflang="ko" href="https://onmcore.github.io/naru-releases/manual/ko.html" />
+<link rel="alternate" hreflang="ja" href="https://onmcore.github.io/naru-releases/manual/ja.html" />
+<link rel="alternate" hreflang="zh-Hans" href="https://onmcore.github.io/naru-releases/manual/zh-Hans.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://onmcore.github.io/naru-releases/manual/zh-Hant.html" />
+<link rel="alternate" hreflang="de" href="https://onmcore.github.io/naru-releases/manual/de.html" />
+<link rel="alternate" hreflang="fr" href="https://onmcore.github.io/naru-releases/manual/fr.html" />
+<link rel="alternate" hreflang="es" href="https://onmcore.github.io/naru-releases/manual/es.html" />
+<link rel="alternate" hreflang="it" href="https://onmcore.github.io/naru-releases/manual/it.html" />
+<link rel="alternate" hreflang="pt-BR" href="https://onmcore.github.io/naru-releases/manual/pt-BR.html" />
+<link rel="alternate" hreflang="nl" href="https://onmcore.github.io/naru-releases/manual/nl.html" />
+<link rel="alternate" hreflang="pl" href="https://onmcore.github.io/naru-releases/manual/pl.html" />
+<link rel="alternate" hreflang="cs" href="https://onmcore.github.io/naru-releases/manual/cs.html" />
+<link rel="alternate" hreflang="ru" href="https://onmcore.github.io/naru-releases/manual/ru.html" />
+<link rel="alternate" hreflang="uk" href="https://onmcore.github.io/naru-releases/manual/uk.html" />
+<link rel="alternate" hreflang="tr" href="https://onmcore.github.io/naru-releases/manual/tr.html" />
+<link rel="alternate" hreflang="vi" href="https://onmcore.github.io/naru-releases/manual/vi.html" />
+<link rel="alternate" hreflang="id" href="https://onmcore.github.io/naru-releases/manual/id.html" />
+</head>
+<body>
+<header>
+  <a class="brand" href="#"><img src="../assets/naru-icon.png" alt="" />Naru</a>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="de">Deutsch</option><option value="fr" selected>Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt-BR">Português (Brasil)</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="tr">Türkçe</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option></select>
+  <a class="download" href="https://github.com/onmcore/naru-releases/releases/latest">Télécharger</a>
+</header>
+<div class="page">
+<details class="toc" open><summary>Sommaire</summary><nav aria-label="Sommaire"><ol><li><a href="#install">Installer et démarrer</a></li><li><a href="#window">La fenêtre</a></li><li><a href="#sessions">Sessions</a></li><li><a href="#ssh">SSH</a></li><li><a href="#terminal">Terminal</a></li><li><a href="#files">Fichiers</a></li><li><a href="#rdp">Bureau à distance</a></li><li><a href="#vnc">VNC</a></li><li><a href="#others">Telnet, série et shells locaux</a></li><li><a href="#split">Onglets et vue fractionnée</a></li><li><a href="#accounts">Comptes et mots de passe</a></li><li><a href="#pcs">Utiliser plusieurs PC</a></li><li><a href="#settings">Réglages et mises à jour</a></li><li><a href="#shortcuts">Raccourcis clavier</a></li><li><a href="#trouble">Dépannage</a></li><li><a href="#data">Données et désinstallation</a></li></ol></nav></details>
+<main>
+<h1>Manuel de Naru</h1>
+<p>Naru est une application d’accès à distance pour Windows. SSH, transfert de fichiers, Bureau à distance, VNC, Telnet, liaisons série et shells locaux s’ouvrent dans des onglets d’une seule fenêtre.</p>
+<h2 id="install">Installer et démarrer</h2>
+<p>Il vous faut Windows 10 64 bits ou une version ultérieure. Téléchargez le programme d’installation <code>naru_…_x64-setup.exe</code> depuis la <a href="https://github.com/onmcore/naru-releases/releases/latest">page Releases</a>. Vous pouvez installer Naru pour tous les utilisateurs du PC ou pour vous seul.</p>
+<p>Windows peut indiquer qu’il a protégé votre ordinateur, car les fichiers ne portent pas de certificat de signature de code Windows. Si vous avez téléchargé le fichier depuis la page Releases ci-dessus, choisissez <strong>Informations complémentaires</strong>, puis <strong>Exécuter quand même</strong>.</p>
+<h3 id="first">Votre première connexion</h3>
+<ol>
+<li>Dans <b class="ui">Connexion rapide</b>, choisissez le type de connexion et saisissez une adresse telle que <code>user@example.com</code>. Ajoutez le port s’il diffère du port par défaut : <code>user@example.com:2222</code>.</li>
+<li>Cliquez sur <b class="ui">Connecter</b>.</li>
+<li>Lors de la première connexion à un serveur SSH, Naru affiche l’empreinte de la clé. Comparez-la avec celle fournie par l’administrateur du serveur, puis cliquez sur <b class="ui">Approuver et enregistrer</b>.</li>
+<li>Saisissez le mot de passe. Activez <b class="ui">Enregistrer</b> pour le conserver sous forme chiffrée.</li>
+</ol>
+<p>Pour conserver la connexion dans la liste, faites un clic droit sur son onglet et choisissez <b class="ui">Enregistrer session</b>.</p>
+<h2 id="window">La fenêtre</h2>
+<p><a class="shot" href="img/fr/home.png"><img src="img/fr/home.png" alt="Fenêtre de Naru avec les sessions enregistrées à gauche et l’écran d’accueil à droite" loading="lazy" /></a></p>
+<ul>
+<li><strong>Panneau de gauche</strong> : vos sessions. Tant qu’un onglet prenant en charge les fichiers est connecté, le panneau contient aussi <b class="ui">Fichiers</b>. Pour les écrans distants, <b class="ui">Commandes d’écran</b> apparaît en haut.</li>
+<li><strong>Onglets</strong> : chaque onglet correspond à une connexion, ou à plusieurs si vous le fractionnez. <code>+</code> ouvre un nouvel onglet.</li>
+<li><strong>Menu ☰</strong> : tout ce qui n’est pas à l’écran, comme l’importation, les comptes, la synchronisation et la langue.</li>
+<li><strong>Barre d’état</strong> : adresse, transferts et messages tels que <b class="ui">Restaurer</b> après une suppression.</li>
+</ul>
+<p>Le point sur l’icône d’une session indique son état : vert, connectée ; rouge, déconnectée. Le point à droite du nom est la couleur que vous avez choisie pour cette session.</p>
+<p><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> ouvre <b class="ui">Ouverture rapide</b>. Saisissez une partie d’un nom pour accéder à une session, un onglet ou une commande, ou saisissez <code>user@host</code> pour vous connecter.</p>
+<h2 id="sessions">Sessions</h2>
+<p>Une session est une connexion enregistrée. Double-cliquez dessus pour vous connecter.</p>
+<p><a class="shot" href="img/fr/session.png"><img src="img/fr/session.png" alt="La fenêtre de session" loading="lazy" /></a></p>
+<ul>
+<li><strong>Créer</strong> : cliquez sur <code>+</code> dans le panneau ou appuyez sur <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>. Choisissez le type en haut, renseignez l’hôte, puis cliquez sur <b class="ui">Enregistrer</b> ou <b class="ui">Enregistrer et connecter</b>.</li>
+<li><strong>Modifier, dupliquer, supprimer</strong> : faites un clic droit sur la session. Vous pouvez annuler une suppression avec <b class="ui">Restaurer</b> dans la barre d’état.</li>
+<li><strong>Grouper</strong> : cliquez sur le bouton dossier du panneau pour créer un groupe, puis faites-y glisser des sessions. La suppression d’un groupe conserve ses sessions.</li>
+<li><strong>Ordre</strong> : faites glisser les sessions et les groupes à l’endroit voulu.</li>
+<li><strong>Couleur et notes</strong> : définissez-les dans la fenêtre de session pour distinguer les serveurs.</li>
+</ul>
+<h3 id="ssh-config">Importer depuis la configuration SSH</h3>
+<p>☰ → <b class="ui">Importer config SSH…</b> transforme les hôtes de <code>.ssh\config</code> en sessions. Votre fichier de configuration n’est pas modifié.</p>
+<h2 id="ssh">SSH</h2>
+<p>Une seule connexion SSH transporte à la fois le terminal et les fichiers : vous ne vous connectez qu’une fois.</p>
+<h3 id="ssh-auth">Comment Naru s’authentifie</h3>
+<p>Avec <b class="ui">Auto</b>, Naru essaie successivement :</p>
+<ol>
+<li>Le fichier de clé défini dans la session</li>
+<li>Les clés de l’agent SSH (agent OpenSSH de Windows ou Pageant)</li>
+<li>Les clés de votre dossier <code>.ssh</code> : l’<code>IdentityFile</code> que <code>.ssh\config</code> indique pour cet hôte, ou <code>id_rsa</code>, <code>id_ecdsa</code> et <code>id_ed25519</code></li>
+<li>Le mot de passe</li>
+</ol>
+<p>Si vos clés se trouvent dans <code>.ssh</code>, vous n’avez donc rien à configurer. Pour utiliser une clé précise, ouvrez la session, allez dans <b class="ui">Authentification</b> et choisissez le <b class="ui">Fichier de clé</b>. Si le serveur demande un code à usage unique, Naru vous le demande. Les codes ne sont jamais enregistrés.</p>
+<p>Certains serveurs refusent la connexion après un trop grand nombre de clés. Choisissez le fichier de clé dans la session ou désactivez <b class="ui">Essayer aussi les clés de l&#x27;agent SSH</b>.</p>
+<h3 id="host-key">Quand la clé d’hôte change</h3>
+<p>Naru bloque la connexion si la clé d’un serveur diffère de celle enregistrée. Le serveur a peut-être été réinstallé, ou quelqu’un intercepte peut-être la connexion. Vérifiez d’abord auprès de l’administrateur. Si le changement est réel, supprimez l’ancienne ligne de ce serveur dans <code>.ssh\known_hosts</code>, puis reconnectez-vous.</p>
+<h3 id="jump">Hôtes de rebond</h3>
+<p>Pour atteindre un serveur en passant par un autre, ouvrez la session, allez dans <b class="ui">Rebond</b> et ajoutez une session enregistrée ou une adresse. Vous pouvez en enchaîner plusieurs. Naru vérifie la clé d’hôte et s’authentifie à chaque étape.</p>
+<h3 id="tunnels">Tunnels</h3>
+<p>Ajoutez des tunnels dans la session, sous <b class="ui">Tunnels</b>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Fonction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">Local</b></td>
+<td>Ouvre sur ce PC un port qui mène à une adresse accessible par le serveur</td>
+</tr>
+<tr>
+<td><b class="ui">Distant</b></td>
+<td>Ouvre sur le serveur un port qui mène à une adresse accessible par ce PC</td>
+</tr>
+<tr>
+<td><b class="ui">Dyn. (SOCKS)</b></td>
+<td>Un proxy SOCKS5 sur ce PC, qui sort par le serveur</td>
+</tr>
+</tbody>
+</table></div>
+<p>Activez <b class="ui">Démarrer à la connexion</b> pour ouvrir le tunnel automatiquement. Pendant la connexion, activez et désactivez les tunnels depuis la barre d’état. Ils se ferment avec la connexion.</p>
+<h2 id="terminal">Terminal</h2>
+<ul>
+<li><strong>Copier</strong> : sélectionnez avec la souris et appuyez sur <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>. Un double-clic sélectionne un mot, un triple-clic une ligne.</li>
+<li><strong>Coller</strong> : <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> ou clic droit. Si le texte comporte plusieurs lignes, Naru l’affiche et demande d’abord confirmation.</li>
+<li><strong>Rechercher</strong> : <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>.</li>
+<li><strong>Ouvrir un lien</strong> : <kbd>Ctrl</kbd>+clic sur une adresse web.</li>
+<li><strong>Taille du texte</strong> : <kbd>Ctrl</kbd>+<kbd>=</kbd>, <kbd>Ctrl</kbd>+<kbd>-</kbd> et <kbd>Ctrl</kbd>+<kbd>0</kbd> pour réinitialiser.</li>
+<li><strong>Dans les programmes qui utilisent la souris</strong> (vim, tmux et autres) : maintenez <kbd>Shift</kbd> pour sélectionner du texte.</li>
+</ul>
+<p>Dans la fenêtre de session, <b class="ui">Terminal</b> regroupe la taille de police, le jeu de couleurs, l’historique de défilement, une commande à exécuter après la connexion, et plus encore. Pour un serveur qui utilise l’ancien encodage coréen, réglez <b class="ui">Encodage</b> sur EUC-KR.</p>
+<p>Quand une connexion est coupée, cliquez sur <b class="ui">Reconnecter</b> ou faites un clic droit sur l’onglet et choisissez cette commande. Le contenu affiché à l’écran reste en place.</p>
+<h2 id="files">Fichiers</h2>
+<p><a class="shot" href="img/fr/ssh.png"><img src="img/fr/ssh.png" alt="Terminal avec le panneau des fichiers ouvert" loading="lazy" /></a></p>
+<p>Pour une session SSH, ouvrez <b class="ui">Fichiers</b> dans le panneau de gauche (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>). Les sessions SFTP et FTP affichent les fichiers dans tout l’onglet.</p>
+<ul>
+<li><strong>Envoi</strong> : faites glisser des fichiers ou des dossiers depuis l’Explorateur de fichiers dans la liste, ou utilisez <b class="ui">Envoyer</b>.</li>
+<li><strong>Téléchargement</strong> : sélectionnez des éléments et cliquez sur <b class="ui">Télécharger</b>.</li>
+<li><strong>Renommer et supprimer</strong> : <kbd>F2</kbd> et <kbd>Del</kbd>. Un dossier doit être vide pour pouvoir être supprimé. Les fichiers supprimés sur le serveur ne peuvent pas être récupérés.</li>
+<li><strong>Fichiers masqués</strong> : <b class="ui">Afficher les fichiers masqués</b>.</li>
+</ul>
+<p>Si un fichier existe déjà, Naru demande s’il faut l’ignorer, le renommer ou le remplacer. Un transfert interrompu n’endommage pas le fichier qui existait. Cliquez sur le résumé des transferts dans la barre d’état pour suivre la progression, annuler ou réessayer.</p>
+<h3 id="ftp">FTP</h3>
+<p>Les sessions FTP utilisent <b class="ui">FTPS explicite</b> sauf si vous choisissez autre chose. <b class="ui">FTP en clair</b> envoie votre mot de passe et vos fichiers sans chiffrement : ne l’utilisez que sur un réseau de confiance.</p>
+<h2 id="rdp">Bureau à distance</h2>
+<p>Cette fonction permet de vous connecter à un PC Windows. Sur ce PC, activez le Bureau à distance dans Paramètres → Système → Bureau à distance. Windows Famille ne peut pas accepter de connexions Bureau à distance, mais vous pouvez vous connecter depuis ce système.</p>
+<h3 id="rdp-display">Où s’ouvre l’écran</h3>
+<p>Cliquez sur ▾ à côté de la session, ou faites un clic droit sur la session.</p>
+<ul>
+<li><b class="ui">Dans l’onglet</b> : dans la fenêtre de Naru. La résolution distante s’adapte à la taille de l’onglet.</li>
+<li><b class="ui">Plein écran</b> : remplit l’écran de votre choix.</li>
+<li><b class="ui">Tous les écrans</b> : s’étend sur tous les écrans.</li>
+</ul>
+<p>Naru mémorise votre choix et le réutilise la fois suivante. Vous pouvez changer en cours de connexion ; passer à <b class="ui">Tous les écrans</b> ou en sortir relance la connexion.</p>
+<h3 id="bar">La barre en plein écran</h3>
+<p>En plein écran, une petite barre portant le nom de la connexion reste en haut. Passez la souris dessus pour voir le reste :</p>
+<ul>
+<li>Le bouton pour revenir à l’onglet</li>
+<li>L’épingle. Quand la barre n’est pas épinglée, elle se masque jusqu’à ce que vous ameniez la souris au bord supérieur</li>
+<li><b class="ui">Position de la barre</b> : à gauche, au centre ou à droite</li>
+<li><b class="ui">Commandes d’écran</b></li>
+<li>Les autres onglets ouverts, pour en changer sans quitter le plein écran</li>
+</ul>
+<h3 id="clipboard">Presse-papiers et captures d’écran</h3>
+<p>Copiez d’un côté et collez de l’autre. Le texte, les images et les fichiers passent entre ce PC et le PC distant. Une stratégie d’entreprise sur le PC distant peut bloquer cette fonction.</p>
+<p>Dans un onglet, <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> prend la capture d’écran sur ce PC. Pour envoyer plutôt les raccourcis de la touche Windows au PC distant, activez <b class="ui">Envoyer la touche Windows</b> dans <b class="ui">Commandes d’écran</b>. En plein écran, ils vont toujours au PC distant.</p>
+<p><b class="ui">Commandes d’écran</b> permet aussi d’envoyer Ctrl+Alt+Del.</p>
+<h3 id="rdp-more">Autres réglages</h3>
+<p><b class="ui">Avancé</b>, dans la fenêtre de session, propose le son, la profondeur des couleurs, le partage des lecteurs de ce PC et l’adresse de la passerelle.</p>
+<h2 id="vnc">VNC</h2>
+<p><a class="shot" href="img/fr/vnc.png"><img src="img/fr/vnc.png" alt="Un écran VNC avec les commandes d’écran dans le panneau de gauche" loading="lazy" /></a></p>
+<p>Cette fonction concerne les Mac, Linux et les autres PC qui exécutent un serveur VNC.</p>
+<p><strong>Se connecter à un Mac</strong> : sur le Mac, activez le partage d’écran dans Réglages Système → Général → Partage. Dans Naru, saisissez le nom d’utilisateur et le mot de passe du Mac.</p>
+<p><b class="ui">Commandes d’écran</b>, en haut du panneau de gauche, propose :</p>
+<ul>
+<li><b class="ui">Moniteur</b> : afficher un écran ou tous</li>
+<li><b class="ui">Ajuster à la fenêtre</b></li>
+<li><b class="ui">Lire le presse-papiers</b> et <b class="ui">Envoyer le presse-papiers</b></li>
+<li><b class="ui">Lecture seule</b> : regarder sans envoyer de frappes ni d’actions de la souris</li>
+<li>Ctrl+Alt+Del</li>
+</ul>
+<p>VNC n’est pas chiffré en lui-même. Hors d’un réseau de confiance, réglez <b class="ui">Via SSH</b> dans la session pour passer par l’une de vos sessions SSH. Le plein écran fonctionne comme dans <a href="#rdp-display">Bureau à distance</a>.</p>
+<h2 id="others">Telnet, série et shells locaux</h2>
+<ul>
+<li><strong>Telnet</strong> : pour les équipements anciens. La connexion n’est pas chiffrée.</li>
+<li><strong>Série</strong> : choisissez le port et la vitesse. Réglez <b class="ui">Parité</b>, <b class="ui">Flux</b> et le reste sous <b class="ui">Liaison</b> selon l’appareil. Faites un clic droit sur l’onglet pour <b class="ui">Envoyer Break</b>.</li>
+<li><strong>Shells locaux</strong> : PowerShell, l’invite de commandes et WSL s’ouvrent depuis l’écran d’accueil ou le menu ☰. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> ouvre le premier.</li>
+</ul>
+<h2 id="split">Onglets et vue fractionnée</h2>
+<p><a class="shot" href="img/fr/split.png"><img src="img/fr/split.png" alt="Un onglet fractionné en quatre volets" loading="lazy" /></a></p>
+<ul>
+<li>Fractionnez le volet actuel avec <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> (à droite) ou <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> (en bas), ou choisissez avec <b class="ui">Fractionner</b> dans le menu ☰ une grille comptant jusqu’à neuf volets.</li>
+<li>Faites glisser un onglet sur un volet pour l’y placer. Faites glisser un volet vers la barre d’onglets pour en refaire un onglet.</li>
+<li>Passez d’un volet à l’autre avec <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Flèche</kbd>. Faites glisser la bordure pour redimensionner.</li>
+<li>Faites un clic droit sur un onglet et choisissez <b class="ui">Vers une nouvelle fenêtre</b> pour le déplacer dans une autre fenêtre. Il reste connecté.</li>
+<li><kbd>F11</kbd> étend la fenêtre de Naru à tout l’écran.</li>
+</ul>
+<h3 id="layouts">Enregistrer une disposition</h3>
+<p>Si vous ouvrez souvent les mêmes serveurs côte à côte, faites un clic droit sur l’onglet fractionné et choisissez <b class="ui">Enregistrer la disposition</b>. La disposition apparaît dans la liste des sessions, et un double-clic connecte tous les volets à la fois. Enregistrez d’abord chaque connexion comme session. Utilisez <b class="ui">Tous</b>, <b class="ui">Sessions</b> et <b class="ui">Dispositions</b> au-dessus de la liste pour la filtrer.</p>
+<h2 id="accounts">Comptes et mots de passe</h2>
+<p><a class="shot" href="img/fr/accounts.png"><img src="img/fr/accounts.png" alt="La fenêtre des comptes" loading="lazy" /></a></p>
+<p>Un compte est un nom d’utilisateur et un mot de passe que plusieurs sessions peuvent partager. Ouvrez ☰ → <b class="ui">Comptes et mots de passe…</b>.</p>
+<ul>
+<li>Quand vous vous connectez et enregistrez le mot de passe, Naru crée le compte. Les sessions ayant le même nom d’utilisateur et le même mot de passe en partagent un seul.</li>
+<li>Si le mot de passe a changé, saisissez le nouveau quand il vous est demandé et laissez <b class="ui">Enregistrer</b> activé. Le mot de passe enregistré est mis à jour une fois la connexion réussie.</li>
+<li>La fenêtre indique quelles sessions utilisent chaque compte. Si vous modifiez un compte ici, la modification s’applique à toutes.</li>
+</ul>
+<h3 id="master">Mot de passe principal</h3>
+<p>Les mots de passe sont chiffrés sur ce PC, et la clé est conservée dans votre compte Windows. Définissez un <b class="ui">Mot de passe principal</b> si vous voulez ouvrir le coffre sur un autre PC ou après une réinstallation de Windows.</p>
+<p>Si le coffre est verrouillé et que vous oubliez le mot de passe principal, il est impossible de le récupérer. Vous pouvez seulement créer un nouveau coffre.</p>
+<h2 id="pcs">Utiliser plusieurs PC</h2>
+<h3 id="sync">Synchronisation entre PC</h3>
+<p><a class="shot" href="img/fr/sync.png"><img src="img/fr/sync.png" alt="La fenêtre de synchronisation des PC affichant le numéro d’appairage" loading="lazy" /></a></p>
+<p>Deux PC d’un même réseau peuvent partager les sessions, les groupes, les comptes avec leurs mots de passe et les dispositions. Les PC se connectent directement l’un à l’autre et le trafic est chiffré. Rien ne passe par un serveur. La synchronisation reste désactivée tant que vous ne l’activez pas.</p>
+<ol>
+<li>Sur les deux PC, ouvrez ☰ → <b class="ui">Synchroniser les PC…</b> et activez <b class="ui">Synchronisation</b>.</li>
+<li>Si le Pare-feu Windows le demande, autorisez l’accès pour le type de réseau sur lequel vous êtes.</li>
+<li>Cliquez sur <b class="ui">Ajouter un PC</b> sur les deux PC, puis, sur l’un d’eux, sur <b class="ui">Connecter</b> à côté de l’autre PC.</li>
+<li>Les deux PC affichent un numéro. Si les numéros sont identiques, cliquez sur <b class="ui">Identique</b> sur les deux.</li>
+</ol>
+<p>Ensuite, les modifications apparaissent immédiatement sur l’autre PC. Les modifications faites pendant qu’un PC est éteint sont rapprochées la prochaine fois que Naru s’exécute sur les deux PC. Pour chaque session et chaque compte, la modification la plus récente l’emporte, et les suppressions sont aussi répercutées.</p>
+<ul>
+<li>Si l’autre PC n’apparaît pas dans la liste, saisissez son adresse IP dans <b class="ui">Chercher par adresse</b>.</li>
+<li>Pour arrêter, cliquez sur <b class="ui">Dissocier</b> sur <strong>les deux</strong> PC. Les réglages déjà reçus sont conservés.</li>
+<li>Les fichiers de clé, les clés d’hôte approuvées et les réglages de fenêtre, comme la langue, ne sont pas synchronisés.</li>
+<li>Gardez les horloges des deux PC à l’heure, car elles déterminent quelle modification est la plus récente.</li>
+</ul>
+<h3 id="export">Exporter et importer</h3>
+<p>☰ → <b class="ui">Exporter les sessions…</b> enregistre les sessions dans un fichier, et <b class="ui">Importer des sessions…</b> le lit sur un autre PC. Activez <b class="ui">Avec mots de passe</b> pour y ajouter les mots de passe. Le fichier est alors chiffré avec la phrase secrète de votre choix. Les fichiers de clé privée et les dispositions ne sont pas inclus.</p>
+<h2 id="settings">Réglages et mises à jour</h2>
+<ul>
+<li><strong>Langue</strong> : ☰ → <b class="ui">Langue</b>. <b class="ui">Système</b> suit la langue de Windows.</li>
+<li><strong>Panneau</strong> : <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> le masque ou l’affiche. <b class="ui">Côté panneau</b> le place à gauche ou à droite.</li>
+<li><strong>Mises à jour</strong> : Naru vérifie une fois par jour et affiche un bouton dans la barre de titre lorsqu’une nouvelle version est disponible. Rien n’est téléchargé tant que vous ne cliquez pas dessus. Pour vérifier maintenant, choisissez ☰ → <b class="ui">Mises à jour</b>.</li>
+</ul>
+<h2 id="shortcuts">Raccourcis clavier</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Touches</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td>
+<td><b class="ui">Ouverture rapide</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td>
+<td><b class="ui">Nouvel onglet</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></td>
+<td><b class="ui">Nouvelle session</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></td>
+<td><b class="ui">Shell local</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td>
+<td><b class="ui">Fermer l&#x27;onglet</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd></td>
+<td>Onglet suivant ou précédent</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>1</kbd> … <kbd>Ctrl</kbd>+<kbd>9</kbd></td>
+<td>Aller à cet onglet</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd></td>
+<td><b class="ui">Diviser à droite</b>, <b class="ui">Diviser en bas</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Flèche</kbd></td>
+<td>Passer à un autre volet</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd></td>
+<td>Masquer ou afficher le panneau</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td>
+<td><b class="ui">Sessions/fichiers</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd></td>
+<td>Menu ☰</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td>
+<td>Menu de l’onglet actuel</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td>
+<td><b class="ui">Rechercher dans le terminal</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td>
+<td>Copier et coller dans le terminal</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>=</kbd>, <kbd>Ctrl</kbd>+<kbd>-</kbd>, <kbd>Ctrl</kbd>+<kbd>0</kbd></td>
+<td>Texte plus grand, plus petit, réinitialiser</td>
+</tr>
+<tr>
+<td><kbd>F11</kbd></td>
+<td>Occuper tout l’écran</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tant qu’un écran distant a le clavier, les touches sont envoyées au PC distant. Cliquez en dehors de l’écran pour utiliser les raccourcis de Naru.</p>
+<h2 id="trouble">Dépannage</h2>
+<p><strong>La connexion échoue ou expire.</strong> Vérifiez l’adresse et le port, et que le serveur est allumé et accessible depuis ce réseau. Un VPN ou un pare-feu peut faire obstacle.</p>
+<p><strong>Ma clé SSH n’est pas utilisée.</strong> Sans fichier de clé dans la session, Naru utilise jusqu’à trois clés de <code>.ssh</code>. Si votre clé porte un autre nom, choisissez-la sous <b class="ui">Authentification</b> dans la session.</p>
+<p><strong>Le Bureau à distance ne se connecte pas.</strong> Vérifiez que le Bureau à distance est activé et que le PC n’est pas en veille. Si le PC se connecte avec un compte Microsoft, utilisez l’adresse e-mail complète comme nom d’utilisateur.</p>
+<p><strong>Le copier-coller ne fonctionne pas dans le Bureau à distance.</strong> Vérifiez que <b class="ui">Presse-papiers</b> est activé sous <b class="ui">Avancé</b> dans la session. Si l’application Bureau à distance de Windows ne peut pas copier non plus, c’est la stratégie du PC distant qui le bloque.</p>
+<p><strong>L’écran du Mac est lent.</strong> Activez <b class="ui">Ajuster à la fenêtre</b> pour que le Mac envoie une image plus petite, et utilisez si possible un réseau filaire.</p>
+<p><strong>La synchronisation ne trouve pas l’autre PC.</strong> Les deux PC doivent être sur le même réseau, avec <b class="ui">Synchronisation</b> activée. Utilisez <b class="ui">Chercher par adresse</b>. Si vous avez fermé la demande du pare-feu, autorisez Naru dans Sécurité Windows → Pare-feu et protection du réseau → Autoriser une application via le pare-feu.</p>
+<p><strong>Les noms de fichiers sont illisibles.</strong> Essayez l’autre valeur de <b class="ui">Encodage</b> dans la session.</p>
+<h2 id="data">Données et désinstallation</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Emplacement</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%APPDATA%\naru\sessions.json</code></td>
+<td>Sessions, groupes, dispositions et noms de comptes. Aucun mot de passe</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\secrets.naru</code></td>
+<td>Mots de passe, chiffrés</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\ui.json</code></td>
+<td>Langue, position de la fenêtre, connexions récentes</td>
+</tr>
+<tr>
+<td><code>%USERPROFILE%\.ssh\known_hosts</code></td>
+<td>Clés d’hôte SSH approuvées, partagées avec OpenSSH</td>
+</tr>
+</tbody>
+</table></div>
+<p>La désinstallation de Naru dans les Paramètres de Windows conserve ces fichiers. Pour tout effacer, supprimez aussi le dossier <code>%APPDATA%\naru</code>. Ne supprimez pas <code>.ssh</code>, car d’autres programmes l’utilisent.</p>
+</main>
+</div>
+<script>
+  // The section stays the same when the language changes.
+  document.getElementById("lang").addEventListener("change", (e) => {
+    try { localStorage.setItem("naru-manual-lang", e.target.value); } catch {}
+    location.href = e.target.value + ".html" + location.hash;
+  });
+  if (matchMedia("(max-width: 899px)").matches) document.querySelector(".toc").open = false;
+</script>
+</body>
+</html>

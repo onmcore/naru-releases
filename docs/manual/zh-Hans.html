@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Naru 使用手册</title>
+<meta name="description" content="Naru 是一款 Windows 远程访问应用。SSH、文件传输、远程桌面、VNC、Telnet、串口和本地 Shell 都以标签页的形式在同一个窗口中打开。" />
+<link rel="icon" type="image/png" href="../assets/naru-icon.png" />
+<link rel="stylesheet" href="manual.css" />
+<link rel="alternate" hreflang="en" href="https://onmcore.github.io/naru-releases/manual/en.html" />
+<link rel="alternate" hreflang="ko" href="https://onmcore.github.io/naru-releases/manual/ko.html" />
+<link rel="alternate" hreflang="ja" href="https://onmcore.github.io/naru-releases/manual/ja.html" />
+<link rel="alternate" hreflang="zh-Hans" href="https://onmcore.github.io/naru-releases/manual/zh-Hans.html" />
+<link rel="alternate" hreflang="zh-Hant" href="https://onmcore.github.io/naru-releases/manual/zh-Hant.html" />
+<link rel="alternate" hreflang="de" href="https://onmcore.github.io/naru-releases/manual/de.html" />
+<link rel="alternate" hreflang="fr" href="https://onmcore.github.io/naru-releases/manual/fr.html" />
+<link rel="alternate" hreflang="es" href="https://onmcore.github.io/naru-releases/manual/es.html" />
+<link rel="alternate" hreflang="it" href="https://onmcore.github.io/naru-releases/manual/it.html" />
+<link rel="alternate" hreflang="pt-BR" href="https://onmcore.github.io/naru-releases/manual/pt-BR.html" />
+<link rel="alternate" hreflang="nl" href="https://onmcore.github.io/naru-releases/manual/nl.html" />
+<link rel="alternate" hreflang="pl" href="https://onmcore.github.io/naru-releases/manual/pl.html" />
+<link rel="alternate" hreflang="cs" href="https://onmcore.github.io/naru-releases/manual/cs.html" />
+<link rel="alternate" hreflang="ru" href="https://onmcore.github.io/naru-releases/manual/ru.html" />
+<link rel="alternate" hreflang="uk" href="https://onmcore.github.io/naru-releases/manual/uk.html" />
+<link rel="alternate" hreflang="tr" href="https://onmcore.github.io/naru-releases/manual/tr.html" />
+<link rel="alternate" hreflang="vi" href="https://onmcore.github.io/naru-releases/manual/vi.html" />
+<link rel="alternate" hreflang="id" href="https://onmcore.github.io/naru-releases/manual/id.html" />
+</head>
+<body>
+<header>
+  <a class="brand" href="#"><img src="../assets/naru-icon.png" alt="" />Naru</a>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="zh-Hans" selected>简体中文</option><option value="zh-Hant">繁體中文</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt-BR">Português (Brasil)</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="tr">Türkçe</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option></select>
+  <a class="download" href="https://github.com/onmcore/naru-releases/releases/latest">下载</a>
+</header>
+<div class="page">
+<details class="toc" open><summary>目录</summary><nav aria-label="目录"><ol><li><a href="#install">安装与启动</a></li><li><a href="#window">窗口布局</a></li><li><a href="#sessions">会话</a></li><li><a href="#ssh">SSH</a></li><li><a href="#terminal">终端</a></li><li><a href="#files">文件</a></li><li><a href="#rdp">远程桌面</a></li><li><a href="#vnc">VNC</a></li><li><a href="#others">Telnet、串口和本地 Shell</a></li><li><a href="#split">标签页与拆分视图</a></li><li><a href="#accounts">账户和密码</a></li><li><a href="#pcs">在多台电脑上使用</a></li><li><a href="#settings">设置与更新</a></li><li><a href="#shortcuts">键盘快捷键</a></li><li><a href="#trouble">故障排除</a></li><li><a href="#data">数据与卸载</a></li></ol></nav></details>
+<main>
+<h1>Naru 使用手册</h1>
+<p>Naru 是一款 Windows 远程访问应用。SSH、文件传输、远程桌面、VNC、Telnet、串口和本地 Shell 都以标签页的形式在同一个窗口中打开。</p>
+<h2 id="install">安装与启动</h2>
+<p>需要 64 位 Windows 10 或更高版本。请从 <a href="https://github.com/onmcore/naru-releases/releases/latest">Releases 页面</a>下载安装程序 <code>naru_…_x64-setup.exe</code>。可为此电脑上的所有用户安装，也可只为自己安装。</p>
+<p>由于这些文件没有 Windows 代码签名证书，Windows 可能会提示“Windows 已保护你的电脑”。如果文件是从上面的 Releases 页面下载的，请选择 <strong>更多信息</strong>，然后选择 <strong>仍要运行</strong>。</p>
+<h3 id="first">第一次连接</h3>
+<ol>
+<li>在 <b class="ui">快速连接</b> 中选择连接类型，输入类似 <code>user@example.com</code> 的地址。如果端口不是默认端口，请一并写上：<code>user@example.com:2222</code>。</li>
+<li>点击 <b class="ui">连接</b>。</li>
+<li>第一次连接 SSH 服务器时，Naru 会显示密钥指纹。请与服务器管理员提供的指纹核对，然后点击 <b class="ui">信任并保存</b>。</li>
+<li>输入密码。打开 <b class="ui">保存</b>，密码会加密保存。</li>
+</ol>
+<p>要把连接保留在列表中，请右键点击它的标签页，选择 <b class="ui">另存为会话</b>。</p>
+<h2 id="window">窗口布局</h2>
+<p><a class="shot" href="img/zh-Hans/home.png"><img src="img/zh-Hans/home.png" alt="Naru 窗口，左侧是已保存的会话，右侧是起始页" loading="lazy" /></a></p>
+<ul>
+<li><strong>左侧面板</strong>：会话列表。当支持文件操作的标签页处于连接状态时，面板中还会有 <b class="ui">文件</b>。查看远程屏幕时，顶部会出现 <b class="ui">屏幕控制</b>。</li>
+<li><strong>标签页</strong>：每个标签页对应一个连接，拆分后可以容纳多个。点击 <code>+</code> 打开新标签页。</li>
+<li><strong>☰ 菜单</strong>：界面上没有直接显示的功能都在这里，例如导入、账户、同步和语言。</li>
+<li><strong>状态栏</strong>：显示地址、传输情况以及删除后的 <b class="ui">撤消</b> 等提示。</li>
+</ul>
+<p>会话图标上的圆点表示状态：绿色为已连接，红色为已断开。名称右侧的圆点是您为该会话选择的颜色。</p>
+<p>按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> 打开 <b class="ui">快速打开</b>。输入名称的一部分即可跳到会话、标签页或命令，输入 <code>user@host</code> 可直接连接。</p>
+<h2 id="sessions">会话</h2>
+<p>会话就是保存下来的连接。双击即可连接。</p>
+<p><a class="shot" href="img/zh-Hans/session.png"><img src="img/zh-Hans/session.png" alt="会话窗口" loading="lazy" /></a></p>
+<ul>
+<li><strong>新建</strong>：点击面板中的 <code>+</code>，或按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>。在顶部选择类型，填写主机，然后点击 <b class="ui">保存</b> 或 <b class="ui">保存并连接</b>。</li>
+<li><strong>编辑、复制、删除</strong>：右键点击会话。误删时可以点击状态栏中的 <b class="ui">撤消</b> 找回。</li>
+<li><strong>分组</strong>：点击面板中的文件夹按钮新建分组，再把会话拖进去。删除分组不会删除其中的会话。</li>
+<li><strong>排序</strong>：把会话和分组拖到想要的位置。</li>
+<li><strong>颜色和备注</strong>：在会话窗口中设置，便于区分服务器。</li>
+</ul>
+<h3 id="ssh-config">从 SSH config 导入</h3>
+<p>☰ → <b class="ui">导入 SSH config…</b> 会把 <code>.ssh\config</code> 中的主机变成会话。config 文件不会被改动。</p>
+<h2 id="ssh">SSH</h2>
+<p>一条 SSH 连接同时承载终端和文件，因此只需登录一次。</p>
+<h3 id="ssh-auth">登录顺序</h3>
+<p>选择 <b class="ui">自动</b> 时，Naru 按以下顺序尝试：</p>
+<ol>
+<li>会话中指定的密钥文件</li>
+<li>SSH 代理中的密钥（Windows OpenSSH 代理或 Pageant）</li>
+<li><code>.ssh</code> 文件夹中的密钥：<code>.ssh\config</code> 为该主机指定的 <code>IdentityFile</code>，如未指定则为 <code>id_rsa</code>、<code>id_ecdsa</code> 和 <code>id_ed25519</code></li>
+<li>密码</li>
+</ol>
+<p>所以只要密钥放在 <code>.ssh</code> 中，就无需任何设置。要使用特定密钥，请打开会话，在 <b class="ui">身份验证</b> 中选择 <b class="ui">密钥文件</b>。如果服务器要求输入一次性验证码，Naru 会向你询问。验证码不会被保存。</p>
+<p>有些服务器在尝试过多密钥后会拒绝登录。这时请在会话中指定密钥文件，或关闭 <b class="ui">同时尝试 SSH 代理中的密钥</b>。</p>
+<h3 id="host-key">主机密钥发生变化时</h3>
+<p>如果服务器的密钥与保存的不一致，Naru 会阻止连接。可能是服务器重装过系统，也可能有人在截获连接。请先向管理员确认。如果确实发生了变化，请从 <code>.ssh\known_hosts</code> 中删除该服务器的旧记录，再重新连接。</p>
+<h3 id="jump">跳板机</h3>
+<p>要经由另一台服务器访问目标服务器，请打开会话，在 <b class="ui">跳板</b> 中添加已保存的会话或地址。可以串联多台。Naru 在每一步都会检查主机密钥并登录。</p>
+<h3 id="tunnels">隧道</h3>
+<p>在会话的 <b class="ui">隧道</b> 中添加隧道。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b class="ui">本地</b></td>
+<td>在本机开放一个端口，通向服务器能访问的地址</td>
+</tr>
+<tr>
+<td><b class="ui">远程</b></td>
+<td>在服务器上开放一个端口，通向本机能访问的地址</td>
+</tr>
+<tr>
+<td><b class="ui">动态 (SOCKS)</b></td>
+<td>在本机提供一个经服务器出站的 SOCKS5 代理</td>
+</tr>
+</tbody>
+</table></div>
+<p>打开 <b class="ui">连接时启动</b>，隧道会自动开启。连接期间，可在状态栏中开启或关闭隧道。连接断开时，隧道一并关闭。</p>
+<h2 id="terminal">终端</h2>
+<ul>
+<li><strong>复制</strong>：用鼠标选中后按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>。双击选中单词，三击选中整行。</li>
+<li><strong>粘贴</strong>：<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> 或右键点击。如果文本有多行，Naru 会先显示内容并征求确认。</li>
+<li><strong>查找</strong>：<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>。</li>
+<li><strong>打开链接</strong>：按住 <kbd>Ctrl</kbd> 点击网址。</li>
+<li><strong>文字大小</strong>：<kbd>Ctrl</kbd>+<kbd>=</kbd>、<kbd>Ctrl</kbd>+<kbd>-</kbd>，按 <kbd>Ctrl</kbd>+<kbd>0</kbd> 复原。</li>
+<li><strong>在使用鼠标的程序中</strong>（vim、tmux 等）：按住 <kbd>Shift</kbd> 选择文本。</li>
+</ul>
+<p>会话窗口的 <b class="ui">终端</b> 中可以设置字号、配色方案、回滚行数、登录后运行的命令等。如果服务器使用旧式韩文编码，请将 <b class="ui">编码</b> 设为 EUC-KR。</p>
+<p>连接中断后，点击 <b class="ui">重新连接</b>，或右键点击标签页选择它。屏幕上原有的内容会保留。</p>
+<h2 id="files">文件</h2>
+<p><a class="shot" href="img/zh-Hans/ssh.png"><img src="img/zh-Hans/ssh.png" alt="打开了文件面板的终端" loading="lazy" /></a></p>
+<p>在 SSH 会话中，打开左侧面板中的 <b class="ui">文件</b>（<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>）。SFTP 和 FTP 会话则在整个标签页中显示文件。</p>
+<ul>
+<li><strong>上传</strong>：把文件或文件夹从文件资源管理器拖到列表中，或使用 <b class="ui">上传</b>。</li>
+<li><strong>下载</strong>：选中项目后点击 <b class="ui">下载</b>。</li>
+<li><strong>重命名和删除</strong>：<kbd>F2</kbd> 和 <kbd>Del</kbd>。文件夹必须先清空才能删除。服务器上删除的文件无法恢复。</li>
+<li><strong>隐藏文件</strong>：<b class="ui">显示隐藏文件</b>。</li>
+</ul>
+<p>如果文件已存在，Naru 会询问是跳过、重命名还是覆盖。传输中断不会损坏原有的文件。点击状态栏中的传输摘要，可以查看进度、取消或重试。</p>
+<h3 id="ftp">FTP</h3>
+<p>除非另行选择，FTP 会话使用 <b class="ui">显式 FTPS</b>。<b class="ui">明文 FTP</b> 会不加密地发送密码和文件，因此只应在可信网络中使用。</p>
+<h2 id="rdp">远程桌面</h2>
+<p>用于连接 Windows 电脑。请在目标电脑的 设置 → 系统 → 远程桌面 中打开远程桌面。Windows 家庭版无法接受远程桌面连接，但可以用它去连接别的电脑。</p>
+<h3 id="rdp-display">屏幕打开的位置</h3>
+<p>点击会话旁的 ▾，或右键点击会话。</p>
+<ul>
+<li><b class="ui">在标签页中</b>：在 Naru 窗口内显示。远程分辨率随标签页大小调整。</li>
+<li><b class="ui">全屏</b>：占满你选择的显示器。</li>
+<li><b class="ui">所有监视器</b>：铺展到所有显示器。</li>
+</ul>
+<p>Naru 会记住你的选择，下次照此打开。连接期间可以切换；切换到 <b class="ui">所有监视器</b> 或从它切换回来时会重新连接。</p>
+<h3 id="bar">全屏时的工具条</h3>
+<p>全屏时，顶部会保留一个显示连接名称的小工具条。将鼠标移到上面即可看到其余内容：</p>
+<ul>
+<li>返回标签页的按钮</li>
+<li>图钉。取消固定后，工具条会隐藏，直到你把鼠标移到屏幕顶端</li>
+<li><b class="ui">工具条位置</b>：左、中或右</li>
+<li><b class="ui">屏幕控制</b></li>
+<li>其他打开的标签页，无需退出全屏即可切换</li>
+</ul>
+<h3 id="clipboard">剪贴板和截图</h3>
+<p>在一端复制，在另一端粘贴。本机与远程电脑之间可以传递文本、图片和文件。远程电脑上的公司策略可能会禁止此功能。</p>
+<p>在标签页中，按 <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> 会在本机截图。要把 Windows 键快捷键发送到远程电脑，请在 <b class="ui">屏幕控制</b> 中打开 <b class="ui">发送 Windows 键</b>。全屏时这些按键总是发送到远程电脑。</p>
+<p><b class="ui">屏幕控制</b> 还可以发送 Ctrl+Alt+Del。</p>
+<h3 id="rdp-more">更多设置</h3>
+<p>会话窗口的 <b class="ui">高级</b> 中有声音、颜色深度、共享本机驱动器以及网关地址。</p>
+<h2 id="vnc">VNC</h2>
+<p><a class="shot" href="img/zh-Hans/vnc.png"><img src="img/zh-Hans/vnc.png" alt="VNC 屏幕，左侧面板中有屏幕控制" loading="lazy" /></a></p>
+<p>用于运行 VNC 服务器的 Mac、Linux 及其他电脑。</p>
+<p><strong>连接 Mac</strong>：在 Mac 上的 系统设置 → 通用 → 共享 中打开屏幕共享。在 Naru 中输入 Mac 的用户名和密码。</p>
+<p>左侧面板顶部的 <b class="ui">屏幕控制</b> 包含：</p>
+<ul>
+<li><b class="ui">显示器</b>：显示单个显示器或全部显示器</li>
+<li><b class="ui">适应窗口</b></li>
+<li><b class="ui">获取剪贴板</b> 和 <b class="ui">发送剪贴板</b></li>
+<li><b class="ui">仅查看</b>：只观看，不发送键盘和鼠标输入</li>
+<li>Ctrl+Alt+Del</li>
+</ul>
+<p>VNC 本身不加密。如果网络不可信，请在会话中设置 <b class="ui">经由 SSH</b>，经由你的某个 SSH 会话连接。全屏的用法与<a href="#rdp-display">远程桌面</a>相同。</p>
+<h2 id="others">Telnet、串口和本地 Shell</h2>
+<ul>
+<li><strong>Telnet</strong>：用于老旧设备。不加密。</li>
+<li><strong>串口</strong>：选择端口和速率。在 <b class="ui">线路</b> 部分按设备要求设置 <b class="ui">校验位</b>、<b class="ui">流控制</b> 等。右键点击标签页可使用 <b class="ui">发送 Break</b>。</li>
+<li><strong>本地 Shell</strong>：PowerShell、命令提示符和 WSL 可从起始页或 ☰ 菜单打开。<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> 打开第一个。</li>
+</ul>
+<h2 id="split">标签页与拆分视图</h2>
+<p><a class="shot" href="img/zh-Hans/split.png"><img src="img/zh-Hans/split.png" alt="拆分成四个窗格的标签页" loading="lazy" /></a></p>
+<ul>
+<li>用 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>（向右）或 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd>（向下）拆分当前窗格，也可以在 ☰ 菜单的 <b class="ui">拆分</b> 中选择最多九个窗格的网格。</li>
+<li>把标签页拖到窗格上即可放入其中。把窗格拖到标签栏，它又会变回标签页。</li>
+<li>用 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>方向键</kbd> 在窗格间移动。拖动边界可调整大小。</li>
+<li>右键点击标签页，选择 <b class="ui">移到新窗口</b>，可将它移到另一个窗口。连接不会断开。</li>
+<li><kbd>F11</kbd> 让 Naru 窗口覆盖整个显示器。</li>
+</ul>
+<h3 id="layouts">保存布局</h3>
+<p>如果你经常并排打开相同的几台服务器，请右键点击拆分后的标签页，选择 <b class="ui">保存布局</b>。布局会出现在会话列表中，双击即可同时连接所有窗格。请先将每个连接保存为会话。可用列表上方的 <b class="ui">全部</b>、<b class="ui">会话</b> 和 <b class="ui">布局</b> 进行筛选。</p>
+<h2 id="accounts">账户和密码</h2>
+<p><a class="shot" href="img/zh-Hans/accounts.png"><img src="img/zh-Hans/accounts.png" alt="账户窗口" loading="lazy" /></a></p>
+<p>账户是可供多个会话共用的用户名和密码。请打开 ☰ → <b class="ui">账户和密码…</b>。</p>
+<ul>
+<li>登录并保存密码时，Naru 会创建账户。用户名和密码相同的会话共用一个账户。</li>
+<li>如果密码已更改，请在被询问时输入新密码，并保持 <b class="ui">保存</b> 打开。登录成功后，已保存的密码会随之更新。</li>
+<li>窗口中会显示每个账户被哪些会话使用。在这里修改账户，会应用到所有这些会话。</li>
+</ul>
+<h3 id="master">主密码</h3>
+<p>密码在本机加密保存，密钥存放在你的 Windows 账户中。如果希望在另一台电脑上或重装 Windows 之后打开密码保险库，请设置 <b class="ui">主密码</b>。</p>
+<p>如果密码保险库已锁定而你忘记了主密码，将无法找回，只能新建一个保险库。</p>
+<h2 id="pcs">在多台电脑上使用</h2>
+<h3 id="sync">电脑同步</h3>
+<p><a class="shot" href="img/zh-Hans/sync.png"><img src="img/zh-Hans/sync.png" alt="显示配对号码的电脑同步窗口" loading="lazy" /></a></p>
+<p>同一网络中的两台电脑可以共享会话、分组、账户及其密码以及布局。两台电脑直接相连，通信经过加密，不经过任何服务器。同步功能默认关闭，需要你手动打开。</p>
+<ol>
+<li>在两台电脑上打开 ☰ → <b class="ui">电脑同步…</b>，并打开 <b class="ui">同步</b>。</li>
+<li>如果 Windows 防火墙询问，请允许在当前使用的网络类型上访问。</li>
+<li>在两台电脑上点击 <b class="ui">添加电脑</b>，然后在其中一台上点击另一台电脑旁的 <b class="ui">连接</b>。</li>
+<li>两台电脑上都会显示一个号码。如果号码相同，请在两台上都点击 <b class="ui">相同</b>。</li>
+</ol>
+<p>之后的更改会立即出现在另一台电脑上。某台电脑关闭期间所做的更改，会在下次两台电脑都运行 Naru 时同步。对于每个会话和账户，以最后一次更改为准，删除操作也会同步过去。</p>
+<ul>
+<li>如果另一台电脑不在列表中，请在 <b class="ui">按地址查找</b> 中输入它的 IP 地址。</li>
+<li>要停止同步，请在<strong>两台</strong>电脑上都点击 <b class="ui">断开连接</b>。已接收的设置会保留。</li>
+<li>密钥文件、受信任的主机密钥以及语言等窗口设置不会同步。</li>
+<li>请保持两台电脑的时钟准确，因为系统按时间判断哪项更改更新。</li>
+</ul>
+<h3 id="export">导出与导入</h3>
+<p>☰ → <b class="ui">导出会话…</b> 把会话保存到文件，在另一台电脑上用 <b class="ui">导入会话…</b> 读取。打开 <b class="ui">包含密码</b> 可同时导出密码，此时文件会用你设定的密码短语加密。私钥文件和布局不包含在内。</p>
+<h2 id="settings">设置与更新</h2>
+<ul>
+<li><strong>语言</strong>：☰ → <b class="ui">语言</b>。<b class="ui">系统</b> 表示跟随 Windows。</li>
+<li><strong>面板</strong>：按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> 隐藏或显示。<b class="ui">面板位置</b> 可将它移到左侧或右侧。</li>
+<li><strong>更新</strong>：Naru 每天检查一次，有新版本时会在标题栏显示按钮。点击之前不会下载任何内容。要立即检查，请选择 ☰ → <b class="ui">检查更新</b>。</li>
+</ul>
+<h2 id="shortcuts">键盘快捷键</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>按键</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td>
+<td><b class="ui">快速打开</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td>
+<td><b class="ui">新建标签页</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></td>
+<td><b class="ui">新建会话</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></td>
+<td><b class="ui">本地 Shell</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td>
+<td><b class="ui">关闭标签页</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Tab</kbd>、<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd></td>
+<td>下一个或上一个标签页</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>1</kbd> … <kbd>Ctrl</kbd>+<kbd>9</kbd></td>
+<td>转到对应的标签页</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>、<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd></td>
+<td><b class="ui">向右拆分</b>、<b class="ui">向下拆分</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>方向键</kbd></td>
+<td>移到另一个窗格</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd></td>
+<td>隐藏或显示面板</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td>
+<td><b class="ui">切换会话/文件</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd></td>
+<td>☰ 菜单</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td>
+<td>当前标签页的菜单</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td>
+<td><b class="ui">在终端中查找</b></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>、<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd></td>
+<td>在终端中复制和粘贴</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>=</kbd>、<kbd>Ctrl</kbd>+<kbd>-</kbd>、<kbd>Ctrl</kbd>+<kbd>0</kbd></td>
+<td>放大、缩小、复原文字</td>
+</tr>
+<tr>
+<td><kbd>F11</kbd></td>
+<td>覆盖整个显示器</td>
+</tr>
+</tbody>
+</table></div>
+<p>当键盘由远程屏幕接管时，按键会发送到远程电脑。要使用 Naru 的快捷键，请点击屏幕以外的地方。</p>
+<h2 id="trouble">故障排除</h2>
+<p><strong>连接失败或超时。</strong> 请检查地址和端口，并确认服务器已开机且从当前网络可以访问。也可能是 VPN 或防火墙造成阻挡。</p>
+<p><strong>我的 SSH 密钥没有被使用。</strong> 如果会话中未指定密钥文件，Naru 最多使用 <code>.ssh</code> 中的三个密钥。若你的密钥是其他名称，请在会话的 <b class="ui">身份验证</b> 中选择它。</p>
+<p><strong>远程桌面无法连接。</strong> 请确认远程桌面已打开，且电脑没有处于睡眠状态。如果该电脑使用 Microsoft 账户登录，用户名请填写完整的邮箱地址。</p>
+<p><strong>远程桌面中无法复制粘贴。</strong> 请检查会话的 <b class="ui">高级</b> 中 <b class="ui">剪贴板</b> 是否已打开。如果 Windows 自带的远程桌面应用也无法复制，说明是远程电脑的策略禁止了它。</p>
+<p><strong>Mac 屏幕很慢。</strong> 打开 <b class="ui">适应窗口</b>，让 Mac 发送较小的画面，并尽量使用有线网络。</p>
+<p><strong>电脑同步找不到另一台电脑。</strong> 两台电脑必须在同一网络中，并且都打开了 <b class="ui">同步</b>。可以使用 <b class="ui">按地址查找</b>。如果你关掉了防火墙提示，请在 Windows 安全中心 → 防火墙和网络保护 → 允许应用通过防火墙 中放行 Naru。</p>
+<p><strong>文件名显示为乱码。</strong> 请在会话中换一种 <b class="ui">编码</b> 试试。</p>
+<h2 id="data">数据与卸载</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%APPDATA%\naru\sessions.json</code></td>
+<td>会话、分组、布局和账户名称。不含密码</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\secrets.naru</code></td>
+<td>加密后的密码</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\naru\ui.json</code></td>
+<td>语言、窗口位置、最近的连接</td>
+</tr>
+<tr>
+<td><code>%USERPROFILE%\.ssh\known_hosts</code></td>
+<td>受信任的 SSH 主机密钥，与 OpenSSH 共用</td>
+</tr>
+</tbody>
+</table></div>
+<p>在 Windows 设置中卸载 Naru 后，这些文件会保留。若要全部清除，请同时删除 <code>%APPDATA%\naru</code> 文件夹。请不要删除 <code>.ssh</code>，因为其他程序也在使用它。</p>
+</main>
+</div>
+<script>
+  // The section stays the same when the language changes.
+  document.getElementById("lang").addEventListener("change", (e) => {
+    try { localStorage.setItem("naru-manual-lang", e.target.value); } catch {}
+    location.href = e.target.value + ".html" + location.hash;
+  });
+  if (matchMedia("(max-width: 899px)").matches) document.querySelector(".toc").open = false;
+</script>
+</body>
+</html>
