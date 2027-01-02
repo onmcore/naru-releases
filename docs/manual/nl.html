@@ -71,6 +71,13 @@
 <h3 id="ssh-config">Importeren uit andere apps</h3>
 <p>Open ☰ → <b class="ui">Sessies importeren…</b> en kies PuTTY, MobaXterm, Xshell of SSH config. Naru zoekt ze op deze pc. Wordt er niets gevonden, kies dan het bestand of de map. Selecteer wat je wilt importeren en sla op. De oorspronkelijke bestanden worden niet gewijzigd.</p>
 <p>Uit PuTTY, MobaXterm en Xshell worden geen wachtwoorden en wachtwoordzinnen van sleutels gelezen, en tunnels en opdrachten na het aanmelden worden niet overgenomen. Een sessie die een proxy of jumphost gebruikte, zou rechtstreeks verbinding maken. Daarom is die eerst niet geselecteerd.</p>
+<h3 id="wake">Een pc wekken</h3>
+<p>Zet een pc via het netwerk aan en maak verbinding (Wake-on-LAN). Dit werkt voor SSH-, SFTP-, FTP-, Telnet-, Extern bureaublad- en VNC-sessies die rechtstreeks vanaf deze pc verbinden.</p>
+<ul>
+<li><strong>MAC-adres</strong>: vul het in bij <b class="ui">MAC-adres</b> onder <b class="ui">Geavanceerd</b> in het sessievenster. Staat de andere pc aan, dan vult <b class="ui">Zoeken</b> het in.</li>
+<li><strong>Wekken en verbinden</strong>: klik met de rechtermuisknop op de sessie en kies <b class="ui">Wekken en verbinden</b>. Naru wacht op de pc en maakt dan verbinding; zonder antwoord binnen 3 minuten stopt het. Dezelfde knop verschijnt als een verbinding mislukt omdat de pc niet antwoordde.</li>
+<li><strong>Wat u nodig hebt</strong>: beide pc’s in hetzelfde netwerk, en Wake-on-LAN ingeschakeld in het BIOS en de netwerkadapter van de pc die u wekt.</li>
+</ul>
 <h2 id="ssh">SSH</h2>
 <p>Eén SSH-verbinding verzorgt zowel de terminal als de bestanden, dus je meldt je maar één keer aan.</p>
 <h3 id="ssh-auth">Hoe Naru zich aanmeldt</h3>
@@ -126,6 +133,7 @@
 <h3 id="reconnect">Automatisch opnieuw verbinden</h3>
 <p>Een SSH-terminal die het netwerk is kwijtgeraakt, maakt zelf opnieuw verbinding, tot 8 keer. De regel onder de terminal toont de resterende tijd, en met <b class="ui">Stoppen</b> houdt het op. Naru maakt niet opnieuw verbinding bij een sessie die je zelf hebt beëindigd door je af te melden of met <code>exit</code>, en ook niet bij een verbinding die de server heeft gesloten. Het stopt als Naru je iets zou moeten vragen, zoals een wachtwoord. Wil je dit uitzetten, kies dan ☰ → <b class="ui">Automatisch opnieuw verbinden</b>. Extern bureaublad volgt deze instelling ook.</p>
 <h3 id="commands">Opgeslagen opdrachten</h3>
+<p><a class="shot" href="img/nl/commands.png"><img src="img/nl/commands.png" alt="Opgeslagen opdrachten in het linkerpaneel" loading="lazy" /></a></p>
 <p>Sla de opdrachten op die je vaak gebruikt en klik er in het paneel onder <b class="ui">Opdrachten</b> op een om die in het huidige deelvenster uit te voeren. <b class="ui">Snel openen</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) vindt ze ook.</p>
 <ul>
 <li>Maak er een met <b class="ui">Nieuwe opdracht</b> en zet die in een groep. Een opdracht kan uit meerdere regels bestaan.</li>
@@ -136,6 +144,7 @@
 <h3 id="broadcast">Gelijktijdige invoer</h3>
 <p>Splits een tabblad en druk dan op <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> of kies ☰ → <b class="ui">Gelijktijdige invoer</b> om in alle verbonden terminaldeelvensters tegelijk te typen. Met de schakelaar op elk deelvenster bepaal je welke de invoer ontvangen, en met <b class="ui">Uitschakelen</b> in de balk bovenaan stop je. Opgeslagen opdrachten gaan ook naar alle ontvangende deelvensters.</p>
 <h2 id="server">tmux en containers op de server</h2>
+<p><a class="shot" href="img/nl/server.png"><img src="img/nl/server.png" alt="De tmux-sessies en containers van de server in het linkerpaneel" loading="lazy" /></a></p>
 <p>Open in een SSH-terminal <b class="ui">Server</b> in het paneel om de tmux-sessies en de Docker- of Podman-containers van de server te zien.</p>
 <ul>
 <li>Klik op een tmux-sessie om die in een nieuw tabblad te koppelen. Klik op een actieve container om een shell in een nieuw tabblad te openen.</li>
@@ -167,6 +176,7 @@
 <h3 id="ftp">FTP</h3>
 <p>FTP-sessies gebruiken <b class="ui">Expliciet FTPS</b>, tenzij je iets anders kiest. <b class="ui">Onversleutelde FTP</b> verstuurt je wachtwoord en bestanden onversleuteld, dus gebruik het alleen op een netwerk dat je vertrouwt.</p>
 <h3 id="s3">S3</h3>
+<p><a class="shot" href="img/nl/s3.png"><img src="img/nl/s3.png" alt="De bestanden in een S3-bucket" loading="lazy" /></a></p>
 <p>Kies S3 in een nieuwe sessie en kies dan de <b class="ui">Dienst</b>: AWS, Cloudflare R2 of <b class="ui">Anders</b>. Vul, afhankelijk van de dienst, <b class="ui">Regio</b>, <b class="ui">Account-ID</b> of <b class="ui">Adres</b> in en daarna <b class="ui">Toegangssleutel</b> en <b class="ui">Geheime sleutel</b>. Voeg bij tijdelijke inloggegevens het <b class="ui">Sessietoken</b> toe. Wil je via een HTTP-proxy gaan, vul dan <b class="ui">Proxy</b> in onder <b class="ui">Geavanceerd</b>. Vraagt de proxy om aanmelding, kies dan een opgeslagen account bij <b class="ui">Proxyaccount</b>.</p>
 <ul>
 <li>Op het hoogste niveau staan je buckets. Mag je de buckets niet opvragen, vul dan de bucketnaam in bij <b class="ui">Bucket</b> in de sessie.</li>
@@ -187,11 +197,11 @@
 </ul>
 <p>Naru onthoudt je keuze en gebruikt die de volgende keer. Je kunt tijdens de verbinding wisselen; wissel je van of naar <b class="ui">Alle monitors</b>, dan wordt opnieuw verbinding gemaakt.</p>
 <h3 id="bar">De balk in volledig scherm</h3>
-<p>In volledig scherm blijft bovenaan een kleine balk met de naam van de verbinding staan. Beweeg de muis erover om de rest te zien:</p>
+<p>In volledig scherm blijft aan de rand een kleine balk met de naam van de verbinding staan. Beweeg de muis erover om de rest te zien:</p>
 <ul>
 <li>De knop om terug te gaan naar het tabblad</li>
-<li>De punaise. Is de balk niet vastgezet, dan verbergt hij zich totdat je de muis naar de bovenrand beweegt</li>
-<li><b class="ui">Balkpositie</b>: links, midden of rechts</li>
+<li>De punaise. Is de balk niet vastgezet, dan verbergt hij zich totdat je de muis in de buurt brengt</li>
+<li><b class="ui">Balkpositie</b>: linksboven, middenboven, rechtsboven, linksonder of rechtsonder</li>
 <li><b class="ui">Schermbediening</b></li>
 <li>De andere geopende tabbladen, zodat je kunt wisselen zonder volledig scherm te verlaten</li>
 </ul>
@@ -316,7 +326,7 @@
 <li>Een pc met 0.5.0 toont geen S3-sessies en geen opgeslagen opdrachten, maar ze gaan niet verloren. Werk beide pc's bij.</li>
 </ul>
 <h3 id="export">Exporteren en importeren</h3>
-<p>☰ → <b class="ui">Sessies exporteren…</b> slaat sessies op in een bestand, en <b class="ui">Sessies importeren…</b> leest dat op een andere pc in. Zet <b class="ui">Met wachtwoorden</b> aan om wachtwoorden mee te nemen. Het bestand wordt dan versleuteld met de wachtwoordzin die je kiest. Privésleutelbestanden, indelingen, opgeslagen opdrachten en S3-proxyaccounts worden niet meegenomen.</p>
+<p>☰ → <b class="ui">Sessies exporteren…</b> slaat sessies op in een bestand, en <b class="ui">Sessies importeren…</b> leest dat op een andere pc in. Zet <b class="ui">Met wachtwoorden</b> aan om wachtwoorden mee te nemen. Het bestand wordt dan versleuteld met de wachtwoordzin die je kiest. <b class="ui">Opgeslagen opdrachten</b> en <b class="ui">Opgeslagen indelingen</b> gaan mee, en je kunt ze bij het exporteren of importeren uitzetten. Een indeling wordt alleen samen met al haar sessies geïmporteerd. Privésleutelbestanden en S3-proxyaccounts worden niet meegenomen.</p>
 <h2 id="settings">Instellingen en updates</h2>
 <ul>
 <li><strong>Taal</strong>: ☰ → <b class="ui">Taal</b>. <b class="ui">Systeem</b> volgt Windows.</li>

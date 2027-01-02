@@ -71,6 +71,13 @@
 <h3 id="ssh-config">從其他應用程式匯入</h3>
 <p>開啟 ☰ → <b class="ui">匯入工作階段…</b>，選擇 PuTTY、MobaXterm、Xshell 或 SSH config。Naru 會在這台電腦上尋找；如果找不到，請選擇檔案或資料夾。挑選要匯入的項目後儲存。原始檔案不會被更動。</p>
 <p>從 PuTTY、MobaXterm 和 Xshell 匯入時，不會讀取密碼和金鑰的複雜密碼，也不會帶入通道和登入後執行的命令。原本使用代理伺服器或跳板主機的工作階段會變成直接連線，因此一開始不會勾選。</p>
+<h3 id="wake">喚醒電腦</h3>
+<p>透過網路開啟電腦並連線（Wake-on-LAN）。適用於從這台電腦直接連線的 SSH、SFTP、FTP、Telnet、遠端桌面和 VNC 工作階段。</p>
+<ul>
+<li><strong>MAC 位址</strong>：在工作階段視窗<b class="ui">進階</b>的<b class="ui">MAC 位址</b>中輸入。對方電腦開著時，可用<b class="ui">尋找</b>自動填入。</li>
+<li><strong>喚醒並連線</strong>：在工作階段上按右鍵，選擇<b class="ui">喚醒並連線</b>。Naru 會等電腦啟動後連線；3 分鐘內沒有回應就停止。因沒有回應而連線失敗的畫面上也有同一個按鈕。</li>
+<li><strong>需要</strong>：兩台電腦在同一個網路上，並在要喚醒的電腦的 BIOS 和網路卡中啟用 Wake-on-LAN。</li>
+</ul>
 <h2 id="ssh">SSH</h2>
 <p>一條 SSH 連線同時傳送終端機和檔案，因此只需登入一次。</p>
 <h3 id="ssh-auth">登入順序</h3>
@@ -126,6 +133,7 @@
 <h3 id="reconnect">自動重新連線</h3>
 <p>因網路中斷而掉線的 SSH 終端機會自動重新連線，最多 8 次。終端機下方的那一行會顯示剩餘時間，按 <b class="ui">停止</b> 即可結束。如果工作階段是您以登出或 <code>exit</code> 結束的，或連線是伺服器關閉的，Naru 不會重新連線。如果需要向您詢問內容（例如密碼），它也會停下來。若要關閉，請選擇 ☰ → <b class="ui">自動重新連線</b>。遠端桌面也依照這項設定。</p>
 <h3 id="commands">儲存的命令</h3>
+<p><a class="shot" href="img/zh-Hant/commands.png"><img src="img/zh-Hant/commands.png" alt="左側面板中儲存的命令" loading="lazy" /></a></p>
 <p>把常用的命令儲存起來，在面板的 <b class="ui">命令</b> 中按一下，就能在目前的窗格執行。<b class="ui">快速開啟</b>（<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>）也找得到它們。</p>
 <ul>
 <li>用 <b class="ui">新增命令</b> 建立命令，並放入群組。命令可以有多行。</li>
@@ -136,6 +144,7 @@
 <h3 id="broadcast">同步輸入</h3>
 <p>分割索引標籤後，按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> 或選擇 ☰ → <b class="ui">同步輸入</b>，即可同時對所有已連線的終端機窗格輸入。用各窗格上的開關選擇由哪些窗格接收，按上方橫列中的 <b class="ui">關閉</b> 結束。儲存的命令也會傳到每個接收中的窗格。</p>
 <h2 id="server">伺服器上的 tmux 和容器</h2>
+<p><a class="shot" href="img/zh-Hant/server.png"><img src="img/zh-Hant/server.png" alt="左側面板中伺服器的 tmux 工作階段和容器" loading="lazy" /></a></p>
 <p>在 SSH 終端機中，開啟面板中的 <b class="ui">伺服器</b>，即可看到伺服器上的 tmux 工作階段，以及 Docker 或 Podman 容器。</p>
 <ul>
 <li>按一下 tmux 工作階段，會在新的索引標籤中接上。按一下執行中的容器，會在新的索引標籤中開啟 Shell。</li>
@@ -167,6 +176,7 @@
 <h3 id="ftp">FTP</h3>
 <p>除非另行選擇，FTP 工作階段使用 <b class="ui">明確式 FTPS</b>。<b class="ui">未加密 FTP</b> 會以未加密方式傳送密碼和檔案，因此請只在信任的網路上使用。</p>
 <h3 id="s3">S3</h3>
+<p><a class="shot" href="img/zh-Hant/s3.png"><img src="img/zh-Hant/s3.png" alt="S3 儲存貯體的檔案畫面" loading="lazy" /></a></p>
 <p>在新的工作階段中選擇 S3，然後選擇 <b class="ui">服務</b>：AWS、Cloudflare R2 或 <b class="ui">其他</b>。依服務填入 <b class="ui">區域</b>、<b class="ui">帳戶 ID</b> 或 <b class="ui">位址</b>，再填入 <b class="ui">存取金鑰</b> 和 <b class="ui">秘密金鑰</b>。使用暫時憑證時，還要填入 <b class="ui">工作階段權杖</b>。若要經由 HTTP 代理伺服器，請在 <b class="ui">進階</b> 下設定 <b class="ui">代理伺服器</b>；如果需要登入，在 <b class="ui">代理帳戶</b> 中選擇已儲存的帳戶。</p>
 <ul>
 <li>最上層列出您的儲存貯體。如果您沒有列出儲存貯體的權限，請在工作階段的 <b class="ui">儲存貯體</b> 中填入儲存貯體名稱。</li>
@@ -187,11 +197,11 @@
 </ul>
 <p>Naru 會記住您的選擇，下次照樣使用。連線期間可以切換；切換到 <b class="ui">所有螢幕</b> 或從它切換回來時會重新連線。</p>
 <h3 id="bar">全螢幕時的工具列</h3>
-<p>全螢幕時，上方會保留一個顯示連線名稱的小工具列。將滑鼠移到上面即可看到其他項目：</p>
+<p>全螢幕時，螢幕邊緣會保留一個顯示連線名稱的小工具列。將滑鼠移到上面即可看到其他項目：</p>
 <ul>
 <li>返回索引標籤的按鈕</li>
-<li>圖釘。取消釘選後，工具列會隱藏，直到您把滑鼠移到螢幕頂端</li>
-<li><b class="ui">工具列位置</b>：左、中或右</li>
+<li>圖釘。取消釘選後，工具列會隱藏，直到您把滑鼠移到它附近</li>
+<li><b class="ui">工具列位置</b>：左上、上方置中、右上、左下或右下</li>
 <li><b class="ui">螢幕控制</b></li>
 <li>其他開啟中的索引標籤，不必離開全螢幕就能切換</li>
 </ul>
@@ -316,7 +326,7 @@
 <li>執行 0.5.0 的電腦不會顯示 S3 工作階段和儲存的命令，但它們並沒有遺失。請更新兩台電腦。</li>
 </ul>
 <h3 id="export">匯出與匯入</h3>
-<p>☰ → <b class="ui">匯出工作階段…</b> 將工作階段儲存到檔案，在另一台電腦上以 <b class="ui">匯入工作階段…</b> 讀取。開啟 <b class="ui">包含密碼</b> 可一併匯出密碼，此時檔案會以您設定的複雜密碼加密。私密金鑰檔案、版面配置、儲存的命令和 S3 代理帳戶不包含在內。</p>
+<p>☰ → <b class="ui">匯出工作階段…</b> 將工作階段儲存到檔案，在另一台電腦上以 <b class="ui">匯入工作階段…</b> 讀取。開啟 <b class="ui">包含密碼</b> 可一併匯出密碼，此時檔案會以您設定的複雜密碼加密。<b class="ui">儲存的命令</b>和<b class="ui">儲存的版面配置</b>也包含在內，匯出或匯入時可以關閉。只有當版面配置的所有工作階段都齊備時才會匯入。私密金鑰檔案和 S3 代理帳戶不包含在內。</p>
 <h2 id="settings">設定與更新</h2>
 <ul>
 <li><strong>語言</strong>：☰ → <b class="ui">語言</b>。<b class="ui">系統</b> 表示跟隨 Windows。</li>

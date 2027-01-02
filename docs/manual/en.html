@@ -71,6 +71,13 @@
 <h3 id="ssh-config">Import from other apps</h3>
 <p>Open ☰ → <b class="ui">Import sessions…</b> and choose PuTTY, MobaXterm, Xshell or SSH config. Naru looks for them on this PC; if it finds nothing, choose the file or folder. Pick what to import and save. The original files aren't changed.</p>
 <p>From PuTTY, MobaXterm and Xshell, passwords and key passphrases aren't read, and tunnels and after-login commands aren't carried over. A session that used a proxy or jump host would connect directly, so it isn't selected at first.</p>
+<h3 id="wake">Wake a PC</h3>
+<p>Turn on a PC over the network and connect to it (Wake-on-LAN). This works for SSH, SFTP, FTP, Telnet, Remote Desktop and VNC sessions that connect directly from this PC.</p>
+<ul>
+<li><strong>MAC address</strong>: enter it in <b class="ui">MAC address</b> under <b class="ui">Advanced</b> in the session window. If the other PC is on, <b class="ui">Find</b> fills it in.</li>
+<li><strong>Wake and connect</strong>: right-click the session and choose <b class="ui">Wake and connect</b>. Naru waits for the PC and then connects; it stops if there is no response within 3 minutes. The same button appears when a connection fails because the PC didn't respond.</li>
+<li><strong>What you need</strong>: both PCs on the same network, and Wake-on-LAN turned on in the BIOS and network adapter of the PC to wake.</li>
+</ul>
 <h2 id="ssh">SSH</h2>
 <p>One SSH connection carries both the terminal and the files, so you log in once.</p>
 <h3 id="ssh-auth">How Naru logs in</h3>
@@ -126,6 +133,7 @@
 <h3 id="reconnect">Auto-reconnect</h3>
 <p>An SSH terminal that lost the network reconnects by itself, up to 8 times. The line below the terminal shows the time left, and <b class="ui">Stop</b> ends it. Naru doesn't reconnect a session you ended by logging out or with <code>exit</code>, or a connection the server closed. It stops if it would have to ask you something, such as a password. To turn it off, choose ☰ → <b class="ui">Auto-reconnect</b>. Remote Desktop follows this setting too.</p>
 <h3 id="commands">Saved commands</h3>
+<p><a class="shot" href="img/en/commands.png"><img src="img/en/commands.png" alt="Saved commands in the left panel" loading="lazy" /></a></p>
 <p>Save the commands you use often, and click one under <b class="ui">Commands</b> in the panel to run it in the current pane. <b class="ui">Quick open</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) finds them too.</p>
 <ul>
 <li>Make one with <b class="ui">New command</b> and put it in a group. It can have several lines.</li>
@@ -136,6 +144,7 @@
 <h3 id="broadcast">Broadcast input</h3>
 <p>Split a tab, then press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> or choose ☰ → <b class="ui">Broadcast input</b> to type into all connected terminal panes at once. The switch on each pane chooses who receives, and <b class="ui">Turn off</b> in the bar at the top ends it. Saved commands also go to every receiving pane.</p>
 <h2 id="server">tmux and containers on the server</h2>
+<p><a class="shot" href="img/en/server.png"><img src="img/en/server.png" alt="The server’s tmux sessions and containers in the left panel" loading="lazy" /></a></p>
 <p>In an SSH terminal, open <b class="ui">Server</b> in the panel to see the server's tmux sessions and Docker or Podman containers.</p>
 <ul>
 <li>Click a tmux session to attach in a new tab. Click a running container to open a shell in a new tab.</li>
@@ -167,6 +176,7 @@
 <h3 id="ftp">FTP</h3>
 <p>FTP sessions use <b class="ui">Explicit FTPS</b> unless you choose otherwise. <b class="ui">Plain FTP</b> sends your password and files unencrypted, so use it only on a network you trust.</p>
 <h3 id="s3">S3</h3>
+<p><a class="shot" href="img/en/s3.png"><img src="img/en/s3.png" alt="Files in an S3 bucket" loading="lazy" /></a></p>
 <p>Choose S3 in a new session, then pick the <b class="ui">Service</b>: AWS, Cloudflare R2 or <b class="ui">Other</b>. Depending on the service, enter the <b class="ui">Region</b>, <b class="ui">Account ID</b> or <b class="ui">Address</b>, then the <b class="ui">Access key</b> and <b class="ui">Secret key</b>. For temporary credentials, add the <b class="ui">Session token</b>. To go through an HTTP proxy, set <b class="ui">Proxy</b> under <b class="ui">Advanced</b>, and choose a saved account in <b class="ui">Proxy account</b> if it needs a login.</p>
 <ul>
 <li>The top level lists your buckets. If you may not list buckets, enter the bucket name in <b class="ui">Bucket</b> in the session.</li>
@@ -187,11 +197,11 @@
 </ul>
 <p>Naru remembers your choice and uses it next time. You can switch while connected; switching to or from <b class="ui">All monitors</b> reconnects.</p>
 <h3 id="bar">The bar in full screen</h3>
-<p>In full screen, a small bar with the connection name stays at the top. Move the mouse over it to see the rest:</p>
+<p>In full screen, a small bar with the connection name stays at the edge. Move the mouse over it to see the rest:</p>
 <ul>
 <li>The button to go back to the tab</li>
-<li>The pin. When it is unpinned, the bar hides until you move the mouse to the top edge</li>
-<li><b class="ui">Bar position</b>: left, center or right</li>
+<li>The pin. When it is unpinned, the bar hides until you move the mouse near it</li>
+<li><b class="ui">Bar position</b>: top left, top center, top right, bottom left or bottom right</li>
 <li><b class="ui">Screen controls</b></li>
 <li>The other open tabs, so you can switch without leaving full screen</li>
 </ul>
@@ -316,7 +326,7 @@
 <li>A PC with 0.5.0 doesn't show S3 sessions or saved commands, but they aren't lost. Update both PCs.</li>
 </ul>
 <h3 id="export">Export and import</h3>
-<p>☰ → <b class="ui">Export sessions…</b> saves sessions to a file, and <b class="ui">Import sessions…</b> reads it on another PC. Turn on <b class="ui">Include passwords</b> to add passwords. The file is then encrypted with the passphrase you choose. Private key files, layouts, saved commands and S3 proxy accounts aren't included.</p>
+<p>☰ → <b class="ui">Export sessions…</b> saves sessions to a file, and <b class="ui">Import sessions…</b> reads it on another PC. Turn on <b class="ui">Include passwords</b> to add passwords. The file is then encrypted with the passphrase you choose. <b class="ui">Saved commands</b> and <b class="ui">Saved layouts</b> are included, and you can switch them off when exporting or importing. A layout is imported only together with all its sessions. Private key files and S3 proxy accounts aren't included.</p>
 <h2 id="settings">Settings and updates</h2>
 <ul>
 <li><strong>Language</strong>: ☰ → <b class="ui">Language</b>. <b class="ui">System</b> follows Windows.</li>

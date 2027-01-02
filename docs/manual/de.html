@@ -71,6 +71,13 @@
 <h3 id="ssh-config">Aus anderen Apps importieren</h3>
 <p>Öffnen Sie ☰ → <b class="ui">Sitzungen importieren…</b> und wählen Sie PuTTY, MobaXterm, Xshell oder SSH config. Naru sucht danach auf diesem PC. Wird nichts gefunden, wählen Sie die Datei oder den Ordner aus. Markieren Sie, was importiert werden soll, und speichern Sie. Die Originaldateien werden nicht geändert.</p>
 <p>Aus PuTTY, MobaXterm und Xshell werden keine Kennwörter und keine Passphrasen von Schlüsseln gelesen. Tunnel und Befehle nach der Anmeldung werden nicht übernommen. Eine Sitzung, die einen Proxy oder Sprunghost nutzte, würde sich direkt verbinden. Deshalb ist sie zunächst nicht ausgewählt.</p>
+<h3 id="wake">PC aufwecken</h3>
+<p>Einen PC über das Netzwerk einschalten und verbinden (Wake-on-LAN). Das geht bei SSH-, SFTP-, FTP-, Telnet-, Remotedesktop- und VNC-Sitzungen, die sich direkt von diesem PC aus verbinden.</p>
+<ul>
+<li><strong>MAC-Adresse</strong>: Tragen Sie sie im Sitzungsfenster unter <b class="ui">Erweitert</b> bei <b class="ui">MAC-Adresse</b> ein. Ist der andere PC eingeschaltet, füllt <b class="ui">Suchen</b> sie aus.</li>
+<li><strong>Aufwecken und verbinden</strong>: Klicken Sie die Sitzung mit der rechten Maustaste an und wählen Sie <b class="ui">Aufwecken und verbinden</b>. Naru wartet auf den PC und verbindet sich dann; ohne Antwort innerhalb von 3 Minuten bricht es ab. Dieselbe Schaltfläche erscheint, wenn eine Verbindung scheitert, weil der PC nicht geantwortet hat.</li>
+<li><strong>Voraussetzungen</strong>: Beide PCs sind im selben Netzwerk, und Wake-on-LAN ist im BIOS und am Netzwerkadapter des aufzuweckenden PCs eingeschaltet.</li>
+</ul>
 <h2 id="ssh">SSH</h2>
 <p>Eine SSH-Verbindung überträgt sowohl das Terminal als auch die Dateien, Sie melden sich also nur einmal an.</p>
 <h3 id="ssh-auth">So meldet sich Naru an</h3>
@@ -126,6 +133,7 @@
 <h3 id="reconnect">Automatisch neu verbinden</h3>
 <p>Ein SSH-Terminal, dessen Netzwerkverbindung abgebrochen ist, verbindet sich von selbst neu, bis zu 8-mal. Die Zeile unter dem Terminal zeigt die verbleibende Zeit, und <b class="ui">Stopp</b> beendet die Versuche. Naru verbindet eine Sitzung nicht neu, die Sie durch Abmelden oder mit <code>exit</code> beendet haben, und auch keine Verbindung, die der Server geschlossen hat. Naru hört auf, wenn es Sie etwas fragen müsste, zum Beispiel ein Kennwort. Zum Ausschalten wählen Sie ☰ → <b class="ui">Automatisch neu verbinden</b>. Auch der Remotedesktop richtet sich nach dieser Einstellung.</p>
 <h3 id="commands">Gespeicherte Befehle</h3>
+<p><a class="shot" href="img/de/commands.png"><img src="img/de/commands.png" alt="Gespeicherte Befehle im linken Bereich" loading="lazy" /></a></p>
 <p>Speichern Sie häufig benutzte Befehle und klicken Sie im Seitenbereich unter <b class="ui">Befehle</b> auf einen, um ihn im aktuellen Bereich auszuführen. Auch <b class="ui">Schnellöffnen</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) findet sie.</p>
 <ul>
 <li>Mit <b class="ui">Neuer Befehl</b> legen Sie einen an und ordnen ihn einer Gruppe zu. Er kann mehrere Zeilen haben.</li>
@@ -136,6 +144,7 @@
 <h3 id="broadcast">Gleichzeitige Eingabe</h3>
 <p>Teilen Sie einen Tab und drücken Sie dann <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> oder wählen Sie ☰ → <b class="ui">Gleichzeitige Eingabe</b>, um in alle verbundenen Terminalbereiche gleichzeitig zu tippen. Mit dem Schalter in jedem Bereich legen Sie fest, wer die Eingabe empfängt, und <b class="ui">Ausschalten</b> in der Leiste oben beendet das Ganze. Auch gespeicherte Befehle gehen an alle empfangenden Bereiche.</p>
 <h2 id="server">tmux und Container auf dem Server</h2>
+<p><a class="shot" href="img/de/server.png"><img src="img/de/server.png" alt="tmux-Sitzungen und Container des Servers im linken Bereich" loading="lazy" /></a></p>
 <p>Öffnen Sie in einem SSH-Terminal im Seitenbereich <b class="ui">Server</b>, um die tmux-Sitzungen und die Docker- oder Podman-Container des Servers zu sehen.</p>
 <ul>
 <li>Ein Klick auf eine tmux-Sitzung verbindet in einem neuen Tab mit ihr. Ein Klick auf einen laufenden Container öffnet eine Shell in einem neuen Tab.</li>
@@ -167,6 +176,7 @@
 <h3 id="ftp">FTP</h3>
 <p>FTP-Sitzungen verwenden <b class="ui">Explizites FTPS</b>, sofern Sie nichts anderes wählen. <b class="ui">Klartext-FTP</b> sendet Ihr Kennwort und Ihre Dateien unverschlüsselt. Verwenden Sie es daher nur in einem Netzwerk, dem Sie vertrauen.</p>
 <h3 id="s3">S3</h3>
+<p><a class="shot" href="img/de/s3.png"><img src="img/de/s3.png" alt="Dateien in einem S3-Bucket" loading="lazy" /></a></p>
 <p>Wählen Sie in einer neuen Sitzung S3 und dann unter <b class="ui">Dienst</b> einen Eintrag: AWS, Cloudflare R2 oder <b class="ui">Andere</b>. Füllen Sie je nach Dienst die Felder <b class="ui">Region</b>, <b class="ui">Konto-ID</b> oder <b class="ui">Adresse</b> aus und dann <b class="ui">Zugriffsschlüssel</b> und <b class="ui">Geheimer Schlüssel</b>. Bei temporären Anmeldedaten kommt <b class="ui">Sitzungstoken</b> dazu. Wenn die Verbindung über einen HTTP-Proxy laufen soll, füllen Sie unter <b class="ui">Erweitert</b> das Feld <b class="ui">Proxy</b> aus. Verlangt der Proxy eine Anmeldung, wählen Sie bei <b class="ui">Proxy-Konto</b> ein gespeichertes Konto.</p>
 <ul>
 <li>Die oberste Ebene listet Ihre Buckets auf. Dürfen Sie keine Buckets auflisten, tragen Sie den Bucketnamen in der Sitzung bei <b class="ui">Bucket</b> ein.</li>
@@ -187,11 +197,11 @@
 </ul>
 <p>Naru merkt sich Ihre Wahl und verwendet sie beim nächsten Mal. Sie können während der Verbindung wechseln; beim Wechsel zu oder von <b class="ui">Alle Monitore</b> wird die Verbindung neu aufgebaut.</p>
 <h3 id="bar">Die Leiste im Vollbild</h3>
-<p>Im Vollbild bleibt oben eine kleine Leiste mit dem Verbindungsnamen. Bewegen Sie die Maus darüber, um den Rest zu sehen:</p>
+<p>Im Vollbild bleibt am Rand eine kleine Leiste mit dem Verbindungsnamen. Bewegen Sie die Maus darüber, um den Rest zu sehen:</p>
 <ul>
 <li>Die Schaltfläche, um zum Tab zurückzukehren</li>
-<li>Die Stecknadel. Ist die Leiste nicht angeheftet, blendet sie sich aus, bis Sie die Maus an den oberen Rand bewegen</li>
-<li><b class="ui">Leistenposition</b>: links, Mitte oder rechts</li>
+<li>Die Stecknadel. Ist die Leiste nicht angeheftet, blendet sie sich aus, bis Sie die Maus in ihre Nähe bewegen</li>
+<li><b class="ui">Leistenposition</b>: oben links, oben Mitte, oben rechts, unten links oder unten rechts</li>
 <li><b class="ui">Bildschirmsteuerung</b></li>
 <li>Die anderen offenen Tabs, sodass Sie wechseln können, ohne den Vollbildmodus zu verlassen</li>
 </ul>
@@ -316,7 +326,7 @@
 <li>Ein PC mit 0.5.0 zeigt keine S3-Sitzungen und keine gespeicherten Befehle an, sie gehen aber nicht verloren. Aktualisieren Sie beide PCs.</li>
 </ul>
 <h3 id="export">Exportieren und importieren</h3>
-<p>☰ → <b class="ui">Sitzungen exportieren…</b> speichert Sitzungen in einer Datei, und <b class="ui">Sitzungen importieren…</b> liest sie auf einem anderen PC ein. Aktivieren Sie <b class="ui">Kennwörter einschließen</b>, um Kennwörter mit aufzunehmen. Die Datei wird dann mit der Passphrase verschlüsselt, die Sie wählen. Private Schlüsseldateien, Layouts, gespeicherte Befehle und S3-Proxy-Konten sind nicht enthalten.</p>
+<p>☰ → <b class="ui">Sitzungen exportieren…</b> speichert Sitzungen in einer Datei, und <b class="ui">Sitzungen importieren…</b> liest sie auf einem anderen PC ein. Aktivieren Sie <b class="ui">Kennwörter einschließen</b>, um Kennwörter mit aufzunehmen. Die Datei wird dann mit der Passphrase verschlüsselt, die Sie wählen. <b class="ui">Gespeicherte Befehle</b> und <b class="ui">Gespeicherte Layouts</b> sind enthalten und lassen sich beim Exportieren und Importieren abschalten. Ein Layout wird nur zusammen mit allen seinen Sitzungen importiert. Private Schlüsseldateien und S3-Proxy-Konten sind nicht enthalten.</p>
 <h2 id="settings">Einstellungen und Updates</h2>
 <ul>
 <li><strong>Sprache</strong>: ☰ → <b class="ui">Sprache</b>. <b class="ui">System</b> folgt der Windows-Einstellung.</li>

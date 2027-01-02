@@ -71,6 +71,13 @@
 <h3 id="ssh-config">Başka uygulamalardan içe aktarma</h3>
 <p>☰ → <b class="ui">Oturumları içe aktar…</b> yolunu izleyip PuTTY, MobaXterm, Xshell veya SSH config seçin. Naru bunları bu bilgisayarda arar; bir şey bulamazsa dosyayı veya klasörü siz seçin. İçe aktarılacakları işaretleyip kaydedin. Özgün dosyalar değiştirilmez.</p>
 <p>PuTTY, MobaXterm ve Xshell'den parolalar ve anahtar geçiş ifadeleri okunmaz; tüneller ile oturum açtıktan sonra çalıştırılan komutlar da aktarılmaz. Proxy veya atlama ana makinesi kullanan bir oturum doğrudan bağlanacağı için başlangıçta seçili gelmez.</p>
+<h3 id="wake">PC uyandırma</h3>
+<p>Bir PC’yi ağ üzerinden açıp ona bağlanın (Wake-on-LAN). Bu PC’den doğrudan bağlanan SSH, SFTP, FTP, Telnet, Uzak Masaüstü ve VNC oturumlarında çalışır.</p>
+<ul>
+<li><strong>MAC adresi</strong>: oturum penceresinde <b class="ui">Gelişmiş</b> altındaki <b class="ui">MAC adresi</b> alanına yazın. Diğer PC açıksa <b class="ui">Bul</b> alanı doldurur.</li>
+<li><strong>Uyandır ve bağlan</strong>: oturuma sağ tıklayıp <b class="ui">Uyandır ve bağlan</b> seçin. Naru PC’yi bekler ve sonra bağlanır; 3 dakika içinde yanıt gelmezse durur. Aynı düğme, PC yanıt vermediği için bağlantı kurulamadığında da görünür.</li>
+<li><strong>Gerekenler</strong>: iki PC’nin aynı ağda olması ve uyandırılacak PC’nin BIOS’unda ve ağ bağdaştırıcısında Wake-on-LAN’ın açık olması.</li>
+</ul>
 <h2 id="ssh">SSH</h2>
 <p>Hem terminal hem dosyalar tek bir SSH bağlantısını kullanır, bu yüzden yalnızca bir kez oturum açarsınız.</p>
 <h3 id="ssh-auth">Naru nasıl oturum açar</h3>
@@ -126,6 +133,7 @@
 <h3 id="reconnect">Otomatik yeniden bağlanma</h3>
 <p>Ağ bağlantısını kaybeden bir SSH terminali, en fazla 8 kez kendiliğinden yeniden bağlanır. Terminalin altındaki satır kalan süreyi gösterir; <b class="ui">Durdur</b> denemeleri bitirir. Oturumu kapatarak veya <code>exit</code> ile sonlandırdığınız bir oturumu ya da sunucunun kapattığı bir bağlantıyı Naru yeniden bağlamaz. Size parola gibi bir şey sorması gerekecekse de durur. Kapatmak için ☰ → <b class="ui">Otomatik yeniden bağlan</b> seçeneğini belirleyin. Uzak Masaüstü de bu ayara uyar.</p>
 <h3 id="commands">Kayıtlı komutlar</h3>
+<p><a class="shot" href="img/tr/commands.png"><img src="img/tr/commands.png" alt="Sol paneldeki kayıtlı komutlar" loading="lazy" /></a></p>
 <p>Sık kullandığınız komutları kaydedin; geçerli bölmede çalıştırmak için paneldeki <b class="ui">Komutlar</b> bölümünde birine tıklayın. <b class="ui">Hızlı aç</b> penceresi (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) de bunları bulur.</p>
 <ul>
 <li><b class="ui">Yeni komut</b> ile komut oluşturup bir gruba koyun. Komut birkaç satırdan oluşabilir.</li>
@@ -136,6 +144,7 @@
 <h3 id="broadcast">Eşzamanlı giriş</h3>
 <p>Bağlı tüm terminal bölmelerine aynı anda yazmak için bir sekmeyi bölün, ardından <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> tuşlarına basın veya ☰ → <b class="ui">Eşzamanlı giriş</b> seçeneğini belirleyin. Her bölmedeki anahtar, girişi hangi bölmelerin alacağını belirler; üstteki çubukta bulunan <b class="ui">Kapat</b> düğmesi bunu bitirir. Kayıtlı komutlar da girişi alan her bölmeye gider.</p>
 <h2 id="server">Sunucudaki tmux ve kapsayıcılar</h2>
+<p><a class="shot" href="img/tr/server.png"><img src="img/tr/server.png" alt="Sol panelde sunucunun tmux oturumları ve kapsayıcıları" loading="lazy" /></a></p>
 <p>Sunucunun tmux oturumlarını ve Docker veya Podman kapsayıcılarını görmek için SSH terminalinde paneldeki <b class="ui">Sunucu</b> bölümünü açın.</p>
 <ul>
 <li>Yeni bir sekmede bağlanmak için bir tmux oturumuna tıklayın. Yeni bir sekmede kabuk açmak için çalışan bir kapsayıcıya tıklayın.</li>
@@ -167,6 +176,7 @@
 <h3 id="ftp">FTP</h3>
 <p>FTP oturumları, siz başka bir seçim yapmadıkça <b class="ui">Açık FTPS</b> kullanır. <b class="ui">Şifrelenmemiş FTP</b> seçeneği parolanızı ve dosyalarınızı şifrelemeden gönderir; bu yüzden yalnızca güvendiğiniz bir ağda kullanın.</p>
 <h3 id="s3">S3</h3>
+<p><a class="shot" href="img/tr/s3.png"><img src="img/tr/s3.png" alt="Bir S3 bucket&#x27;ındaki dosyalar" loading="lazy" /></a></p>
 <p>Yeni bir oturumda S3'ü seçin, ardından <b class="ui">Hizmet</b> alanından AWS, Cloudflare R2 veya <b class="ui">Diğer</b> seçin. Hizmete göre <b class="ui">Bölge</b>, <b class="ui">Hesap kimliği</b> veya <b class="ui">Adres</b> alanını doldurun, sonra <b class="ui">Erişim anahtarı</b> ve <b class="ui">Gizli anahtar</b> alanlarını girin. Geçici kimlik bilgileri için <b class="ui">Oturum belirteci</b> alanını da doldurun. HTTP proxy üzerinden bağlanmak için <b class="ui">Gelişmiş</b> altındaki <b class="ui">Proxy</b> alanını ayarlayın; oturum açma gerekiyorsa <b class="ui">Proxy hesabı</b> alanından kayıtlı bir hesap seçin.</p>
 <ul>
 <li>En üst düzeyde bucket'larınız listelenir. Bucket'ları listeleme izniniz yoksa oturumdaki <b class="ui">Bucket</b> alanına bucket adını girin.</li>
@@ -187,11 +197,11 @@
 </ul>
 <p>Naru seçiminizi hatırlar ve bir dahaki sefere kullanır. Bağlıyken değiştirebilirsiniz; <b class="ui">Tüm monitörler</b> seçeneğine geçmek veya bu moddan çıkmak bağlantıyı yeniden kurar.</p>
 <h3 id="bar">Tam ekrandaki çubuk</h3>
-<p>Tam ekranda, bağlantı adını gösteren küçük bir çubuk en üstte durur. Geri kalanını görmek için fareyi üzerine getirin:</p>
+<p>Tam ekranda, bağlantı adını gösteren küçük bir çubuk ekranın kenarında durur. Geri kalanını görmek için fareyi üzerine getirin:</p>
 <ul>
 <li>Sekmeye dönme düğmesi</li>
-<li>İğne. Çubuk sabitlenmemişse, fareyi üst kenara götürene kadar gizlenir</li>
-<li><b class="ui">Çubuk konumu</b>: sol, orta veya sağ</li>
+<li>İğne. Çubuk sabitlenmemişse, fareyi yakınına getirene kadar gizlenir</li>
+<li><b class="ui">Çubuk konumu</b>: sol üst, üst orta, sağ üst, sol alt veya sağ alt</li>
 <li><b class="ui">Ekran denetimleri</b></li>
 <li>Açık olan diğer sekmeler; tam ekrandan çıkmadan aralarında geçiş yapabilirsiniz</li>
 </ul>
@@ -316,7 +326,7 @@
 <li>0.5.0 sürümlü bir bilgisayar S3 oturumlarını ve kayıtlı komutları göstermez, ancak bunlar kaybolmaz. İki bilgisayarı da güncelleştirin.</li>
 </ul>
 <h3 id="export">Dışa ve içe aktarma</h3>
-<p>☰ → <b class="ui">Oturumları dışa aktar…</b> komutu oturumları bir dosyaya kaydeder, <b class="ui">Oturumları içe aktar…</b> komutu ise bu dosyayı başka bir bilgisayarda okur. Parolaları eklemek için <b class="ui">Parolaları dahil et</b> seçeneğini açın. Bu durumda dosya, seçtiğiniz geçiş ifadesiyle şifrelenir. Özel anahtar dosyaları, düzenler, kayıtlı komutlar ve S3 proxy hesapları dahil edilmez.</p>
+<p>☰ → <b class="ui">Oturumları dışa aktar…</b> komutu oturumları bir dosyaya kaydeder, <b class="ui">Oturumları içe aktar…</b> komutu ise bu dosyayı başka bir bilgisayarda okur. Parolaları eklemek için <b class="ui">Parolaları dahil et</b> seçeneğini açın. Bu durumda dosya, seçtiğiniz geçiş ifadesiyle şifrelenir. <b class="ui">Kayıtlı komutlar</b> ve <b class="ui">Kayıtlı düzenler</b> de dahil edilir; dışa veya içe aktarırken bunları kapatabilirsiniz. Bir düzen yalnızca tüm oturumlarıyla birlikte içe aktarılır. Özel anahtar dosyaları ve S3 proxy hesapları dahil edilmez.</p>
 <h2 id="settings">Ayarlar ve güncelleştirmeler</h2>
 <ul>
 <li><strong>Dil</strong>: ☰ → <b class="ui">Dil</b>. <b class="ui">Sistem</b> seçeneği Windows dilini izler.</li>

@@ -71,6 +71,13 @@
 <h3 id="ssh-config">Importare da altre app</h3>
 <p>Apri ☰ → <b class="ui">Importa sessioni…</b> e scegli PuTTY, MobaXterm, Xshell o SSH config. Naru li cerca su questo PC; se non trova nulla, scegli il file o la cartella. Seleziona che cosa importare e salva. I file originali non vengono modificati.</p>
 <p>Da PuTTY, MobaXterm e Xshell non vengono lette le password e le passphrase delle chiavi, e non vengono riportati i tunnel e i comandi da eseguire dopo l’accesso. Una sessione che usava un proxy o un host di salto si connetterebbe direttamente, perciò all’inizio non è selezionata.</p>
+<h3 id="wake">Accendere un PC</h3>
+<p>Accendi un PC attraverso la rete e connettiti (Wake-on-LAN). Vale per le sessioni SSH, SFTP, FTP, Telnet, Desktop remoto e VNC che si connettono direttamente da questo PC.</p>
+<ul>
+<li><strong>Indirizzo MAC</strong>: scrivilo in <b class="ui">Indirizzo MAC</b>, sotto <b class="ui">Avanzate</b>, nella finestra della sessione. Se l’altro PC è acceso, <b class="ui">Trova</b> lo compila.</li>
+<li><strong>Accendi e connetti</strong>: fai clic destro sulla sessione e scegli <b class="ui">Accendi e connetti</b>. Naru aspetta il PC e poi si connette; se non arriva risposta entro 3 minuti, si ferma. Lo stesso pulsante compare quando una connessione fallisce perché il PC non ha risposto.</li>
+<li><strong>Cosa serve</strong>: i due PC sulla stessa rete e Wake-on-LAN attivato nel BIOS e nella scheda di rete del PC da accendere.</li>
+</ul>
 <h2 id="ssh">SSH</h2>
 <p>Una sola connessione SSH trasporta sia il terminale sia i file, quindi accedi una volta sola.</p>
 <h3 id="ssh-auth">Come Naru effettua l’accesso</h3>
@@ -126,6 +133,7 @@
 <h3 id="reconnect">Riconnessione automatica</h3>
 <p>Un terminale SSH che ha perso la rete si riconnette da solo, fino a 8 volte. La riga sotto il terminale mostra il tempo rimasto, e con <b class="ui">Interrompi</b> puoi fermare i tentativi. Naru non riconnette una sessione che hai chiuso uscendo dall’account o con <code>exit</code>, né una connessione chiusa dal server. Si ferma se deve chiederti qualcosa, per esempio una password. Per disattivare questa funzione, scegli ☰ → <b class="ui">Riconnessione automatica</b>. Anche Desktop remoto segue questa impostazione.</p>
 <h3 id="commands">Comandi salvati</h3>
+<p><a class="shot" href="img/it/commands.png"><img src="img/it/commands.png" alt="I comandi salvati nel pannello a sinistra" loading="lazy" /></a></p>
 <p>Salva i comandi che usi spesso e fai clic su uno di essi sotto <b class="ui">Comandi</b> nel pannello per eseguirlo nel riquadro corrente. Li trova anche <b class="ui">Apertura rapida</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>).</p>
 <ul>
 <li>Creane uno con <b class="ui">Nuovo comando</b> e mettilo in un gruppo. Può avere più righe.</li>
@@ -136,6 +144,7 @@
 <h3 id="broadcast">Input simultaneo</h3>
 <p>Dividi una scheda, poi premi <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> o scegli ☰ → <b class="ui">Input simultaneo</b> per digitare in tutti i riquadri di terminale connessi contemporaneamente. L’interruttore di ogni riquadro stabilisce chi riceve, e <b class="ui">Disattiva</b> nella barra in alto termina la modalità. Anche i comandi salvati vanno a tutti i riquadri che ricevono.</p>
 <h2 id="server">tmux e container sul server</h2>
+<p><a class="shot" href="img/it/server.png"><img src="img/it/server.png" alt="Le sessioni tmux e i container del server nel pannello a sinistra" loading="lazy" /></a></p>
 <p>In un terminale SSH, apri <b class="ui">Server</b> nel pannello per vedere le sessioni tmux e i container Docker o Podman del server.</p>
 <ul>
 <li>Fai clic su una sessione tmux per collegarti in una nuova scheda. Fai clic su un container in esecuzione per aprire una shell in una nuova scheda.</li>
@@ -167,6 +176,7 @@
 <h3 id="ftp">FTP</h3>
 <p>Le sessioni FTP usano <b class="ui">FTPS esplicito</b>, salvo diversa scelta. <b class="ui">FTP in chiaro</b> invia password e file senza crittografia, quindi usalo solo su una rete di cui ti fidi.</p>
 <h3 id="s3">S3</h3>
+<p><a class="shot" href="img/it/s3.png"><img src="img/it/s3.png" alt="I file di un bucket S3" loading="lazy" /></a></p>
 <p>Scegli S3 in una nuova sessione, poi il <b class="ui">Servizio</b>: AWS, Cloudflare R2 o <b class="ui">Altro</b>. A seconda del servizio, immetti <b class="ui">Regione</b>, <b class="ui">ID account</b> o <b class="ui">Indirizzo</b>, poi <b class="ui">Chiave di accesso</b> e <b class="ui">Chiave segreta</b>. Per le credenziali temporanee, aggiungi <b class="ui">Token di sessione</b>. Per passare da un proxy HTTP, compila <b class="ui">Proxy</b> in <b class="ui">Avanzate</b> e, se richiede l’accesso, scegli un account salvato in <b class="ui">Account del proxy</b>.</p>
 <ul>
 <li>Al primo livello ci sono i tuoi bucket. Se non hai il permesso di elencarli, immetti il nome del bucket in <b class="ui">Bucket</b> nella sessione.</li>
@@ -187,11 +197,11 @@
 </ul>
 <p>Naru ricorda la tua scelta e la usa la volta successiva. Puoi cambiare mentre sei connesso; passando a <b class="ui">Tutti i monitor</b> o uscendone, la connessione viene ristabilita.</p>
 <h3 id="bar">La barra a schermo intero</h3>
-<p>A schermo intero, in alto resta una piccola barra con il nome della connessione. Passaci sopra il mouse per vedere il resto:</p>
+<p>A schermo intero, sul bordo resta una piccola barra con il nome della connessione. Passaci sopra il mouse per vedere il resto:</p>
 <ul>
 <li>Il pulsante per tornare alla scheda</li>
-<li>La puntina. Quando la barra non è fissata, si nasconde finché non porti il mouse sul bordo superiore</li>
-<li><b class="ui">Posizione della barra</b>: sinistra, centro o destra</li>
+<li>La puntina. Quando la barra non è fissata, si nasconde finché non avvicini il mouse alla sua posizione</li>
+<li><b class="ui">Posizione della barra</b>: in alto a sinistra, in alto al centro, in alto a destra, in basso a sinistra o in basso a destra</li>
 <li><b class="ui">Controlli schermo</b></li>
 <li>Le altre schede aperte, per cambiare senza uscire dallo schermo intero</li>
 </ul>
@@ -316,7 +326,7 @@
 <li>Un PC con la 0.5.0 non mostra le sessioni S3 né i comandi salvati, ma non vanno persi. Aggiorna entrambi i PC.</li>
 </ul>
 <h3 id="export">Esportare e importare</h3>
-<p>☰ → <b class="ui">Esporta sessioni…</b> salva le sessioni in un file, e <b class="ui">Importa sessioni…</b> lo legge su un altro PC. Attiva <b class="ui">Includi password</b> per aggiungere le password. Il file viene quindi crittografato con la passphrase che scegli. I file delle chiavi private, i layout, i comandi salvati e gli account proxy S3 non sono inclusi.</p>
+<p>☰ → <b class="ui">Esporta sessioni…</b> salva le sessioni in un file, e <b class="ui">Importa sessioni…</b> lo legge su un altro PC. Attiva <b class="ui">Includi password</b> per aggiungere le password. Il file viene quindi crittografato con la passphrase che scegli. Sono inclusi anche <b class="ui">Comandi salvati</b> e <b class="ui">Layout salvati</b>, che puoi disattivare in esportazione e in importazione. Un layout viene importato solo insieme a tutte le sue sessioni. I file delle chiavi private e gli account proxy S3 non sono inclusi.</p>
 <h2 id="settings">Impostazioni e aggiornamenti</h2>
 <ul>
 <li><strong>Lingua</strong>: ☰ → <b class="ui">Lingua</b>. <b class="ui">Sistema</b> segue la lingua di Windows.</li>

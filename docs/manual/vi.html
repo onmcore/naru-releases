@@ -71,6 +71,13 @@
 <h3 id="ssh-config">Nhập từ ứng dụng khác</h3>
 <p>Mở ☰ → <b class="ui">Nhập phiên…</b> rồi chọn PuTTY, MobaXterm, Xshell hoặc SSH config. Naru tìm chúng trên máy này; nếu không thấy, hãy chọn tệp hoặc thư mục. Chọn những mục cần nhập rồi lưu. Các tệp gốc không bị thay đổi.</p>
 <p>Khi nhập từ PuTTY, MobaXterm và Xshell, mật khẩu và cụm mật khẩu của khóa không được đọc, đường hầm và lệnh chạy sau khi đăng nhập không được chuyển sang. Phiên từng đi qua proxy hoặc host trung gian sẽ thành kết nối trực tiếp, nên ban đầu không được chọn.</p>
+<h3 id="wake">Đánh thức máy tính</h3>
+<p>Bật một máy tính qua mạng rồi kết nối (Wake-on-LAN). Dùng được cho các phiên SSH, SFTP, FTP, Telnet, Máy tính từ xa và VNC kết nối trực tiếp từ máy này.</p>
+<ul>
+<li><strong>Địa chỉ MAC</strong>: nhập vào <b class="ui">Địa chỉ MAC</b> trong mục <b class="ui">Nâng cao</b> của cửa sổ phiên. Nếu máy kia đang bật, <b class="ui">Tìm</b> sẽ điền giúp.</li>
+<li><strong>Đánh thức và kết nối</strong>: nhấp chuột phải vào phiên và chọn <b class="ui">Đánh thức và kết nối</b>. Naru chờ máy kia rồi kết nối; nếu sau 3 phút không có phản hồi thì dừng. Nút này cũng hiện khi kết nối thất bại vì máy kia không phản hồi.</li>
+<li><strong>Cần có</strong>: hai máy cùng một mạng, và bật Wake-on-LAN trong BIOS và card mạng của máy cần đánh thức.</li>
+</ul>
 <h2 id="ssh">SSH</h2>
 <p>Một kết nối SSH dùng cho cả terminal lẫn tệp, nên bạn chỉ cần đăng nhập một lần.</p>
 <h3 id="ssh-auth">Cách Naru đăng nhập</h3>
@@ -126,6 +133,7 @@
 <h3 id="reconnect">Tự động kết nối lại</h3>
 <p>Terminal SSH bị mất mạng sẽ tự kết nối lại, tối đa 8 lần. Dòng bên dưới terminal cho biết thời gian còn lại; bấm <b class="ui">Dừng</b> để kết thúc. Naru không kết nối lại phiên mà bạn đã kết thúc bằng cách đăng xuất hoặc gõ <code>exit</code>, cũng không kết nối lại khi máy chủ đóng kết nối. Nếu phải hỏi bạn điều gì, chẳng hạn mật khẩu, Naru sẽ dừng. Để tắt, chọn ☰ → <b class="ui">Tự động kết nối lại</b>. Máy tính từ xa cũng theo thiết lập này.</p>
 <h3 id="commands">Lệnh đã lưu</h3>
+<p><a class="shot" href="img/vi/commands.png"><img src="img/vi/commands.png" alt="Các lệnh đã lưu ở bảng bên trái" loading="lazy" /></a></p>
 <p>Lưu các lệnh hay dùng, rồi bấm vào một lệnh trong <b class="ui">Lệnh</b> trên bảng bên để chạy ở ô hiện tại. <b class="ui">Mở nhanh</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) cũng tìm được chúng.</p>
 <ul>
 <li>Tạo bằng <b class="ui">Lệnh mới</b> và xếp vào nhóm. Một lệnh có thể gồm nhiều dòng.</li>
@@ -136,6 +144,7 @@
 <h3 id="broadcast">Nhập đồng thời</h3>
 <p>Chia một thẻ, rồi nhấn <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> hoặc chọn ☰ → <b class="ui">Nhập đồng thời</b> để gõ cùng lúc vào mọi ô terminal đang kết nối. Công tắc trên mỗi ô quyết định ô nào nhận; bấm <b class="ui">Tắt</b> trên thanh phía trên để kết thúc. Lệnh đã lưu cũng được gửi đến mọi ô đang nhận.</p>
 <h2 id="server">tmux và container trên máy chủ</h2>
+<p><a class="shot" href="img/vi/server.png"><img src="img/vi/server.png" alt="Các phiên tmux và container của máy chủ ở bảng bên trái" loading="lazy" /></a></p>
 <p>Trong terminal SSH, mở <b class="ui">Máy chủ</b> trên bảng bên để xem các phiên tmux và container Docker hoặc Podman của máy chủ.</p>
 <ul>
 <li>Bấm vào một phiên tmux để gắn vào phiên đó trong thẻ mới. Bấm vào một container đang chạy để mở shell trong thẻ mới.</li>
@@ -167,6 +176,7 @@
 <h3 id="ftp">FTP</h3>
 <p>Phiên FTP dùng <b class="ui">FTPS tường minh</b> trừ khi bạn chọn khác. <b class="ui">FTP không mã hóa</b> gửi mật khẩu và tệp mà không mã hóa, nên chỉ dùng trên mạng bạn tin tưởng.</p>
 <h3 id="s3">S3</h3>
+<p><a class="shot" href="img/vi/s3.png"><img src="img/vi/s3.png" alt="Các tệp trong một bucket S3" loading="lazy" /></a></p>
 <p>Chọn S3 trong một phiên mới, rồi chọn <b class="ui">Dịch vụ</b>: AWS, Cloudflare R2 hoặc <b class="ui">Khác</b>. Tùy dịch vụ, điền <b class="ui">Khu vực</b>, <b class="ui">ID tài khoản</b> hoặc <b class="ui">Địa chỉ</b>, sau đó điền <b class="ui">Khóa truy cập</b> và <b class="ui">Khóa bí mật</b>. Nếu dùng thông tin xác thực tạm thời, điền thêm <b class="ui">Token phiên</b>. Để đi qua proxy HTTP, đặt <b class="ui">Proxy</b> trong mục <b class="ui">Nâng cao</b>, và nếu proxy cần đăng nhập thì chọn một tài khoản đã lưu ở <b class="ui">Tài khoản proxy</b>.</p>
 <ul>
 <li>Cấp trên cùng liệt kê các bucket của bạn. Nếu bạn không được phép liệt kê bucket, hãy điền tên bucket vào <b class="ui">Bucket</b> trong phiên.</li>
@@ -187,11 +197,11 @@
 </ul>
 <p>Naru ghi nhớ lựa chọn của bạn cho lần sau. Bạn có thể chuyển đổi khi đang kết nối; chuyển sang hoặc rời khỏi <b class="ui">Mọi màn hình</b> sẽ kết nối lại.</p>
 <h3 id="bar">Thanh công cụ khi toàn màn hình</h3>
-<p>Ở chế độ toàn màn hình, một thanh nhỏ ghi tên kết nối nằm ở trên cùng. Di chuột lên thanh để thấy phần còn lại:</p>
+<p>Ở chế độ toàn màn hình, một thanh nhỏ ghi tên kết nối nằm ở mép màn hình. Di chuột lên thanh để thấy phần còn lại:</p>
 <ul>
 <li>Nút quay về thẻ</li>
-<li>Ghim. Khi bỏ ghim, thanh sẽ ẩn cho đến khi bạn đưa chuột lên mép trên</li>
-<li><b class="ui">Vị trí thanh</b>: trái, giữa hoặc phải</li>
+<li>Ghim. Khi bỏ ghim, thanh sẽ ẩn cho đến khi bạn đưa chuột đến gần</li>
+<li><b class="ui">Vị trí thanh</b>: trên bên trái, trên giữa, trên bên phải, dưới bên trái hoặc dưới bên phải</li>
 <li><b class="ui">Điều khiển màn hình</b></li>
 <li>Các thẻ đang mở khác, để bạn chuyển qua mà không cần thoát toàn màn hình</li>
 </ul>
@@ -316,7 +326,7 @@
 <li>Máy chạy 0.5.0 không hiển thị phiên S3 và lệnh đã lưu, nhưng chúng không bị mất. Hãy cập nhật cả hai máy.</li>
 </ul>
 <h3 id="export">Xuất và nhập</h3>
-<p>☰ → <b class="ui">Xuất phiên…</b> lưu các phiên vào tệp, và <b class="ui">Nhập phiên…</b> đọc tệp đó trên máy khác. Bật <b class="ui">Kèm mật khẩu</b> để xuất cả mật khẩu. Khi đó tệp được mã hóa bằng cụm mật khẩu bạn chọn. Tệp khóa riêng tư, bố cục, lệnh đã lưu và tài khoản proxy S3 không được đưa vào.</p>
+<p>☰ → <b class="ui">Xuất phiên…</b> lưu các phiên vào tệp, và <b class="ui">Nhập phiên…</b> đọc tệp đó trên máy khác. Bật <b class="ui">Kèm mật khẩu</b> để xuất cả mật khẩu. Khi đó tệp được mã hóa bằng cụm mật khẩu bạn chọn. <b class="ui">Lệnh đã lưu</b> và <b class="ui">Bố cục đã lưu</b> cũng được đưa vào, và bạn có thể tắt chúng khi xuất hoặc nhập. Bố cục chỉ được nhập cùng với tất cả phiên của nó. Tệp khóa riêng tư và tài khoản proxy S3 không được đưa vào.</p>
 <h2 id="settings">Cài đặt và cập nhật</h2>
 <ul>
 <li><strong>Ngôn ngữ</strong>: ☰ → <b class="ui">Ngôn ngữ</b>. <b class="ui">Hệ thống</b> dùng theo Windows.</li>

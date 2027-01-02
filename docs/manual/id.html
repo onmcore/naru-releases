@@ -71,6 +71,13 @@
 <h3 id="ssh-config">Impor dari aplikasi lain</h3>
 <p>Buka ☰ → <b class="ui">Impor sesi…</b> lalu pilih PuTTY, MobaXterm, Xshell, atau SSH config. Naru mencarinya di PC ini; jika tidak menemukan apa pun, pilih file atau foldernya. Pilih yang ingin diimpor, lalu simpan. File aslinya tidak diubah.</p>
 <p>Dari PuTTY, MobaXterm, dan Xshell, kata sandi dan frasa sandi kunci tidak dibaca, dan terowongan serta perintah setelah login tidak ikut dipindahkan. Sesi yang memakai proxy atau host lompat akan tersambung secara langsung, jadi sesi itu tidak langsung terpilih.</p>
+<h3 id="wake">Menyalakan PC</h3>
+<p>Nyalakan PC lewat jaringan lalu sambungkan (Wake-on-LAN). Berlaku untuk sesi SSH, SFTP, FTP, Telnet, Desktop Jarak Jauh, dan VNC yang tersambung langsung dari PC ini.</p>
+<ul>
+<li><strong>Alamat MAC</strong>: isi di <b class="ui">Alamat MAC</b> pada bagian <b class="ui">Lanjutan</b> di jendela sesi. Jika PC tujuan sedang menyala, <b class="ui">Cari</b> akan mengisinya.</li>
+<li><strong>Nyalakan dan sambung</strong>: klik kanan sesi lalu pilih <b class="ui">Nyalakan dan sambung</b>. Naru menunggu PC tersebut lalu menyambung; jika tidak ada respons dalam 3 menit, ia berhenti. Tombol yang sama muncul saat sambungan gagal karena PC tidak merespons.</li>
+<li><strong>Yang diperlukan</strong>: kedua PC berada di jaringan yang sama, dan Wake-on-LAN diaktifkan di BIOS serta adaptor jaringan PC yang akan dinyalakan.</li>
+</ul>
 <h2 id="ssh">SSH</h2>
 <p>Satu koneksi SSH dipakai untuk terminal sekaligus file, jadi Anda cukup login sekali.</p>
 <h3 id="ssh-auth">Cara Naru login</h3>
@@ -126,6 +133,7 @@
 <h3 id="reconnect">Sambung ulang otomatis</h3>
 <p>Terminal SSH yang kehilangan jaringan akan menyambung ulang sendiri, hingga 8 kali. Baris di bawah terminal menunjukkan sisa waktunya, dan <b class="ui">Hentikan</b> mengakhiri percobaan. Naru tidak menyambung ulang sesi yang Anda akhiri dengan logout atau <code>exit</code>, maupun koneksi yang ditutup server. Naru juga berhenti jika harus menanyakan sesuatu kepada Anda, misalnya kata sandi. Untuk mematikannya, pilih ☰ → <b class="ui">Sambung ulang otomatis</b>. Desktop Jarak Jauh juga mengikuti pengaturan ini.</p>
 <h3 id="commands">Perintah tersimpan</h3>
+<p><a class="shot" href="img/id/commands.png"><img src="img/id/commands.png" alt="Perintah tersimpan di panel kiri" loading="lazy" /></a></p>
 <p>Simpan perintah yang sering Anda pakai, lalu klik salah satunya di <b class="ui">Perintah</b> pada panel samping untuk menjalankannya di panel saat ini. <b class="ui">Buka cepat</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) juga dapat menemukannya.</p>
 <ul>
 <li>Buat dengan <b class="ui">Perintah baru</b> lalu masukkan ke sebuah grup. Perintah bisa terdiri dari beberapa baris.</li>
@@ -136,6 +144,7 @@
 <h3 id="broadcast">Input serentak</h3>
 <p>Bagi sebuah tab, lalu tekan <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> atau pilih ☰ → <b class="ui">Input serentak</b> untuk mengetik ke semua panel terminal yang tersambung sekaligus. Sakelar di setiap panel menentukan apakah panel itu menerima ketikan Anda, dan <b class="ui">Matikan</b> di bilah atas mengakhirinya. Perintah tersimpan juga dikirim ke setiap panel penerima.</p>
 <h2 id="server">tmux dan kontainer di server</h2>
+<p><a class="shot" href="img/id/server.png"><img src="img/id/server.png" alt="Sesi tmux dan kontainer server di panel kiri" loading="lazy" /></a></p>
 <p>Di terminal SSH, buka <b class="ui">Server</b> di panel samping untuk melihat sesi tmux serta kontainer Docker atau Podman di server.</p>
 <ul>
 <li>Klik sesi tmux untuk masuk ke sesi itu di tab baru. Klik kontainer yang sedang berjalan untuk membuka shell di tab baru.</li>
@@ -167,6 +176,7 @@
 <h3 id="ftp">FTP</h3>
 <p>Sesi FTP memakai <b class="ui">FTPS eksplisit</b> kecuali Anda memilih yang lain. <b class="ui">FTP tanpa enkripsi</b> mengirim kata sandi dan file tanpa enkripsi, jadi gunakan hanya di jaringan yang Anda percayai.</p>
 <h3 id="s3">S3</h3>
+<p><a class="shot" href="img/id/s3.png"><img src="img/id/s3.png" alt="File di dalam bucket S3" loading="lazy" /></a></p>
 <p>Pilih S3 di sesi baru, lalu pilih <b class="ui">Layanan</b>: AWS, Cloudflare R2, atau <b class="ui">Lainnya</b>. Tergantung layanannya, isi <b class="ui">Wilayah</b>, <b class="ui">ID akun</b>, atau <b class="ui">Alamat</b>, lalu <b class="ui">Kunci akses</b> dan <b class="ui">Kunci rahasia</b>. Untuk kredensial sementara, tambahkan <b class="ui">Token sesi</b>. Untuk melewati proxy HTTP, isi <b class="ui">Proxy</b> di bagian <b class="ui">Lanjutan</b>, dan jika perlu login, pilih akun tersimpan di <b class="ui">Akun proxy</b>.</p>
 <ul>
 <li>Tingkat teratas menampilkan daftar bucket Anda. Jika Anda tidak diizinkan melihat daftar bucket, masukkan nama bucket di <b class="ui">Bucket</b> pada sesi.</li>
@@ -187,11 +197,11 @@
 </ul>
 <p>Naru mengingat pilihan Anda dan memakainya lain kali. Anda dapat beralih selagi tersambung; beralih ke atau dari <b class="ui">Semua monitor</b> akan menyambung ulang.</p>
 <h3 id="bar">Bilah di layar penuh</h3>
-<p>Di layar penuh, sebuah bilah kecil berisi nama koneksi tetap ada di atas. Arahkan mouse ke bilah itu untuk melihat selengkapnya:</p>
+<p>Di layar penuh, sebuah bilah kecil berisi nama koneksi tetap ada di tepi layar. Arahkan mouse ke bilah itu untuk melihat selengkapnya:</p>
 <ul>
 <li>Tombol untuk kembali ke tab</li>
-<li>Pin. Jika sematan dilepas, bilah bersembunyi sampai Anda menggerakkan mouse ke tepi atas</li>
-<li><b class="ui">Posisi bilah</b>: kiri, tengah, atau kanan</li>
+<li>Pin. Jika sematan dilepas, bilah bersembunyi sampai Anda menggerakkan mouse ke dekatnya</li>
+<li><b class="ui">Posisi bilah</b>: kiri atas, tengah atas, kanan atas, kiri bawah, atau kanan bawah</li>
 <li><b class="ui">Kontrol layar</b></li>
 <li>Tab terbuka lainnya, sehingga Anda dapat beralih tanpa keluar dari layar penuh</li>
 </ul>
@@ -316,7 +326,7 @@
 <li>PC dengan versi 0.5.0 tidak menampilkan sesi S3 atau perintah tersimpan, tetapi datanya tidak hilang. Perbarui kedua PC.</li>
 </ul>
 <h3 id="export">Ekspor dan impor</h3>
-<p>☰ → <b class="ui">Ekspor sesi…</b> menyimpan sesi ke file, dan <b class="ui">Impor sesi…</b> membacanya di PC lain. Aktifkan <b class="ui">Sertakan kata sandi</b> agar kata sandi ikut diekspor. File itu kemudian dienkripsi dengan frasa sandi yang Anda pilih. File kunci privat, tata letak, perintah tersimpan, dan akun proxy S3 tidak disertakan.</p>
+<p>☰ → <b class="ui">Ekspor sesi…</b> menyimpan sesi ke file, dan <b class="ui">Impor sesi…</b> membacanya di PC lain. Aktifkan <b class="ui">Sertakan kata sandi</b> agar kata sandi ikut diekspor. File itu kemudian dienkripsi dengan frasa sandi yang Anda pilih. <b class="ui">Perintah tersimpan</b> dan <b class="ui">Tata letak tersimpan</b> ikut disertakan, dan bisa dimatikan saat mengekspor atau mengimpor. Tata letak hanya diimpor bersama semua sesinya. File kunci privat dan akun proxy S3 tidak disertakan.</p>
 <h2 id="settings">Pengaturan dan pembaruan</h2>
 <ul>
 <li><strong>Bahasa</strong>: ☰ → <b class="ui">Bahasa</b>. <b class="ui">Sistem</b> mengikuti Windows.</li>

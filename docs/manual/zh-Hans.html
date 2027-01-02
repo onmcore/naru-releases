@@ -71,6 +71,13 @@
 <h3 id="ssh-config">从其他应用导入</h3>
 <p>打开 ☰ → <b class="ui">导入会话…</b>，选择 PuTTY、MobaXterm、Xshell 或 SSH config。Naru 会在本机查找；如果找不到，请选择文件或文件夹。挑选要导入的项目并保存。原文件不会被改动。</p>
 <p>从 PuTTY、MobaXterm 和 Xshell 导入时，不会读取密码和密钥的密码短语，也不会带入隧道和登录后运行的命令。原本使用代理或跳板机的会话会变成直接连接，因此默认不勾选。</p>
+<h3 id="wake">唤醒电脑</h3>
+<p>通过网络开启电脑并连接（Wake-on-LAN）。适用于从本机直接连接的 SSH、SFTP、FTP、Telnet、远程桌面和 VNC 会话。</p>
+<ul>
+<li><strong>MAC 地址</strong>：在会话窗口<b class="ui">高级</b>的<b class="ui">MAC 地址</b>中填写。对方电脑开着时，可用<b class="ui">查找</b>自动填入。</li>
+<li><strong>唤醒并连接</strong>：右键点击会话并选择<b class="ui">唤醒并连接</b>。Naru 会等电脑启动后连接；3 分钟内没有响应则停止。因没有响应而连接失败的界面上也有同一按钮。</li>
+<li><strong>前提</strong>：两台电脑在同一网络中，并在要唤醒的电脑的 BIOS 和网卡中启用 Wake-on-LAN。</li>
+</ul>
 <h2 id="ssh">SSH</h2>
 <p>一条 SSH 连接同时承载终端和文件，因此只需登录一次。</p>
 <h3 id="ssh-auth">登录顺序</h3>
@@ -126,6 +133,7 @@
 <h3 id="reconnect">自动重新连接</h3>
 <p>因网络中断而掉线的 SSH 终端会自动重新连接，最多 8 次。终端下方的一行显示剩余时间，点击 <b class="ui">停止</b> 即可结束。如果会话是你通过注销或 <code>exit</code> 结束的，或者连接是服务器关闭的，Naru 不会重新连接。如果需要向你询问内容（例如密码），它也会停下。要关闭此功能，请选择 ☰ → <b class="ui">自动重新连接</b>。远程桌面也遵循这一设置。</p>
 <h3 id="commands">保存的命令</h3>
+<p><a class="shot" href="img/zh-Hans/commands.png"><img src="img/zh-Hans/commands.png" alt="左侧面板中保存的命令" loading="lazy" /></a></p>
 <p>把常用命令保存下来，在面板的 <b class="ui">命令</b> 中点击即可在当前窗格运行。<b class="ui">快速打开</b>（<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>）也能找到它们。</p>
 <ul>
 <li>用 <b class="ui">新建命令</b> 创建命令，并归入分组。命令可以有多行。</li>
@@ -136,6 +144,7 @@
 <h3 id="broadcast">同步输入</h3>
 <p>拆分标签页后，按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> 或选择 ☰ → <b class="ui">同步输入</b>，即可同时向所有已连接的终端窗格输入。用每个窗格上的开关选择哪些窗格接收，点击顶部横条中的 <b class="ui">关闭</b> 结束。保存的命令也会发送到每个接收的窗格。</p>
 <h2 id="server">服务器上的 tmux 和容器</h2>
+<p><a class="shot" href="img/zh-Hans/server.png"><img src="img/zh-Hans/server.png" alt="左侧面板中服务器的 tmux 会话和容器" loading="lazy" /></a></p>
 <p>在 SSH 终端中，打开面板中的 <b class="ui">服务器</b>，可以看到服务器上的 tmux 会话以及 Docker 或 Podman 容器。</p>
 <ul>
 <li>点击 tmux 会话，在新标签页中接入。点击正在运行的容器，在新标签页中打开 Shell。</li>
@@ -167,6 +176,7 @@
 <h3 id="ftp">FTP</h3>
 <p>除非另行选择，FTP 会话使用 <b class="ui">显式 FTPS</b>。<b class="ui">明文 FTP</b> 会不加密地发送密码和文件，因此只应在可信网络中使用。</p>
 <h3 id="s3">S3</h3>
+<p><a class="shot" href="img/zh-Hans/s3.png"><img src="img/zh-Hans/s3.png" alt="S3 存储桶的文件界面" loading="lazy" /></a></p>
 <p>在新会话中选择 S3，然后选择 <b class="ui">服务</b>：AWS、Cloudflare R2 或 <b class="ui">其他</b>。根据所选服务填写 <b class="ui">区域</b>、<b class="ui">账户 ID</b> 或 <b class="ui">地址</b>，再填写 <b class="ui">访问密钥</b> 和 <b class="ui">秘密密钥</b>。使用临时凭证时，还要填写 <b class="ui">会话令牌</b>。如需经由 HTTP 代理，请在 <b class="ui">高级</b> 下设置 <b class="ui">代理</b>；代理需要登录时，在 <b class="ui">代理账户</b> 中选择已保存的账户。</p>
 <ul>
 <li>最上层列出你的存储桶。如果你没有列出存储桶的权限，请在会话的 <b class="ui">存储桶</b> 中填写存储桶名称。</li>
@@ -187,11 +197,11 @@
 </ul>
 <p>Naru 会记住你的选择，下次照此打开。连接期间可以切换；切换到 <b class="ui">所有显示器</b> 或从它切换回来时会重新连接。</p>
 <h3 id="bar">全屏时的工具条</h3>
-<p>全屏时，顶部会保留一个显示连接名称的小工具条。将鼠标移到上面即可看到其余内容：</p>
+<p>全屏时，屏幕边缘会保留一个显示连接名称的小工具条。将鼠标移到上面即可看到其余内容：</p>
 <ul>
 <li>返回标签页的按钮</li>
-<li>图钉。取消固定后，工具条会隐藏，直到你把鼠标移到屏幕顶端</li>
-<li><b class="ui">工具条位置</b>：左、中或右</li>
+<li>图钉。取消固定后，工具条会隐藏，直到你把鼠标移到它附近</li>
+<li><b class="ui">工具条位置</b>：左上、上方居中、右上、左下或右下</li>
 <li><b class="ui">屏幕控制</b></li>
 <li>其他打开的标签页，无需退出全屏即可切换</li>
 </ul>
@@ -316,7 +326,7 @@
 <li>运行 0.5.0 的电脑不会显示 S3 会话和保存的命令，但它们并没有丢失。请更新两台电脑。</li>
 </ul>
 <h3 id="export">导出与导入</h3>
-<p>☰ → <b class="ui">导出会话…</b> 把会话保存到文件，在另一台电脑上用 <b class="ui">导入会话…</b> 读取。打开 <b class="ui">包含密码</b> 可同时导出密码，此时文件会用你设定的密码短语加密。私钥文件、布局、保存的命令和 S3 代理账户不包含在内。</p>
+<p>☰ → <b class="ui">导出会话…</b> 把会话保存到文件，在另一台电脑上用 <b class="ui">导入会话…</b> 读取。打开 <b class="ui">包含密码</b> 可同时导出密码，此时文件会用你设定的密码短语加密。<b class="ui">保存的命令</b>和<b class="ui">保存的布局</b>也包含在内，导出或导入时可以关闭。只有当布局的所有会话都齐备时才会导入该布局。私钥文件和 S3 代理账户不包含在内。</p>
 <h2 id="settings">设置与更新</h2>
 <ul>
 <li><strong>语言</strong>：☰ → <b class="ui">语言</b>。<b class="ui">系统</b> 表示跟随 Windows。</li>

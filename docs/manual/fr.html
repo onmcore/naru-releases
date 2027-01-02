@@ -71,6 +71,13 @@
 <h3 id="ssh-config">Importer depuis d’autres applications</h3>
 <p>Ouvrez ☰ → <b class="ui">Importer des sessions…</b> et choisissez PuTTY, MobaXterm, Xshell ou SSH config. Naru les recherche sur ce PC ; s’il ne trouve rien, choisissez le fichier ou le dossier. Sélectionnez ce que vous voulez importer, puis enregistrez. Les fichiers d’origine ne sont pas modifiés.</p>
 <p>Depuis PuTTY, MobaXterm et Xshell, les mots de passe et les phrases secrètes des clés ne sont pas lus, et les tunnels et les commandes exécutées après la connexion ne sont pas repris. Une session qui passait par un proxy ou un hôte de rebond se connecterait directement : elle n’est donc pas sélectionnée au départ.</p>
+<h3 id="wake">Allumer un PC</h3>
+<p>Allumez un PC par le réseau et connectez-vous (Wake-on-LAN). Cela fonctionne pour les sessions SSH, SFTP, FTP, Telnet, Bureau à distance et VNC qui se connectent directement depuis ce PC.</p>
+<ul>
+<li><strong>Adresse MAC</strong> : saisissez-la dans <b class="ui">Adresse MAC</b>, sous <b class="ui">Avancé</b>, dans la fenêtre de session. Si l’autre PC est allumé, <b class="ui">Rechercher</b> la remplit.</li>
+<li><strong>Allumer et connecter</strong> : faites un clic droit sur la session et choisissez <b class="ui">Allumer et connecter</b>. Naru attend le PC puis se connecte ; sans réponse au bout de 3 minutes, il s’arrête. Le même bouton apparaît quand une connexion échoue parce que le PC n’a pas répondu.</li>
+<li><strong>Conditions</strong> : les deux PC sont sur le même réseau, et Wake-on-LAN est activé dans le BIOS et la carte réseau du PC à allumer.</li>
+</ul>
 <h2 id="ssh">SSH</h2>
 <p>Une seule connexion SSH transporte à la fois le terminal et les fichiers : vous ne vous connectez qu’une fois.</p>
 <h3 id="ssh-auth">Comment Naru s’authentifie</h3>
@@ -126,6 +133,7 @@
 <h3 id="reconnect">Reconnexion automatique</h3>
 <p>Un terminal SSH qui a perdu le réseau se reconnecte tout seul, jusqu’à 8 fois. La ligne sous le terminal indique le temps restant, et <b class="ui">Arrêter</b> y met fin. Naru ne reconnecte pas une session que vous avez terminée en vous déconnectant ou avec <code>exit</code>, ni une connexion fermée par le serveur. Il s’arrête s’il doit vous demander quelque chose, comme un mot de passe. Pour désactiver cette fonction, choisissez ☰ → <b class="ui">Reconnexion automatique</b>. Le Bureau à distance suit aussi ce réglage.</p>
 <h3 id="commands">Commandes enregistrées</h3>
+<p><a class="shot" href="img/fr/commands.png"><img src="img/fr/commands.png" alt="Les commandes enregistrées dans le panneau de gauche" loading="lazy" /></a></p>
 <p>Enregistrez les commandes que vous utilisez souvent, puis cliquez sur l’une d’elles sous <b class="ui">Commandes</b> dans le panneau pour l’exécuter dans le volet actuel. <b class="ui">Ouverture rapide</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) les trouve aussi.</p>
 <ul>
 <li>Créez-en une avec <b class="ui">Nouvelle commande</b> et placez-la dans un groupe. Elle peut compter plusieurs lignes.</li>
@@ -136,6 +144,7 @@
 <h3 id="broadcast">Saisie simultanée</h3>
 <p>Fractionnez un onglet, puis appuyez sur <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> ou choisissez ☰ → <b class="ui">Saisie simultanée</b> pour saisir dans tous les volets de terminal connectés à la fois. L’interrupteur de chaque volet détermine qui reçoit la saisie, et <b class="ui">Désactiver</b> dans la barre du haut y met fin. Les commandes enregistrées sont aussi envoyées à tous les volets qui reçoivent.</p>
 <h2 id="server">tmux et conteneurs sur le serveur</h2>
+<p><a class="shot" href="img/fr/server.png"><img src="img/fr/server.png" alt="Les sessions tmux et les conteneurs du serveur dans le panneau de gauche" loading="lazy" /></a></p>
 <p>Dans un terminal SSH, ouvrez <b class="ui">Serveur</b> dans le panneau pour voir les sessions tmux et les conteneurs Docker ou Podman du serveur.</p>
 <ul>
 <li>Cliquez sur une session tmux pour vous y rattacher dans un nouvel onglet. Cliquez sur un conteneur en cours d’exécution pour ouvrir un shell dans un nouvel onglet.</li>
@@ -167,6 +176,7 @@
 <h3 id="ftp">FTP</h3>
 <p>Les sessions FTP utilisent <b class="ui">FTPS explicite</b> sauf si vous choisissez autre chose. <b class="ui">FTP en clair</b> envoie votre mot de passe et vos fichiers sans chiffrement : ne l’utilisez que sur un réseau de confiance.</p>
 <h3 id="s3">S3</h3>
+<p><a class="shot" href="img/fr/s3.png"><img src="img/fr/s3.png" alt="Les fichiers d’un compartiment S3" loading="lazy" /></a></p>
 <p>Choisissez S3 dans une nouvelle session, puis le <b class="ui">Service</b> : AWS, Cloudflare R2 ou <b class="ui">Autre</b>. Selon le service, renseignez <b class="ui">Région</b>, <b class="ui">ID de compte</b> ou <b class="ui">Adresse</b>, puis <b class="ui">Clé d’accès</b> et <b class="ui">Clé secrète</b>. Pour des identifiants temporaires, ajoutez <b class="ui">Jeton de session</b>. Pour passer par un proxy HTTP, renseignez <b class="ui">Proxy</b> sous <b class="ui">Avancé</b>, et s’il demande une authentification, choisissez un compte enregistré dans <b class="ui">Compte du proxy</b>.</p>
 <ul>
 <li>Le premier niveau liste vos buckets. Si vous n’avez pas le droit de les lister, saisissez le nom du bucket dans <b class="ui">Bucket</b>, dans la session.</li>
@@ -187,11 +197,11 @@
 </ul>
 <p>Naru mémorise votre choix et le réutilise la fois suivante. Vous pouvez changer en cours de connexion ; passer à <b class="ui">Tous les écrans</b> ou en sortir relance la connexion.</p>
 <h3 id="bar">La barre en plein écran</h3>
-<p>En plein écran, une petite barre portant le nom de la connexion reste en haut. Passez la souris dessus pour voir le reste :</p>
+<p>En plein écran, une petite barre portant le nom de la connexion reste au bord de l’écran. Passez la souris dessus pour voir le reste :</p>
 <ul>
 <li>Le bouton pour revenir à l’onglet</li>
-<li>L’épingle. Quand la barre n’est pas épinglée, elle se masque jusqu’à ce que vous ameniez la souris au bord supérieur</li>
-<li><b class="ui">Position de la barre</b> : à gauche, au centre ou à droite</li>
+<li>L’épingle. Quand la barre n’est pas épinglée, elle se masque jusqu’à ce que vous approchiez la souris de son emplacement</li>
+<li><b class="ui">Position de la barre</b> : en haut à gauche, en haut au centre, en haut à droite, en bas à gauche ou en bas à droite</li>
 <li><b class="ui">Commandes d’écran</b></li>
 <li>Les autres onglets ouverts, pour en changer sans quitter le plein écran</li>
 </ul>
@@ -316,7 +326,7 @@
 <li>Un PC en 0.5.0 n’affiche ni les sessions S3 ni les commandes enregistrées, mais elles ne sont pas perdues. Mettez à jour les deux PC.</li>
 </ul>
 <h3 id="export">Exporter et importer</h3>
-<p>☰ → <b class="ui">Exporter les sessions…</b> enregistre les sessions dans un fichier, et <b class="ui">Importer des sessions…</b> le lit sur un autre PC. Activez <b class="ui">Avec mots de passe</b> pour y ajouter les mots de passe. Le fichier est alors chiffré avec la phrase secrète de votre choix. Les fichiers de clé privée, les dispositions, les commandes enregistrées et les comptes de proxy S3 ne sont pas inclus.</p>
+<p>☰ → <b class="ui">Exporter les sessions…</b> enregistre les sessions dans un fichier, et <b class="ui">Importer des sessions…</b> le lit sur un autre PC. Activez <b class="ui">Avec mots de passe</b> pour y ajouter les mots de passe. Le fichier est alors chiffré avec la phrase secrète de votre choix. <b class="ui">Commandes enregistrées</b> et <b class="ui">Dispositions enregistrées</b> sont inclus, et vous pouvez les désactiver à l’exportation comme à l’importation. Une disposition n’est importée qu’avec toutes ses sessions. Les fichiers de clé privée et les comptes de proxy S3 ne sont pas inclus.</p>
 <h2 id="settings">Réglages et mises à jour</h2>
 <ul>
 <li><strong>Langue</strong> : ☰ → <b class="ui">Langue</b>. <b class="ui">Système</b> suit la langue de Windows.</li>

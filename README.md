@@ -11,6 +11,7 @@ A lightweight remote access app for Windows.
 - **VNC**, optionally tunneled through an SSH session
 - **Telnet, serial** and local shells
 - Jump hosts and SSH tunnels, automatic reconnect after a network drop
+- Wake a sleeping or powered-off PC on the same network and connect (Wake-on-LAN)
 - Open tmux sessions and Docker or Podman containers on the server
 - Edit server files in your own editor, saved commands, broadcast input to several terminals
 - Import sessions from PuTTY, MobaXterm and Xshell

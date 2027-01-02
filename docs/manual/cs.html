@@ -71,6 +71,13 @@
 <h3 id="ssh-config">Import z jiných aplikací</h3>
 <p>Otevřete ☰ → <b class="ui">Importovat relace…</b> a zvolte PuTTY, MobaXterm, Xshell nebo konfiguraci SSH. Naru je na tomto počítači vyhledá; když nic nenajde, vyberte soubor nebo složku. Označte, co chcete importovat, a uložte. Původní soubory se nezmění.</p>
 <p>Z PuTTY, MobaXterm a Xshell se nenačítají hesla ani přístupové fráze klíčů a nepřenášejí se tunely ani příkazy spouštěné po přihlášení. Relace, která používala proxy nebo skokového hostitele, by se připojovala přímo, proto není zpočátku vybraná.</p>
+<h3 id="wake">Probuzení počítače</h3>
+<p>Zapněte počítač po síti a připojte se k němu (Wake-on-LAN). Funguje pro relace SSH, SFTP, FTP, Telnet, Vzdálené plochy a VNC, které se připojují přímo z tohoto počítače.</p>
+<ul>
+<li><strong>Adresa MAC</strong>: zadejte ji do pole <b class="ui">Adresa MAC</b> v části <b class="ui">Upřesnit</b> v okně relace. Když je druhý počítač zapnutý, vyplní ji <b class="ui">Najít</b>.</li>
+<li><strong>Probudit a připojit</strong>: klikněte na relaci pravým tlačítkem a zvolte <b class="ui">Probudit a připojit</b>. Naru na počítač počká a pak se připojí; bez odpovědi do 3 minut skončí. Stejné tlačítko se objeví, když se připojení nezdaří, protože počítač neodpověděl.</li>
+<li><strong>Co je potřeba</strong>: oba počítače ve stejné síti a Wake-on-LAN zapnuté v BIOSu a síťovém adaptéru probouzeného počítače.</li>
+</ul>
 <h2 id="ssh">SSH</h2>
 <p>Jedno připojení SSH přenáší terminál i soubory, takže se přihlašujete jen jednou.</p>
 <h3 id="ssh-auth">Jak se Naru přihlašuje</h3>
@@ -126,6 +133,7 @@
 <h3 id="reconnect">Automatické opětovné připojení</h3>
 <p>Terminál SSH, který ztratil síť, se sám připojí znovu, nejvýše osmkrát. Řádek pod terminálem ukazuje zbývající čas a tlačítkem <b class="ui">Zastavit</b> pokusy ukončíte. Naru znovu nepřipojí relaci, kterou jste ukončili odhlášením nebo příkazem <code>exit</code>, ani připojení, které zavřel server. Přestane to zkoušet, pokud by se vás muselo na něco zeptat, třeba na heslo. Chcete-li tuto funkci vypnout, zvolte ☰ → <b class="ui">Automatické opětovné připojení</b>. Řídí se jí i Vzdálená plocha.</p>
 <h3 id="commands">Uložené příkazy</h3>
+<p><a class="shot" href="img/cs/commands.png"><img src="img/cs/commands.png" alt="Uložené příkazy v levém panelu" loading="lazy" /></a></p>
 <p>Uložte si příkazy, které často používáte. Kliknutím na příkaz v části <b class="ui">Příkazy</b> v levém panelu ho spustíte v aktuálním panelu. Najde je i <b class="ui">Rychlé otevření</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>).</p>
 <ul>
 <li>Příkaz vytvoříte tlačítkem <b class="ui">Nový příkaz</b> a můžete ho zařadit do skupiny. Může mít i několik řádků.</li>
@@ -136,6 +144,7 @@
 <h3 id="broadcast">Hromadný vstup</h3>
 <p>Rozdělte kartu a potom stiskněte <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> nebo zvolte ☰ → <b class="ui">Hromadný vstup</b>. To, co píšete, pak jde do všech připojených panelů s terminálem najednou. Přepínačem na panelu určíte, kdo vstup dostává, a tlačítkem <b class="ui">Vypnout</b> na liště nahoře režim ukončíte. Uložené příkazy se také odešlou do všech panelů, které vstup přijímají.</p>
 <h2 id="server">tmux a kontejnery na serveru</h2>
+<p><a class="shot" href="img/cs/server.png"><img src="img/cs/server.png" alt="Relace tmux a kontejnery serveru v levém panelu" loading="lazy" /></a></p>
 <p>V terminálu SSH otevřete v levém panelu část <b class="ui">Server</b>. Uvidíte relace tmux a kontejnery Docker nebo Podman na serveru.</p>
 <ul>
 <li>Kliknutím na relaci tmux se k ní připojíte v nové kartě. Kliknutím na spuštěný kontejner v něm otevřete shell v nové kartě.</li>
@@ -167,6 +176,7 @@
 <h3 id="ftp">FTP</h3>
 <p>Relace FTP používají <b class="ui">Explicitní FTPS</b>, pokud nezvolíte jinak. Režim <b class="ui">Nešifrované FTP</b> posílá heslo i soubory nešifrovaně, proto ho používejte jen v důvěryhodné síti.</p>
 <h3 id="s3">S3</h3>
+<p><a class="shot" href="img/cs/s3.png"><img src="img/cs/s3.png" alt="Soubory v bucketu S3" loading="lazy" /></a></p>
 <p>V nové relaci zvolte S3 a potom v poli <b class="ui">Služba</b> vyberte službu: AWS, Cloudflare R2 nebo <b class="ui">Jiné</b>. Podle služby zadejte <b class="ui">Oblast</b>, <b class="ui">ID účtu</b> nebo <b class="ui">Adresa</b> a potom <b class="ui">Přístupový klíč</b> a <b class="ui">Tajný klíč</b>. U dočasných přihlašovacích údajů přidejte ještě <b class="ui">Token relace</b>. Pro připojení přes proxy HTTP nastavte v části <b class="ui">Upřesnit</b> pole <b class="ui">Proxy</b>, a pokud proxy vyžaduje přihlášení, vyberte v poli <b class="ui">Účet proxy</b> uložený účet.</p>
 <ul>
 <li>Nejvyšší úroveň zobrazuje vaše buckety. Pokud nemáte oprávnění vypisovat buckety, zadejte název bucketu v relaci do pole <b class="ui">Bucket</b>.</li>
@@ -187,11 +197,11 @@
 </ul>
 <p>Naru si volbu zapamatuje a příště ji použije. Můžete ji měnit i během připojení; při přepnutí na <b class="ui">Všechny monitory</b> nebo z tohoto režimu dojde k novému připojení.</p>
 <h3 id="bar">Lišta na celé obrazovce</h3>
-<p>Na celé obrazovce zůstává nahoře malá lišta s názvem připojení. Najetím myší zobrazíte zbytek:</p>
+<p>Na celé obrazovce zůstává u okraje malá lišta s názvem připojení. Najetím myší zobrazíte zbytek:</p>
 <ul>
 <li>tlačítko pro návrat na kartu,</li>
-<li>připínáček: není-li lišta připnutá, skryje se, dokud nepřesunete myš k hornímu okraji,</li>
-<li><b class="ui">Umístění lišty</b>: vlevo, uprostřed nebo vpravo,</li>
+<li>připínáček: není-li lišta připnutá, skryje se, dokud nepřesunete myš k jejímu místu,</li>
+<li><b class="ui">Umístění lišty</b>: vlevo nahoře, uprostřed nahoře, vpravo nahoře, vlevo dole nebo vpravo dole,</li>
 <li><b class="ui">Ovládání obrazovky</b>,</li>
 <li>ostatní otevřené karty, takže mezi nimi přepnete bez opuštění celé obrazovky.</li>
 </ul>
@@ -316,7 +326,7 @@
 <li>Počítač s verzí 0.5.0 nezobrazuje relace S3 ani uložené příkazy, ale neztratí se. Aktualizujte oba počítače.</li>
 </ul>
 <h3 id="export">Export a import</h3>
-<p>Volba ☰ → <b class="ui">Exportovat relace…</b> uloží relace do souboru a <b class="ui">Importovat relace…</b> ho načte na jiném počítači. Chcete-li přidat i hesla, zapněte <b class="ui">Zahrnout hesla</b>. Soubor se pak zašifruje přístupovou frází, kterou si zvolíte. Soubory soukromých klíčů, rozložení, uložené příkazy a účty proxy pro S3 se nezahrnují.</p>
+<p>Volba ☰ → <b class="ui">Exportovat relace…</b> uloží relace do souboru a <b class="ui">Importovat relace…</b> ho načte na jiném počítači. Chcete-li přidat i hesla, zapněte <b class="ui">Zahrnout hesla</b>. Soubor se pak zašifruje přístupovou frází, kterou si zvolíte. Zahrnují se i <b class="ui">Uložené příkazy</b> a <b class="ui">Uložená rozložení</b>; při exportu i importu je můžete vypnout. Rozložení se importuje jen spolu se všemi svými relacemi. Soubory soukromých klíčů a účty proxy pro S3 se nezahrnují.</p>
 <h2 id="settings">Nastavení a aktualizace</h2>
 <ul>
 <li><strong>Jazyk</strong>: ☰ → <b class="ui">Jazyk</b>. Volba <b class="ui">Systémový</b> se řídí jazykem Windows.</li>

@@ -11,6 +11,7 @@ Windows용 가벼운 원격 접속 앱.
 - **VNC**: SSH 세션을 거쳐 접속할 수 있음
 - **Telnet, 시리얼**, 로컬 셸
 - 점프 호스트와 SSH 터널, 망이 끊겼을 때 자동 재접속
+- 같은 네트워크의 꺼진 PC를 켜고 접속(Wake-on-LAN)
 - 서버의 tmux 세션과 Docker, Podman 컨테이너 열기
 - 서버 파일을 내 편집기로 편집, 자주 쓰는 명령 모음, 여러 터미널에 동시 입력
 - PuTTY, MobaXterm, Xshell에서 세션 가져오기

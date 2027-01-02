@@ -71,6 +71,13 @@
 <h3 id="ssh-config">Importar desde otras aplicaciones</h3>
 <p>Abre ☰ → <b class="ui">Importar sesiones…</b> y elige PuTTY, MobaXterm, Xshell o SSH config. Naru los busca en este equipo; si no encuentra nada, elige tú el archivo o la carpeta. Marca lo que quieras importar y guarda. Los archivos originales no se modifican.</p>
 <p>De PuTTY, MobaXterm y Xshell no se leen las contraseñas ni las frases de contraseña de las claves, y no se traspasan los túneles ni los comandos que se ejecutan tras iniciar sesión. Una sesión que usaba un proxy o un host de salto se conectaría directamente, así que al principio no aparece seleccionada.</p>
+<h3 id="wake">Encender un PC</h3>
+<p>Enciende un PC por la red y conéctate a él (Wake-on-LAN). Sirve para las sesiones SSH, SFTP, FTP, Telnet, Escritorio remoto y VNC que se conectan directamente desde este PC.</p>
+<ul>
+<li><strong>Dirección MAC</strong>: escríbela en <b class="ui">Dirección MAC</b>, dentro de <b class="ui">Avanzado</b>, en la ventana de sesión. Si el otro PC está encendido, <b class="ui">Buscar</b> la rellena.</li>
+<li><strong>Encender y conectar</strong>: haz clic derecho en la sesión y elige <b class="ui">Encender y conectar</b>. Naru espera al PC y después se conecta; si no hay respuesta en 3 minutos, se detiene. El mismo botón aparece cuando una conexión falla porque el PC no respondió.</li>
+<li><strong>Qué necesitas</strong>: los dos PC en la misma red y Wake-on-LAN activado en la BIOS y el adaptador de red del PC que quieres encender.</li>
+</ul>
 <h2 id="ssh">SSH</h2>
 <p>Una sola conexión SSH sirve para el terminal y para los archivos, así que solo inicias sesión una vez.</p>
 <h3 id="ssh-auth">Cómo inicia sesión Naru</h3>
@@ -126,6 +133,7 @@
 <h3 id="reconnect">Reconexión automática</h3>
 <p>Un terminal SSH que se queda sin red se vuelve a conectar solo, hasta 8 veces. La línea bajo el terminal muestra el tiempo que falta, y <b class="ui">Detener</b> pone fin a los intentos. Naru no reconecta una sesión que hayas terminado cerrando sesión o con <code>exit</code>, ni una conexión que haya cerrado el servidor. También se detiene si tuviera que preguntarte algo, como una contraseña. Para desactivarlo, elige ☰ → <b class="ui">Reconexión automática</b>. El Escritorio remoto también respeta este ajuste.</p>
 <h3 id="commands">Comandos guardados</h3>
+<p><a class="shot" href="img/es/commands.png"><img src="img/es/commands.png" alt="Comandos guardados en el panel izquierdo" loading="lazy" /></a></p>
 <p>Guarda los comandos que usas a menudo y haz clic en uno, en <b class="ui">Comandos</b> del panel lateral, para ejecutarlo en el panel actual. <b class="ui">Apertura rápida</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) también los encuentra.</p>
 <ul>
 <li>Crea uno con <b class="ui">Nuevo comando</b> y ponlo en un grupo. Puede tener varias líneas.</li>
@@ -136,6 +144,7 @@
 <h3 id="broadcast">Entrada simultánea</h3>
 <p>Divide una pestaña y pulsa <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd>, o elige ☰ → <b class="ui">Entrada simultánea</b>, para escribir a la vez en todos los paneles de terminal conectados. El interruptor de cada panel decide si ese panel recibe lo que escribes, y <b class="ui">Desactivar</b>, en la barra de arriba, lo termina. Los comandos guardados también van a todos los paneles que reciben.</p>
 <h2 id="server">tmux y contenedores del servidor</h2>
+<p><a class="shot" href="img/es/server.png"><img src="img/es/server.png" alt="Las sesiones tmux y los contenedores del servidor en el panel izquierdo" loading="lazy" /></a></p>
 <p>En un terminal SSH, abre <b class="ui">Servidor</b> en el panel lateral para ver las sesiones de tmux y los contenedores de Docker o Podman del servidor.</p>
 <ul>
 <li>Haz clic en una sesión de tmux para entrar en ella en una pestaña nueva. Haz clic en un contenedor en marcha para abrir un shell en una pestaña nueva.</li>
@@ -167,6 +176,7 @@
 <h3 id="ftp">FTP</h3>
 <p>Las sesiones FTP usan <b class="ui">FTPS explícito</b> salvo que elijas otra cosa. <b class="ui">FTP sin cifrar</b> envía la contraseña y los archivos sin cifrar, así que úsalo solo en una red de confianza.</p>
 <h3 id="s3">S3</h3>
+<p><a class="shot" href="img/es/s3.png"><img src="img/es/s3.png" alt="Los archivos de un bucket de S3" loading="lazy" /></a></p>
 <p>Elige S3 en una sesión nueva y después el <b class="ui">Servicio</b>: AWS, Cloudflare R2 u <b class="ui">Otro</b>. Según el servicio, indica la <b class="ui">Región</b>, el <b class="ui">ID de cuenta</b> o la <b class="ui">Dirección</b>, y luego la <b class="ui">Clave de acceso</b> y la <b class="ui">Clave secreta</b>. Con credenciales temporales, añade el <b class="ui">Token de sesión</b>. Para pasar por un proxy HTTP, rellena <b class="ui">Proxy</b> en <b class="ui">Avanzado</b> y, si pide iniciar sesión, elige una cuenta guardada en <b class="ui">Cuenta del proxy</b>.</p>
 <ul>
 <li>El nivel superior muestra tus buckets. Si no tienes permiso para listarlos, escribe el nombre del bucket en <b class="ui">Bucket</b>, en la sesión.</li>
@@ -187,11 +197,11 @@
 </ul>
 <p>Naru recuerda tu elección y la usa la próxima vez. Puedes cambiar de modo durante la conexión; al pasar a <b class="ui">Todos los monitores</b> o salir de ese modo se vuelve a conectar.</p>
 <h3 id="bar">La barra en pantalla completa</h3>
-<p>En pantalla completa, arriba queda una pequeña barra con el nombre de la conexión. Pasa el ratón por encima para ver el resto:</p>
+<p>En pantalla completa, en el borde queda una pequeña barra con el nombre de la conexión. Pasa el ratón por encima para ver el resto:</p>
 <ul>
 <li>El botón para volver a la pestaña</li>
-<li>La chincheta. Si la barra no está fijada, se oculta hasta que lleves el ratón al borde superior</li>
-<li><b class="ui">Posición de la barra</b>: izquierda, centro o derecha</li>
+<li>La chincheta. Si la barra no está fijada, se oculta hasta que acerques el ratón a su sitio</li>
+<li><b class="ui">Posición de la barra</b>: arriba a la izquierda, arriba en el centro, arriba a la derecha, abajo a la izquierda o abajo a la derecha</li>
 <li><b class="ui">Controles de pantalla</b></li>
 <li>Las demás pestañas abiertas, para cambiar sin salir de la pantalla completa</li>
 </ul>
@@ -316,7 +326,7 @@
 <li>Un equipo con la versión 0.5.0 no muestra las sesiones S3 ni los comandos guardados, pero no se pierden. Actualiza los dos equipos.</li>
 </ul>
 <h3 id="export">Exportar e importar</h3>
-<p>☰ → <b class="ui">Exportar sesiones…</b> guarda las sesiones en un archivo, y <b class="ui">Importar sesiones…</b> lo lee en otro equipo. Activa <b class="ui">Incluir contraseñas</b> para añadir las contraseñas. En ese caso, el archivo se cifra con la frase de contraseña que elijas. No se incluyen los archivos de clave privada, los diseños, los comandos guardados ni las cuentas del proxy de S3.</p>
+<p>☰ → <b class="ui">Exportar sesiones…</b> guarda las sesiones en un archivo, y <b class="ui">Importar sesiones…</b> lo lee en otro equipo. Activa <b class="ui">Incluir contraseñas</b> para añadir las contraseñas. En ese caso, el archivo se cifra con la frase de contraseña que elijas. También se incluyen <b class="ui">Comandos guardados</b> y <b class="ui">Diseños guardados</b>, y puedes desactivarlos al exportar o importar. Un diseño solo se importa junto con todas sus sesiones. No se incluyen los archivos de clave privada ni las cuentas del proxy de S3.</p>
 <h2 id="settings">Ajustes y actualizaciones</h2>
 <ul>
 <li><strong>Idioma</strong>: ☰ → <b class="ui">Idioma</b>. <b class="ui">Sistema</b> usa el idioma de Windows.</li>

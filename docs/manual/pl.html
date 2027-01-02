@@ -71,6 +71,13 @@
 <h3 id="ssh-config">Import z innych programów</h3>
 <p>Otwórz ☰ → <b class="ui">Importuj sesje…</b> i wybierz PuTTY, MobaXterm, Xshell lub konfigurację SSH. Naru szuka ich na tym komputerze; jeśli niczego nie znajdzie, wskaż plik lub folder. Zaznacz, co chcesz zaimportować, i zapisz. Oryginalne pliki nie są zmieniane.</p>
 <p>Z programów PuTTY, MobaXterm i Xshell nie są odczytywane hasła ani hasła do kluczy, a tunele i polecenia po zalogowaniu nie są przenoszone. Sesja, która korzystała z serwera proxy lub hosta przesiadkowego, łączyłaby się bezpośrednio, dlatego na początku nie jest zaznaczona.</p>
+<h3 id="wake">Wybudzanie komputera</h3>
+<p>Włącz komputer przez sieć i połącz się z nim (Wake-on-LAN). Działa dla sesji SSH, SFTP, FTP, Telnet, Pulpitu zdalnego i VNC łączących się bezpośrednio z tego komputera.</p>
+<ul>
+<li><strong>Adres MAC</strong>: wpisz go w polu <b class="ui">Adres MAC</b> w sekcji <b class="ui">Zaawansowane</b> okna sesji. Gdy drugi komputer jest włączony, <b class="ui">Znajdź</b> uzupełni to pole.</li>
+<li><strong>Wybudź i połącz</strong>: kliknij sesję prawym przyciskiem i wybierz <b class="ui">Wybudź i połącz</b>. Naru czeka na komputer, a potem się łączy; bez odpowiedzi w ciągu 3 minut przerywa. Ten sam przycisk pojawia się, gdy połączenie się nie udało, bo komputer nie odpowiadał.</li>
+<li><strong>Wymagania</strong>: oba komputery w tej samej sieci oraz włączona funkcja Wake-on-LAN w BIOS-ie i karcie sieciowej wybudzanego komputera.</li>
+</ul>
 <h2 id="ssh">SSH</h2>
 <p>Jedno połączenie SSH obsługuje i terminal, i pliki, więc logujesz się tylko raz.</p>
 <h3 id="ssh-auth">Jak Naru się loguje</h3>
@@ -126,6 +133,7 @@
 <h3 id="reconnect">Automatyczne ponowne łączenie</h3>
 <p>Terminal SSH, który utracił sieć, sam łączy się ponownie, najwyżej 8 razy. Wiersz pod terminalem pokazuje, ile czasu zostało, a <b class="ui">Zatrzymaj</b> kończy próby. Naru nie łączy ponownie sesji, którą zakończono wylogowaniem lub poleceniem <code>exit</code>, ani połączenia zamkniętego przez serwer. Przestaje próbować, jeśli trzeba by o coś zapytać, na przykład o hasło. Aby to wyłączyć, wybierz ☰ → <b class="ui">Automatyczne ponowne łączenie</b>. To ustawienie dotyczy też Pulpitu zdalnego.</p>
 <h3 id="commands">Zapisane polecenia</h3>
+<p><a class="shot" href="img/pl/commands.png"><img src="img/pl/commands.png" alt="Zapisane polecenia w lewym panelu" loading="lazy" /></a></p>
 <p>Zapisz polecenia, których często używasz. Kliknij polecenie w sekcji <b class="ui">Polecenia</b> w lewym panelu, aby uruchomić je w bieżącym panelu. Znajdzie je też <b class="ui">Szybkie otwieranie</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>).</p>
 <ul>
 <li>Polecenie tworzysz przyciskiem <b class="ui">Nowe polecenie</b> i możesz je umieścić w grupie. Może mieć kilka wierszy.</li>
@@ -136,6 +144,7 @@
 <h3 id="broadcast">Wprowadzanie jednoczesne</h3>
 <p>Podziel kartę, a potem naciśnij <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> lub wybierz ☰ → <b class="ui">Wprowadzanie jednoczesne</b>, aby pisać naraz do wszystkich połączonych paneli z terminalem. Przełącznik na każdym panelu określa, które panele odbierają tekst, a <b class="ui">Wyłącz</b> na pasku u góry kończy ten tryb. Zapisane polecenia również trafiają do wszystkich paneli, które odbierają.</p>
 <h2 id="server">tmux i kontenery na serwerze</h2>
+<p><a class="shot" href="img/pl/server.png"><img src="img/pl/server.png" alt="Sesje tmux i kontenery serwera w lewym panelu" loading="lazy" /></a></p>
 <p>W terminalu SSH otwórz w panelu sekcję <b class="ui">Serwer</b>, aby zobaczyć sesje tmux oraz kontenery Docker lub Podman na serwerze.</p>
 <ul>
 <li>Kliknij sesję tmux, aby podłączyć się do niej w nowej karcie. Kliknij działający kontener, aby otworzyć w nim powłokę w nowej karcie.</li>
@@ -167,6 +176,7 @@
 <h3 id="ftp">FTP</h3>
 <p>Sesje FTP domyślnie używają trybu <b class="ui">FTPS jawny</b>. Tryb <b class="ui">FTP bez szyfrowania</b> przesyła hasło i pliki bez szyfrowania, więc używaj go tylko w zaufanej sieci.</p>
 <h3 id="s3">S3</h3>
+<p><a class="shot" href="img/pl/s3.png"><img src="img/pl/s3.png" alt="Pliki w zasobniku S3" loading="lazy" /></a></p>
 <p>W nowej sesji wybierz S3, a potem w polu <b class="ui">Usługa</b> usługę: AWS, Cloudflare R2 lub <b class="ui">Inne</b>. Zależnie od usługi podaj <b class="ui">Region</b>, <b class="ui">Identyfikator konta</b> lub <b class="ui">Adres</b>, a następnie <b class="ui">Klucz dostępu</b> i <b class="ui">Klucz tajny</b>. Przy poświadczeniach tymczasowych dodaj <b class="ui">Token sesji</b>. Aby łączyć się przez serwer proxy HTTP, ustaw <b class="ui">Serwer proxy</b> w sekcji <b class="ui">Zaawansowane</b>, a jeśli wymaga on logowania, wybierz zapisane konto w polu <b class="ui">Konto proxy</b>.</p>
 <ul>
 <li>Na najwyższym poziomie widać Twoje zasobniki. Jeśli nie masz uprawnień do wyświetlania listy zasobników, wpisz nazwę zasobnika w sesji, w polu <b class="ui">Zasobnik</b>.</li>
@@ -187,11 +197,11 @@
 </ul>
 <p>Naru zapamiętuje wybór i używa go następnym razem. Możesz go zmienić w trakcie połączenia; przełączenie na <b class="ui">Wszystkie monitory</b> lub z tego trybu powoduje ponowne połączenie.</p>
 <h3 id="bar">Pasek na pełnym ekranie</h3>
-<p>Na pełnym ekranie u góry pozostaje mały pasek z nazwą połączenia. Najedź na niego myszą, aby zobaczyć resztę:</p>
+<p>Na pełnym ekranie przy krawędzi pozostaje mały pasek z nazwą połączenia. Najedź na niego myszą, aby zobaczyć resztę:</p>
 <ul>
 <li>przycisk powrotu do karty,</li>
-<li>pinezkę: gdy pasek nie jest przypięty, chowa się, dopóki nie przesuniesz myszy do górnej krawędzi,</li>
-<li><b class="ui">Położenie paska</b>: z lewej, na środku lub z prawej,</li>
+<li>pinezkę: gdy pasek nie jest przypięty, chowa się, dopóki nie zbliżysz myszy do jego miejsca,</li>
+<li><b class="ui">Położenie paska</b>: u góry z lewej, u góry na środku, u góry z prawej, u dołu z lewej lub u dołu z prawej,</li>
 <li><b class="ui">Sterowanie ekranem</b>,</li>
 <li>pozostałe otwarte karty, dzięki czemu można je przełączać bez wychodzenia z pełnego ekranu.</li>
 </ul>
@@ -316,7 +326,7 @@
 <li>Komputer z wersją 0.5.0 nie pokazuje sesji S3 ani zapisanych poleceń, ale nie są one tracone. Zaktualizuj oba komputery.</li>
 </ul>
 <h3 id="export">Eksport i import</h3>
-<p>☰ → <b class="ui">Eksportuj sesje…</b> zapisuje sesje do pliku, a <b class="ui">Importuj sesje…</b> odczytuje go na innym komputerze. Włącz opcję <b class="ui">Dołącz hasła</b>, aby dołączyć hasła. Plik jest wtedy szyfrowany wybraną przez Ciebie frazą hasła. Pliki kluczy prywatnych, układy, zapisane polecenia i konta proxy dla S3 nie są dołączane.</p>
+<p>☰ → <b class="ui">Eksportuj sesje…</b> zapisuje sesje do pliku, a <b class="ui">Importuj sesje…</b> odczytuje go na innym komputerze. Włącz opcję <b class="ui">Dołącz hasła</b>, aby dołączyć hasła. Plik jest wtedy szyfrowany wybraną przez Ciebie frazą hasła. Dołączane są też <b class="ui">Zapisane polecenia</b> i <b class="ui">Zapisane układy</b>; można je wyłączyć przy eksporcie i imporcie. Układ jest importowany tylko razem ze wszystkimi swoimi sesjami. Pliki kluczy prywatnych i konta proxy dla S3 nie są dołączane.</p>
 <h2 id="settings">Ustawienia i aktualizacje</h2>
 <ul>
 <li><strong>Język</strong>: ☰ → <b class="ui">Język</b>. Wybór <b class="ui">Systemowy</b> oznacza język systemu Windows.</li>
