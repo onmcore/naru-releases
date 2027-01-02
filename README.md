@@ -23,7 +23,7 @@ A lightweight remote access app for Windows.
 
 **[Download](https://github.com/onmcore/naru-releases/releases/latest)** · **[Manual](https://onmcore.github.io/naru-releases/manual/)** · [Sponsor](https://onmcore.github.io/naru-releases/sponsor.html)
 
-![Naru](docs/manual/img/en/split.png)
+![Naru](docs/assets/naru-hero.png)
 
 Requires 64-bit Windows 10 or later. Official builds are published only on this repository's Releases page.
 

@@ -23,7 +23,7 @@ Windows용 가벼운 원격 접속 앱.
 
 **[내려받기](https://github.com/onmcore/naru-releases/releases/latest)** · **[사용 설명서](https://onmcore.github.io/naru-releases/manual/?lang=ko)** · [후원](https://onmcore.github.io/naru-releases/sponsor.html)
 
-![Naru](docs/manual/img/ko/split.png)
+![Naru](docs/assets/naru-hero.png)
 
 64비트 Windows 10 이상이 필요합니다. 공식 빌드는 이 저장소의 Releases에만 올립니다.
 
